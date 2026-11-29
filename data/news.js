@@ -13,6 +13,105 @@
 
 const EDITIONS = [
   {
+    date: "2026-11-29",
+    displayDate: "Sunday, November 29, 2026 · Edition #117",
+    headline:
+      "Anthropic launches Claude Ship so agents can review, fix, and approve pull requests, extends the Model Context Protocol so outside servers can ship skills and run background tasks inside Claude, and lets any artifact become an installable Mac or Windows app, while independent evaluator METR estimates AI use has roughly doubled the pace of Anthropic's own AI research and sixteen mathematicians issue a declaration asking the field to set shared rules for AI-assisted proofs",
+    summary:
+      "Today's edition is about AI being trusted with more of the work around AI itself: Anthropic ships three new ways for Claude to act with less direct supervision — reviewing and merging code, extending itself through other companies' servers, and running as a desktop app with real computer access — while an outside evaluator tries to put a number on how much AI is actually speeding up Anthropic's own research, and mathematicians draw lines around how much to trust AI-generated proofs.",
+    stories: [
+      {
+        title:
+          "Anthropic launches Claude Ship, letting Claude review, fix, and approve pull requests under a team's own policy",
+        body: "Anthropic introduced Claude Ship on November 23, a set of tools built around the idea that code should be able to ship as fast as a team writes it. Code Review, now generally available, checks pull requests against the surrounding codebase and posts categorized findings, with Quick, Standard, or Deep review levels configurable per repository. PR Steward, in beta, responds to failing CI checks, merge conflicts, and reviewer feedback by pushing fixes and commenting on what it changed and how to undo it, but it cannot approve or merge code itself. Claude Approvals, also in beta, applies an approval policy a team writes as a file in its repository, letting it auto-approve routine changes while still requiring a human sign-off on cases the team defines; Anthropic recommends running it in observe-only mode before wiring it into branch protection. The feature works with existing GitHub branch protection and required checks, is available on Claude Team and Enterprise plans, and is excluded from organizations using Zero Data Retention, HIPAA configuration, or customer-managed encryption keys.",
+        why: "This is another real-world case of a lab deciding exactly where to draw the human-in-the-loop line in an agentic system: Claude can review code and push fixes on its own, but merging still depends on a developer's permissions, and approval policies are something a team writes and controls rather than something Claude decides for itself.",
+        sources: [
+          { label: "Anthropic", url: "https://claude.com/resources/articles/introducing-claude-ship" }
+        ]
+      },
+      {
+        title:
+          "Anthropic extends the Model Context Protocol so outside servers can ship their own skills, run background tasks, and ask users for approval mid-task",
+        body: "On November 24, Anthropic rolled out four extensions to the Model Context Protocol (MCP), the open standard Claude uses to connect to outside tools and services. Skills over MCP, in public beta, lets a connected server publish its own skills — step-by-step guidance or playbooks tailored to a user's account — alongside its regular tools; Claude only loads a skill when it's actually needed, keeping context usage low, and the skill updates automatically whenever the server does. Tasks, now generally available, lets a server hand off a slow operation or a full agent loop to run in the background while Claude keeps working, then retrieve the result later — Anthropic cites ZoomInfo's deeper account research as an example. Elicitation, also generally available, lets a server pause mid-call to ask the user for input through a form, which suits actions that need explicit sign-off, like spending money or deleting data; Supabase, Railway, and GitHub are given as early examples. A fourth feature, letting Claude send files to a server without routing them through its context window, is rolling out soon. Because all four are part of the open MCP spec, other AI products that support MCP could adopt them too.",
+        why: "A 'skill' and a 'tool' aren't the same thing in agent design: a tool is a single action an AI can take, while a skill is more like a packaged playbook for how to use several tools well — this update is Anthropic formalizing that distinction into the open protocol most AI agent products now share, not just Claude's own.",
+        sources: [
+          { label: "Anthropic", url: "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" }
+        ]
+      },
+      {
+        title:
+          "Claude lets you turn any artifact into an installable Mac or Windows app, with three tiers of computer access",
+        body: "Anthropic rolled out 'Install as app' in beta on November 24, letting a Claude artifact become a standalone desktop app with its own icon and window. Choosing 'Install as app' from an artifact's Share menu needs no packaging, signing, or separate API key, since the app runs on the user's existing Claude account and updates automatically whenever the underlying artifact is edited. Three permission tiers apply: by default an installed app can only do what it could do in a browser; 'app permissions' adds things like always-on-top windows and notifications; and 'full computer access' lets the app run programs and read, write, or delete files without asking each time, a tier Anthropic limits to apps a user made themselves, or, on Team and Enterprise plans, to apps made within their own organization. Permissions apply only to the current version of an app, so Claude asks again after every update, and Anthropic says it does not review apps before they're installed. Some artifact types, including Claude Docs, Slides, and Sheets, can't be installed, and the feature is unavailable to HIPAA-ready or hybrid-deployment organizations.",
+        why: "'Full computer access' for an AI-made app is a meaningfully different trust decision than letting that same artifact run inside a browser tab — this is a concrete, present-tense example of the access-control tradeoffs that come up whenever software built by an AI, rather than reviewed line-by-line by a person, gets permission to touch files or run programs on your actual computer.",
+        sources: [
+          { label: "Anthropic", url: "https://claude.com/resources/articles/install-as-app" }
+        ]
+      },
+      {
+        title:
+          "Independent evaluator METR estimates AI use has roughly doubled the pace of Anthropic's own AI research",
+        body: "METR, an independent AI evaluation group, published a report on November 5 assessing how much AI is accelerating Anthropic's own AI research. METR staff ran a high-access assessment inside Anthropic from August 12 to October 29, reviewing internal data including pretraining metrics and reinforcement-learning logs, with Anthropic's own internal AECI capability benchmark as the main quantitative evidence. The headline estimate is that Anthropic's model capability scores have improved roughly 1.9 times faster since October 2025, with a 95% confidence interval spanning 1.5 to 2.8 times — a wide enough range that METR describes 2x as a rough midpoint rather than a precise figure. METR's tentative view attributes most of that acceleration, roughly 80%, to AI use itself, though it says it did not find consensus on this among Anthropic's own staff and that other factors likely drove an earlier, late-2025 acceleration. The group reports no compute, data, or algorithmic bottleneck over the next 12 months that it could identify, while cautioning it may have missed factors given its limited vantage point, and notes that Anthropic redacted much of the evidence METR found most informative for its risk conclusions, citing competitive confidentiality.",
+        why: "This is one of the few attempts to actually measure, rather than just assert, how much AI is speeding up AI research itself — and METR's own caveats (a wide confidence interval, no staff consensus on attribution, heavily redacted evidence) are as important as the '2x' headline number, since recursive self-improvement claims are exactly the kind of thing worth checking rather than taking at face value.",
+        sources: [
+          { label: "METR", url: "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment" }
+        ]
+      },
+      {
+        title:
+          "Sixteen mathematicians issue the Leiden Declaration, asking the field to set shared rules for AI-assisted proofs",
+        body: "Sixteen researchers from fifteen universities published the Leiden Declaration, warning that AI is challenging core values of mathematics and has since been formally endorsed by the International Mathematical Union. The declaration doesn't call for banning AI from mathematical research; instead it asks the field to adopt shared norms, since researchers already use AI to help write papers, generate proof attempts, and assist in peer review. It treats AI strictly as a tool rather than an author, holding human researchers responsible for attribution and correctness, and asks that researchers clearly disclose which AI tools, prompts, and methods they used. It also calls on journals and research institutions to set explicit policy on AI use covering authorship, transparency, peer review, and intellectual property. A central concern is reliability: the declaration warns that AI can produce 'proofs' that look convincing but contain almost invisible errors, and that AI-generated drafts are cheap enough to produce that they could flood the literature with wrong results if norms aren't in place.",
+        why: "This lands directly on a question The Daily Token has covered before — a Claude-assisted claim to have proved the 167-year-old Riemann Hypothesis that the Lean and Mathlib communities later certified as logically correct — and shows the mathematics community building explicit guardrails in real time around exactly that phenomenon, rather than waiting to see how it plays out.",
+        sources: [
+          { label: "Leiden University", url: "https://www.universiteitleiden.nl/en/news/2026/06/leiden-declaration-warns-ai-is-challenging-the-core-values-of-mathematics" },
+          { label: "University of Edinburgh", url: "https://www.sps.ed.ac.uk/news-events/news/ai-challenging-core-values-mathematics-researchers-call-urgent-action" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Claude Ship and what it means for AI agents reviewing and fixing code with less direct human oversight.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on MCP's new Skills, Tasks, and Elicitation extensions, and what they change for people building AI agents.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing METR's AI-R&D-acceleration estimate against the usual hype and skepticism around recursive self-improvement claims.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "YouTube · benchmark-literate release analysis",
+        why: "Useful for unpacking how much weight a 1.9x estimate with a 1.5x-2.8x confidence interval should actually carry.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Model Context Protocol (MCP)",
+      definition:
+        "An open standard that lets an AI assistant like Claude connect to outside tools, data, and services in a consistent way, instead of every company building its own one-off integration. Today's story adds 'skills' (packaged guidance for multi-step work), 'tasks' (letting a connected server run slow work in the background), and 'elicitation' (letting a server pause to ask a user for approval) on top of the basic tool-calling MCP already supported.",
+      link: "#/course/engineering"
+    },
+    tryThis:
+      "If you have access to Claude, open an artifact you use often and check its Share menu for 'Install as app' (beta, Mac/Windows) — notice the three permission tiers Anthropic offers and think about which one you'd actually want to grant. If you don't, read through the Model Context Protocol's own documentation at modelcontextprotocol.io and see if you can tell the difference between a 'tool' and a 'skill' in its spec.",
+    learnLinks: [
+      { label: "How agents and tool use actually work → Building with AI", href: "#/course/engineering" },
+      { label: "What AI accelerating AI research means for safety → AI Safety & Society", href: "#/course/safety" },
+      { label: "What's new in the AI tools you actually use → The AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-11-28",
     displayDate: "Saturday, November 28, 2026 · Edition #116",
     headline:
