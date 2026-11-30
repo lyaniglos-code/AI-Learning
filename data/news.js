@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-11-30",
+    displayDate: "Monday, November 30, 2026 · Edition #118",
+    headline:
+      "China Telecom trains a 285-billion-parameter model entirely on Huawei's Ascend chips instead of Nvidia's, OpenAI quietly buys and shuts down AI travel-agent startup Odessia, US data-center construction starts fall 28% in the third quarter before rebounding to a near-record October, and Challenger Gray's October report finds AI-cited layoffs at their lowest monthly count of the year",
+    summary:
+      "Today's stories are a reminder to read past the headline number: a Chinese chip-independence milestone leans on a throughput claim nobody but the chipmaker has checked, a scary-sounding drop in data-center construction turns out to be a pullback from a record quarter followed by a near-record one, and a jobs report's 'AI caused this' figure swings from a record high in May to a yearly low in October without AI's actual economic footprint necessarily changing that much. Underneath all four is the same skill: checking whether a single data point is part of a real trend or just noise before you decide what it means.",
+    stories: [
+      {
+        title:
+          "China Telecom trains a 285-billion-parameter 'Xing4' model entirely on Huawei's Ascend chips, without using any Nvidia hardware",
+        body: "China Telecom's AI unit released the Xing4 model family this month, including an openly licensed Xing4.0-29B-A4B version — 29 billion total parameters with about 4 billion active per token — published on Hugging Face and GitHub under an Apache 2.0 license, alongside a research paper describing a larger 285-billion-parameter flagship, Xing4-285B-A17B. According to the South China Morning Post and the project's own documentation, the larger model was trained end-to-end on a cluster of 8,192 Huawei Ascend 910C chips using Huawei's MindSpore and MindFormers software, rather than Nvidia GPUs, which US export rules restrict from sale to China. China Telecom's own materials claim Ascend-specific software optimizations lifted training throughput by roughly 96%, a company-reported figure that hasn't been independently verified. The release lands as years of US export controls keep pushing Chinese AI developers toward domestic chips like Ascend, after most earlier large Chinese models trained on some mix of legally obtained or restricted Nvidia hardware.",
+        why: "This is a concrete data point in the 'can China train frontier-scale AI without Nvidia' question that export-control policy keeps circling back to — and it's worth noticing that the single most impressive number in the story, that 96% throughput gain, comes directly from the company that built the chips, not from an independent benchmark.",
+        sources: [
+          { label: "South China Morning Post", url: "https://www.scmp.com/tech/big-tech/article/3340591/china-telecom-develops-countrys-first-moe-models-trained-entirely-huaweis-ai-chips" },
+          { label: "Hyper.ai (paper)", url: "https://hyper.ai/en/papers/2611.22115" }
+        ]
+      },
+      {
+        title:
+          "OpenAI quietly acquires AI travel-agent startup Odessia and shuts down its consumer product",
+        body: "Odessia founder Francis Davidson — previously CEO of the hospitality startup Sonder — announced on LinkedIn and X on November 10 that OpenAI had acquired his AI travel-planning startup and that he would join OpenAI to work on travel. Odessia's own website now shows only a notice about the acquisition, directing customers with existing bookings or trip plans to a support email rather than to the product itself. OpenAI hasn't disclosed deal terms or said what, if anything, it plans to build from the acquisition; Odessia had previously raised $6 million in a round led by Sequoia Capital. Coverage from Skift and PhocusWire notes the shutdown came roughly a month after Odessia's public launch, making it one of several small AI startups OpenAI has folded into itself this year rather than left running as a standalone product.",
+        why: "Buying a small team and immediately shutting down its product, rather than keeping it running or integrating it as a visible feature, is usually a sign a lab wants the people and the underlying technology more than the existing customers — worth watching whether a travel capability eventually resurfaces inside ChatGPT itself.",
+        sources: [
+          { label: "Skift", url: "https://skift.com/2026/11/10/a-year-after-sonders-collapse-francis-davidson-sells-his-ai-travel-startup-to-openai/" },
+          { label: "PhocusWire", url: "https://www.phocuswire.com/news/startups/openai-acquires-ai-travel-agent-odessia" }
+        ]
+      },
+      {
+        title:
+          "US data-center construction starts fell 28% in the third quarter, then rebounded to the second-highest month on record in October",
+        body: "Satellite-imagery tracking firm Cleanview found that developers began vertical construction — steel, walls, or columns actually going up — on 8.4 gigawatts of US data-center capacity across 65 buildings in the third quarter of 2026, down 28% from a record 11.7 gigawatts across 96 buildings in the second quarter, the first quarterly decline the firm had tracked since early 2025. Even with that drop, Q3 was still the third-highest quarter Cleanview has recorded, and starts were up 55% from the same quarter in 2025, according to coverage from Blockspace Media and OPIS. The pullback didn't last: Cleanview's October figures show 4.6 gigawatts of new starts in that single month, the second-highest month on record, keeping the fourth quarter on pace for a new high. Cleanview itself cautions that its monthly and quarterly totals are inherently 'lumpy,' since a single very large building — in the 700-megawatt range — can swing an entire quarter's number on its own.",
+        why: "A 28% quarterly drop sounds like confirmation that the AI-data-center boom is cooling, and read alone it would support that story — but the very next month's near-record rebound shows why one data point, especially from a 'lumpy' dataset where a handful of giant projects drive the total, can't tell you whether a trend is actually turning.",
+        sources: [
+          { label: "Blockspace Media", url: "https://blockspace.media/short/data-center-construction-shrank-28-in-q3-heres-why/" },
+          { label: "OPIS", url: "https://www.opis.com/?p=46757" }
+        ]
+      },
+      {
+        title:
+          "Challenger Gray's October report: AI-cited layoffs hit their lowest monthly count of the year, even as overall cuts stay near multi-year lows",
+        body: "Outplacement firm Challenger, Gray & Christmas reported that US employers announced 43,994 job cuts in October 2026, the fewest for any October since 2023, according to coverage from TheStreet and HCAMag. Employers cited AI as the reason for just 1,265 of those cuts — the lowest monthly AI-cited total of 2026, down sharply from May's record of 38,579 — as 'market and economic conditions' overtook AI as October's most-cited reason for the first time in months. Looked at over the full year, AI-cited cuts total roughly 121,401 through October, still a meaningful share of the roughly 300,000 total job cuts US employers have announced so far in 2026. Across Challenger's monthly reports this year, AI's share of cited layoffs has swung considerably from month to month even as the overall pace of layoffs has stayed near multi-year lows.",
+        why: "This continues a pattern worth tracking across Challenger's monthly reports: 'AI caused this layoff' is the reason a company chooses to report, not something an outside economist verifies, so a single month's AI-cited number swinging from a record high in May to a yearly low in October says as much about how companies frame cuts publicly as it does about AI's actual economic effect.",
+        sources: [
+          { label: "HCAMag", url: "https://www.hcamag.com/us/specialization/transformation/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129" },
+          { label: "TheStreet", url: "https://pro.thestreet.com/market-commentary/october-job-cuts-at-3-year-low-as-focus-turns-to-economic-conditions" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on the Xing4/Huawei chip-independence story and what it means for the US-China AI chip race.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on Xing4's mixture-of-experts architecture and what training entirely on Ascend chips actually required.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing the data-center construction numbers and the Challenger jobs report against the usual headline framing of both.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "YouTube · benchmark-literate release analysis",
+        why: "Useful for a skeptical read on China Telecom's self-reported 96% throughput gain and what independent verification would actually take.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Compute sovereignty",
+      definition:
+        "A country or company's ability to train and run frontier AI models on hardware and software it fully controls, without depending on a foreign supplier that could cut off access. China Telecom's Xing4 models are a concrete step toward this for China: trained end-to-end on Huawei's homegrown Ascend chips rather than Nvidia GPUs, which US export rules restrict — though how close that actually puts China to matching Nvidia-trained frontier models is a separate, harder question than whether the training run itself succeeded.",
+      link: "#/course/industry"
+    },
+    tryThis:
+      "Pick one AI-related statistic you've seen in the news this month — a layoff number, a capex figure, a benchmark score — and try to trace it back to its original source rather than the headline repeating it. Was it self-reported by the company involved, like China Telecom's 96% throughput claim today? Is it one data point from a 'lumpy' series, like this quarter's data-center construction figure? Notice how much of the certainty in the headline disappears once you check.",
+    learnLinks: [
+      { label: "How export controls and chip supply shape the AI industry → The AI Industry", href: "#/course/industry" },
+      { label: "Reading an AI news story like a skeptic → The AI Industry", href: "#/course/industry" },
+      { label: "What AI is and isn't actually doing to jobs → AI Safety & Society", href: "#/course/safety" }
+    ]
+  },
+  {
     date: "2026-11-29",
     displayDate: "Sunday, November 29, 2026 · Edition #117",
     headline:
