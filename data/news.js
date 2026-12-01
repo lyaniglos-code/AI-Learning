@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-01",
+    displayDate: "Tuesday, December 1, 2026 · Edition #119",
+    headline:
+      "AWS re:Invent 2026 opens with Amazon confirming plans to sell its Trainium AI chips outside AWS starting in 2027 to directly challenge Nvidia, a new 'Project C2' tool pairs AI agents with automated mathematical reasoning to find 800-plus bugs across 22 open-source projects, AWS rebuilds Amplify into a one-command app platform and lets coding-agent teams share memory with 'Kiro Crews,' and OpenAI's Sam Altman joins today's AWS CEO keynote as the two companies' roughly 2-gigawatt compute deal looms",
+    summary:
+      "This week's biggest AI event isn't a model launch — it's AWS re:Invent, where Amazon is making its case, piece by piece, for controlling more of the AI stack than just the cloud it rents out. Trainium is the hardware pitch, Project C2 is a sharper claim about what 'AI finds real bugs' can actually mean, Amplify and Kiro Crews are about keeping developers inside Amazon's tools, and Sam Altman sharing today's stage with Amazon's CEO is a reminder that OpenAI is simultaneously one of AWS's biggest customers and, with Trainium going on sale to outsiders, a company AWS might also compete to replace.",
+    stories: [
+      {
+        title:
+          "Amazon confirms plans to sell its Trainium AI chips outside AWS starting in 2027, taking direct aim at Nvidia",
+        body: "AWS opened re:Invent 2026 in Las Vegas on November 30 with Amazon confirming it will begin selling its custom Trainium AI chips to customers outside of AWS, starting in the second half of 2027 — a plan CEO Andy Jassy first previewed on Amazon's October 29 earnings call. According to Bloomberg's reporting, the first products for outside buyers would be ready-to-use Trainium systems rather than bare chips, with Amazon's Graviton processors possibly following later; the company is already testing Trainium in data centers outside AWS and working on compatibility with third-party networking equipment. Amazon hasn't yet named an outside buyer, a price, or which Trainium generation the first external systems will use. Analysts quoted in the coverage note that Nvidia's proprietary CUDA software ecosystem, not raw chip performance, is what actually locks most customers in, so the near-term competitive threat to Nvidia looks limited even as the long-term strategic signal is clear.",
+        why: "This is a vertical-integration move worth watching for what it reveals about AI hardware economics: Nvidia's moat has never just been having the fastest chip, it's the CUDA software stack built around it — so whether Trainium can actually win outside customers hinges less on Amazon's silicon and more on whether buyers are willing to rewrite their software to use it.",
+        sources: [
+          { label: "mlq.ai", url: "https://mlq.ai/news/amazon-readies-trainium-sales-outside-aws-as-reinvent-opens/" },
+          { label: "FourWeekMBA", url: "https://fourweekmba.com/ai-amazon-wants-trainium-as-its-own-business-bloomberg-says/" }
+        ]
+      },
+      {
+        title:
+          "AWS pairs AI agents with automated mathematical reasoning to find more than 800 bugs across 22 open-source projects",
+        body: "At re:Invent's developer keynote on November 30, AWS unveiled Project C2, a bug-hunting tool now in gated preview that combines AI coding agents with automated reasoning — formal methods that mathematically prove or disprove a property of a program, rather than just running it against test cases and hoping to catch a failure. AWS says the combination has already found more than 800 bugs across 22 open-source projects, the kind of rare, hard-to-trigger issues that ordinary testing or fuzzing tends to miss. The tool isn't broadly available yet; AWS has given no public release date and says it's limited to a small number of customers for now. Project C2 builds on automated-reasoning techniques AWS has used internally for years in tools like its Kani and Cedar projects, now paired with an AI agent that can act on what the reasoning engine proves.",
+        why: "There's an important difference between an AI that guesses a bug looks plausible and a tool that can mathematically prove one exists under every possible input — automated reasoning is the latter, and pairing it with an AI agent that can act on the proof is a meaningfully stronger reliability claim than 'the AI reviewed the code and found issues.'",
+        sources: [
+          { label: "ITWire", url: "https://itwire.com/business-it-news/data/aws-re-invent-2026-project-c2-hunts-one-in-a-million-bugs-with-maths-and-quick-takes-aim-at-office" },
+          { label: "mlq.ai", url: "https://mlq.ai/news/aws-says-its-project-c2-found-800-bugs-in-22-open-source-projects" }
+        ]
+      },
+      {
+        title:
+          "AWS rebuilds Amplify into a one-command app platform and lets coding-agent teams share memory with 'Kiro Crews'",
+        body: "Also at the November 30 developer keynote, AWS announced a rebuilt version of Amplify that bundles app hosting, a database, and user sign-in behind a single deploy command, rather than requiring a developer to wire those pieces together separately; coverage from the keynote describes a free Basic plan alongside paid plans starting around $20 a month. Alongside it, AWS introduced Kiro Crews, which lets an entire development team work from one shared set of AI coding agents that learns from everyone's corrections, instead of each developer running an agent that starts from scratch with no memory of what teammates have already fixed or taught it. AWS hasn't published full pricing, region availability, or storage limits for either feature yet.",
+        why: "Giving a team's coding agents one shared memory instead of separate, siloed ones is a small but real design choice about how agentic coding tools should work at a team level — it's the same kind of 'does the AI remember what it learned from someone else' question that shows up anywhere multiple people share an AI tool.",
+        sources: [
+          { label: "The Letter Two", url: "https://thelettertwo.com/2026/11/30/aws-reinvent-2026-keynote" },
+          { label: "tbreak", url: "https://tbreak.com/aws-reinvent-2026-amplify-kiro-crews-project-c2/" }
+        ]
+      },
+      {
+        title:
+          "OpenAI's Sam Altman joins Amazon CEO Matt Garman's keynote today as the companies' roughly 2-gigawatt compute deal looms",
+        body: "AWS's published schedule for today's re:Invent CEO keynote lists OpenAI chief executive Sam Altman as a speaker alongside Amazon CEO Matt Garman, AWS infrastructure chief Peter DeSantis, DoorDash CEO Tony Xu, and Allianz COO Barbara Karuth-Zelle — AWS hasn't disclosed what Altman will discuss on stage. The appearance follows OpenAI's existing commitment to roughly 2 gigawatts of AWS compute capacity, built on Trainium3 chips with Trainium4 to follow, part of a cloud deal reported at up to $38 billion. It also lands in the same week Amazon confirmed Trainium will go on sale to customers outside AWS starting in 2027 — leaving observers watching whether today's keynote adds any concrete detail to either the OpenAI-AWS compute relationship or Trainium's external roadmap, beyond what's already been reported.",
+        why: "OpenAI is simultaneously one of AWS's largest customers and, as Amazon opens Trainium to outside buyers, a company whose own compute choices could either validate or undercut Nvidia's dominance — a reminder that in AI infrastructure, 'customer,' 'partner,' and 'potential rival's biggest proof point' aren't mutually exclusive roles.",
+        sources: [
+          { label: "mlq.ai", url: "https://mlq.ai/news/sam-altman-joins-aws-ceo-keynote-as-reinvent-and-nvidia-gtc-dc-open/" },
+          { label: "Chip Dispatch", url: "https://chipdispatch.com/articles/sam-altman-takes-the-aws-re-invent-stage-as-openai-s-38b-cloud-deal-looms" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on AWS re:Invent's biggest announcements and what Amazon selling Trainium outside AWS means for the Nvidia-vs-everyone chip race.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on Project C2's automated-reasoning approach and Kiro Crews' shared-agent-memory design for development teams.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing re:Invent's infrastructure announcements against the usual hype cycle around cloud-provider AI chip launches.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "YouTube · benchmark-literate release analysis",
+        why: "Useful for a skeptical read on what 'found 800 bugs' actually proves about Project C2's automated-reasoning claims versus ordinary AI code review.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Automated reasoning",
+      definition:
+        "A set of formal methods that mathematically prove or disprove a specific property of a program — for example, 'this function can never divide by zero' — covering every possible input rather than just the test cases someone thought to write. It's a stronger reliability guarantee than ordinary testing or AI-generated code review, which can only check the cases they happen to try. AWS's new Project C2 pairs this kind of formal verification with an AI agent that can act on what the reasoning engine proves, which is why its 800-plus-bugs claim carries more weight than a typical 'AI found some issues' headline.",
+      link: "#/course/engineering"
+    },
+    tryThis:
+      "Look up AWS's open-source Kani or Cedar projects (both use automated reasoning) and read a sentence or two about what each one mathematically proves. Then compare that to how an AI coding assistant you've used describes finding a bug — notice whether it's claiming a guess based on patterns, or an actual mathematical guarantee. The difference between those two kinds of claims matters anywhere 'AI found a problem' gets reported as fact.",
+    learnLinks: [
+      { label: "How agents and tool use actually work → Building with AI", href: "#/course/engineering" },
+      { label: "How chip supply and cloud deals shape the AI industry → The AI Industry", href: "#/course/industry" },
+      { label: "What's new in the AI tools you actually use → The AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-11-30",
     displayDate: "Monday, November 30, 2026 · Edition #118",
     headline:
