@@ -13,6 +13,89 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-02",
+    displayDate: "Wednesday, December 2, 2026 · Edition #120",
+    headline:
+      "The EU AI Act's machine-readable marking deadline for older AI image, video, and text tools arrives today, Waymo suspends driverless freeway rides nationwide after a California DMV order calls its operations an 'imminent hazard,' and Meta opens a waitlist for its still-unpriced Muse Charm AI companion device",
+    summary:
+      "Today's edition is about deadlines and promises meeting reality. A compliance date flagged back in August finally lands for AI tools that predate the EU's transparency rules, while a safety regulator's intervention shows what happens when an autonomous system's rare failure cases turn out to matter more than its everyday performance. Meanwhile, a buzzy AI gadget's actual ship date remains exactly as vague as it was at its September reveal.",
+    stories: [
+      {
+        title:
+          "The EU AI Act's deadline for retrofitting older AI tools with machine-readable marking arrives today",
+        body: "The European Commission's AI Act set August 2, 2026 as the date its Article 50 transparency rules took effect — requiring AI systems to disclose that users are dealing with AI, deepfakes to be labeled, and providers of tools that generate synthetic audio, image, video, or text to embed machine-readable marking so other software can detect the content as AI-made. Providers of generative systems that were already on the market before that August date got a separate grace period specifically for the marking requirement under Article 50(2), with a deadline of December 2, 2026 — today — to retrofit their existing tools with that machine-readable signal. Law firms tracking the rule, including BSI Group and Ropes & Gray, describe this as the only deadline relief carved out of Article 50 during the EU's Digital Omnibus negotiations; the separate disclosure duties that fall on deployers — labeling deepfakes and flagging AI-generated text on matters of public interest — were not extended and have applied since August. Non-compliance can bring fines up to €15 million or 3% of a company's global annual turnover, whichever is higher.",
+        why: "This is the second half of a deadline the EU set back when Article 50 first took effect in August — worth watching because it's a reminder that 'a law takes effect' and 'every affected product complies on day one' are two different things; regulators routinely build in staggered grace periods for systems that already existed before a rule was written.",
+        sources: [
+          { label: "BSI Group", url: "https://www.bsigroup.com/en-GB/insights-and-media/media-centre/press-releases/2026/august/eu-ai-act-article-50-transparency-obligations/" },
+          { label: "Ropes & Gray", url: "https://www.ropesgray.com/en/insights/viewpoints/2026/08/102nfqm/you-talkin-to-me-operationalising-the-eu-ai-acts-transparency-obligations" }
+        ]
+      },
+      {
+        title:
+          "Waymo suspends driverless freeway rides nationwide after a California DMV order calls its operations an 'imminent hazard'",
+        body: "California's DMV restricted Waymo's driverless freeway operations effective November 11, citing two incidents earlier that month: on November 5, three Waymo vehicles drove into an active construction closure on US-101 near Burlingame, and on November 6, a Waymo vehicle attempted to pass California Highway Patrol vehicles conducting a traffic break on a San Francisco freeway. Rather than limit the pause to California, Waymo voluntarily extended it to every market where it offers freeway rides — including Phoenix, Miami, and Austin alongside the Bay Area and Los Angeles — while continuing city-street rides and freeway testing with a trained safety specialist behind the wheel. California's DMV says the restriction stays in place until Waymo demonstrates its fixes actually address how its vehicles handle construction zones and emergency vehicles, and the company hasn't given a date for when freeway rides might resume. It's the second time in 2026 Waymo has paused freeway service; the company issued a recall and halted the same category of rides in May after more than a dozen reports of vehicles entering closed highway work zones.",
+        why: "Waymo's driverless cars handle the overwhelming majority of their miles without incident — the problem is specifically the rare edge cases, like a construction closure or an emergency vehicle doing something a model hasn't reliably learned to recognize — and a regulator stepping in over exactly those rare cases is a pattern worth watching in any AI system where 'works correctly 99.9% of the time' still leaves a dangerous gap in the remaining fraction.",
+        sources: [
+          { label: "KPBS", url: "https://www.kpbs.org/news/quality-of-life/2026/11/18/waymo-suspends-all-driverless-taxi-rides-on-freeways-after-ban-in-california" },
+          { label: "ABC7 News", url: "https://abc7news.com/post/waymo-s-freeway-rides-robotaxis-san-francisco-la-phoenix-miami-improve-response-construction-zones/19150225/" }
+        ]
+      },
+      {
+        title:
+          "Meta opens a waitlist for its Muse Charm AI companion device, still without a confirmed price or release date",
+        body: "Meta opened a sign-up waitlist at meta.com/muse-charm in mid-November, roughly 54 days after Mark Zuckerberg unveiled the pocket-sized device at Meta Connect in September, according to FourWeekMBA's tracking of the launch. The waitlist page itself lists no price and no ship date — only a 'notify me' form — and Zuckerberg's only public commitment remains that the device will ship 'by the holidays.' Muse Charm is a keychain-sized companion with a small touchscreen and built-in cellular connectivity, meant to run Meta's Muse AI agent without needing a phone nearby. Multiple outlets, citing The Information, report Meta is planning to charge around $300 and bundle up to a year of free 5G data through Verizon, but Meta has not confirmed either detail, and a company spokesperson did not confirm the reported price when asked.",
+        why: "A product reveal, a waitlist, and an actual ship date with a real price are three different milestones, and it's worth noticing how much coverage of unreleased AI hardware blurs them together — treating a reported price from an unnamed source as functionally the same as a company's own confirmed announcement.",
+        sources: [
+          { label: "FourWeekMBA", url: "https://fourweekmba.com/ai-meta-opens-muse-charm-waitlist-54-days-after-its-reveal/" },
+          { label: "Engadget", url: "https://www.engadget.com/2322541/metas-muse-charm-will-reportedly-cost-300-and-come-with-free-verizon-5g/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on the EU AI Act's marking deadline and Waymo's nationwide freeway pause.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on what machine-readable marking actually requires technically, and how providers are retrofitting older generative tools to comply.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing Waymo's safety order against the wider pattern of autonomous-vehicle regulation tightening through 2026.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — this week's episode",
+        source: "The New York Times · weekly",
+        why: "An accessible, mainstream-facing read on Meta's AI hardware strategy and why Muse Charm's ship date keeps staying vague.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      }
+    ],
+    term: {
+      word: "Operational Design Domain (ODD)",
+      definition:
+        "The specific set of conditions — road types, weather, speed ranges, times of day — that an autonomous system like a self-driving car is actually designed, tested, and approved to handle. A system can perform reliably within its ODD and still fail outside it: Waymo's city-street driving and its freeway driving are different ODDs with different risk profiles, which is exactly why California's regulator could restrict freeway operation specifically while city rides kept running unaffected. The same idea applies more broadly to any AI system: knowing what conditions it was actually validated for matters as much as knowing how well it performs on average.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Pick an AI tool you use regularly and try to write down its actual 'operational design domain' — the specific situations you've seen it handle well, versus situations where you've noticed it struggle or avoid altogether. Most people can describe a tool's average performance; fewer can name its actual edge cases, which is usually the more useful thing to know before relying on it for something that matters.",
+    learnLinks: [
+      { label: "How AI regulation and transparency deadlines actually work → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "Why autonomous AI systems are scoped to specific conditions, not general reliability → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How AI hardware actually goes from reveal to shipping product → The AI Industry", href: "#/course/industry" }
+    ]
+  },
+  {
     date: "2026-12-01",
     displayDate: "Tuesday, December 1, 2026 · Edition #119",
     headline:
