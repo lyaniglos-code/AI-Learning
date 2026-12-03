@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-03",
+    displayDate: "Thursday, December 3, 2026 · Edition #121",
+    headline:
+      "The EU's ban on non-consensual AI sexual deepfakes takes effect, a Delaware bankruptcy court holds a hearing today on selling Character.AI's chat logs over 42 states' objections, Bloomberg reports Nvidia's $500 billion Wall Street financing push has closed zero deals months after launch, and Google-Blackstone's TPU venture Crux AI reportedly lines up a $22 billion bank loan",
+    summary:
+      "Today's edition is about who actually controls AI's biggest systems and the data and money flowing through them. A new EU law closes off one of AI's ugliest use cases just as a Delaware court decides whether a bankrupt chatbot company can sell its users' intimate chat logs. Meanwhile the money behind the AI buildout is splitting in two directions at once: Nvidia's half-trillion-dollar financing push has stalled out while a smaller, debt-financed TPU venture reportedly has banks lining up to lend it billions.",
+    stories: [
+      {
+        title:
+          "The EU's ban on AI-generated non-consensual sexual deepfakes takes effect",
+        body: "New provisions under the EU's Digital Omnibus amendments to the AI Act took effect this week, prohibiting AI systems that generate non-consensual sexual or intimate images, video, or audio of identifiable real people — a ban that explicitly covers AI-generated child sexual abuse material as well. Tech Policy Press reported the ban on these 'nudifier' systems was set to start December 2, following EU lawmakers' and the Council's agreement on the measure earlier this year. The rule requires providers of image, video, and audio-generating AI systems to build in safeguards that block this content at the point of generation, rather than relying only on after-the-fact moderation or takedowns. The European Parliament's own account of the vote says the ban enters into force before the end of 2026, placing it in the AI Act's 'prohibited practices' category — the law's strictest tier, reserved for uses it treats as categorically unacceptable rather than merely regulated.",
+        why: "This sits in a much smaller, stricter category than the transparency and labeling rules that apply to most generative AI — worth knowing because 'banned outright' and 'allowed but must be disclosed' are two very different levels of restriction the AI Act applies depending on the use case.",
+        sources: [
+          { label: "Tech Policy Press", url: "https://techpolicy.press/eu-lawmakers-move-to-ban-ai-nudifiers-but-enforcement-remains-unclear" },
+          { label: "European Parliament", url: "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban" }
+        ]
+      },
+      {
+        title:
+          "A Delaware bankruptcy court holds a hearing today on selling Character.AI's chat logs over 42 states' objections",
+        body: "Character Technologies, maker of the Character.AI chatbot app, filed for Chapter 11 bankruptcy in October and is now selling off its assets, including chat logs and account data tied to more than 21 million US users. Disney has placed a roughly $20 million stalking-horse bid for a license to certain Character.AI intellectual property and technology that explicitly excludes chat data, while a separate bidder, Smirks and Pangs Acquisition LLC — backed by New York investment firm Octave Advisors, according to Bloomberg Government — is offering $10 million cash plus assumed liabilities for the rest of the company's assets, chat logs included. A coalition of 42 state attorneys general filed an objection on November 20 asking the court to reject or restrict the sale, and the bankruptcy court has already ordered the appointment of a consumer privacy ombudsman to review how any sale of user accounts, chats, or sensitive data would be handled. Court-schedule reporting indicates an auction was held December 1 and a hearing to approve a winning sale began today, December 3, with no final outcome confirmed as of this writing.",
+        why: "A company's stored user data becomes a sellable asset in bankruptcy court regardless of what its original privacy policy promised — Character.AI's own policy stated it does not sell personal information for monetary consideration — which is exactly the gap 42 state attorneys general are trying to get a judge to close here.",
+        sources: [
+          { label: "Bloomberg Government", url: "https://news.bgov.com/bankruptcy-law/character-ai-consumer-platform-bidder-cleared-after-backer-named" },
+          { label: "Tech Policy Press", url: "https://techpolicy.press/characterai-december-bankruptcy-sale-is-too-soon-to-protect-kids-data" }
+        ]
+      },
+      {
+        title:
+          "Nvidia's $500 billion Wall Street financing push has reportedly closed zero deals, months after launch",
+        body: "Nvidia signed memorandums of understanding with six major investment firms — Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs, and KKR — in August 2026 to mobilize more than $500 billion in third-party capital for AI data-center buildouts, spreading the AI boom's financing risk beyond Nvidia's own balance sheet. Bloomberg reported on November 12 that, months later, the partnership has yet to close a single deal, with people familiar with the talks saying lenders want Nvidia to offer a bigger financial backstop than the roughly 25% of residual value it has proposed, which is less generous than terms rival Broadcom has reportedly offered in comparable arrangements. One person told Bloomberg that January 2027 is now the earliest a deal is likely to be announced. The stalled talks reportedly predate, and were a point of tension ahead of, Jensen Huang's abrupt departure as Nvidia's CEO in November.",
+        why: "The $500 billion figure was always a financing target, not money Nvidia itself was lending or spending — the gap between a splashy MOU announcement and an actual signed, funded deal is worth watching closely in any AI-infrastructure story, since 'companies agreed to work together' and 'money has actually changed hands' are very different milestones.",
+        sources: [
+          { label: "Bloomberg Government", url: "https://news.bgov.com/daily-tax-report-state/nvidia-faced-pressure-to-boost-its-ai-backstop-before-huang-exit" },
+          { label: "Fortune", url: "https://fortune.com/2026/08/11/nvidia-500-billion-ai-financing/" }
+        ]
+      },
+      {
+        title:
+          "Google and Blackstone's TPU venture, Crux AI, reportedly lines up a $22 billion bank loan",
+        body: "Crux AI — a joint venture Google and Blackstone formed to lease out Google's TPU chips to outside customers as a cloud-computing business — is reportedly working with around ten banks to secure a $22 billion loan to help fund its TPU purchases, according to Bloomberg's reporting as cited by Finimize. The venture launched with roughly $5 billion of equity from Blackstone and a reported total deal value, including leverage, of around $25 billion, targeting about 500 megawatts of AI-computing capacity by 2027. Crux AI recently hired Alan Duong, who previously led data-center engineering at Meta, as it builds out its own infrastructure team, according to DataCenterDynamics. The venture is one of several 'neocloud' arrangements in which a chipmaker or cloud provider leases out capacity to third parties rather than selling hardware outright.",
+        why: "This is the same debt-financed, equipment-backed structure behind many of the AI boom's biggest infrastructure deals — a loan secured by the chips themselves — and it's worth understanding because it's exactly the kind of leverage that makes AI infrastructure investing riskier than a simple 'company spent $X on chips' headline suggests.",
+        sources: [
+          { label: "Finimize", url: "https://finimize.com/content/blackstone-and-googles-crux-ai-lines-up-a-22-billion-chip-loan" },
+          { label: "DataCenterDynamics", url: "https://www.datacenterdynamics.com/en/news/google-blackstones-tpu-neocloud-named-crux-ai-hires-metas-data-center-engineering-head-alan-duong/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — latest episode",
+        source: "Nathaniel Whittemore · daily",
+        why: "A fast daily take on the EU's deepfake ban taking effect and the Character.AI bankruptcy hearing landing the same week.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — this week's episode",
+        source: "The New York Times · weekly",
+        why: "An accessible, mainstream-facing read on what happens to your data when an AI company goes bankrupt.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing the EU deepfake ban, the Character.AI sale fight, and the Nvidia financing stall against each other.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on how debt-financed chip deals like Crux AI's actually get structured.",
+        url: "https://sub.thursdai.news/"
+      }
+    ],
+    term: {
+      word: "Stalking-horse bid",
+      definition:
+        "In a bankruptcy sale, the stalking-horse bid is an initial offer from a pre-selected buyer that sets a floor price and terms for the rest of the auction — other bidders then have to beat it, and the stalking-horse bidder is often given a breakup fee if someone else wins instead. Disney's roughly $20 million offer for Character.AI's intellectual property is a stalking-horse bid for that slice of the company's assets, which is separate from the $10 million bid covering the chat-log data that 42 state attorneys general are objecting to. Knowing this term helps explain why a bankruptcy sale often looks like it has a 'winner' announced well before the actual auction happens.",
+      link: "#/course/industry"
+    },
+    tryThis:
+      "Pick a free app or account you use regularly and search its privacy policy for the words 'bankruptcy,' 'sale,' 'merger,' or 'acquisition.' Most policies include a clause allowing your data to transfer if the company is sold or goes under, even when the same policy says elsewhere that it won't 'sell' your data under normal circumstances. Compare what you find to Character.AI's own policy and the fight now playing out in Delaware bankruptcy court over exactly that gap.",
+    learnLinks: [
+      { label: "How bankruptcy turns user data into a sellable asset → The AI Industry", href: "#/course/industry" },
+      { label: "What counts as a 'prohibited practice' under the EU AI Act → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How debt-financed chip deals actually work → The AI Industry", href: "#/course/industry" }
+    ]
+  },
+  {
     date: "2026-12-02",
     displayDate: "Wednesday, December 2, 2026 · Edition #120",
     headline:
