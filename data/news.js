@@ -13,6 +13,109 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-04",
+    displayDate: "Friday, December 4, 2026 · Edition #122",
+    headline:
+      "Anthropic says AI-assisted research found a theoretical weak point in two NIST post-quantum encryption standards, China sets December 29 export-license rules for advanced legged and humanoid robots, the UK's FCA publishes a good-practice guide for firms deploying personal AI agents, and Oxford names 'slopaganda' its 2026 Word of the Year",
+    summary:
+      "Today's edition is about who checks AI's work, and who sets the rules once AI starts acting on its own. Anthropic used its own models to probe the cryptography the internet is migrating toward, and an independent review panel checked that result before anyone treated it as an emergency. Meanwhile regulators in Beijing, London, and Brussels are each drawing their own lines around AI systems that act autonomously or move through the physical world — and Oxford's dictionary editors picked a word that says a lot about how the public has come to see AI-generated content.",
+    stories: [
+      {
+        title:
+          "Anthropic says AI-assisted research found a theoretical weak point in two NIST post-quantum encryption standards",
+        body: "Anthropic said on December 1 that research conducted with the help of unreleased internal Claude models produced four theoretical papers on lattice-based cryptography, including an algorithm that can, in theory, solve some of the math problems underlying two NIST post-quantum encryption standards, ML-KEM and ML-DSA, faster than previously known methods. The speedup only shows up at key sizes far larger than anything used in real-world systems, and Anthropic said it specifically tested whether the technique could be extended into a practical attack on deployed encryption and found that it could not. An independent panel of 21 cryptographers, the Cryptography Incident Review Group, reviewed the work and agreed the method needs vastly more computation than existing attacks plus large-scale quantum hardware that doesn't yet exist — but it still recommended continuing the migration to post-quantum cryptography and using the highest security levels applications can support. Anthropic shared the draft results with outside cryptographers and the US government before publishing, after rumors of a major cryptography break had already begun circulating online.",
+        why: "It's a concrete example of AI being used as a research tool to stress-test the foundations of systems the world is actively migrating toward — and a reminder that 'theoretical weakness' and 'practical attack' are very different findings, even when they land in the same announcement.",
+        sources: [
+          { label: "CTV News", url: "https://www.ctvnews.ca/sci-tech/article/anthropic-says-mathematical-find-raises-questions-about-some-forms-of-post-quantum-encryption/" },
+          { label: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" }
+        ]
+      },
+      {
+        title:
+          "China sets December 29 export-license rules for advanced legged and humanoid robots",
+        body: "China's Ministry of Commerce and its customs agency announced on November 30 that exporters of certain advanced robots will need a government license starting December 29, covering heavy legged and wheel-legged robots, high-torque robotic joints, and related control software, according to TechNode and the South China Morning Post. Reported thresholds vary slightly by outlet, but coverage generally describes the controls applying to legged robots at or above roughly 80 kilograms, or those able to move at higher speeds or carry radio and satellite communications gear, with the ministry citing national-security concerns including potential military reconnaissance and explosive-ordnance-disposal uses. Humanoid robots themselves aren't banned outright and foreign buyers can still purchase many models, but related training systems, control technology, or R&D support may now require separate case-by-case approval. The move lands the same stretch of weeks the US has moved to restrict imports of foreign-made humanoid robots over its own national-security concerns, with both governments treating advanced robotics as dual-use technology.",
+        why: "Robotics is where AI software meets the physical world, and export licensing is one of the main levers governments use to slow a rival's access to dual-use technology — the same playbook already applied to advanced AI chips is now extending to the robots those chips increasingly power.",
+        sources: [
+          { label: "TechNode", url: "https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/" },
+          { label: "South China Morning Post", url: "https://www.scmp.com/tech/tech-war/article/3376332/china-imposes-new-robot-export-controls-tech-rivalry-us-intensifies" }
+        ]
+      },
+      {
+        title:
+          "The UK's FCA publishes a good-practice guide for firms deploying personal AI agents",
+        body: "The UK's Financial Conduct Authority published a 'good and poor practice' document on November 30 specifically addressing personal AI agents — AI systems that act autonomously on a consumer's behalf, including for financial tasks. The guidance flags poor practice such as weak network segregation or giving an AI agent overly broad access to sensitive data, warning that a malicious or simply broken agent could spread risk across connected systems as a result. It expects firms and the technology providers building these agents to check whether an agent's activities actually require FCA authorization, use clear disclaimers about what an agent's information can and can't be relied on for, and build in testing, monitoring, traceability, and escalation paths for unexpected agent behavior. The document sets supervisory expectations rather than new binding rules, and follows a broader FCA AI practice guide the regulator published in October.",
+        why: "It's a real-world preview of the control structure agentic AI will likely need almost anywhere it's deployed with real consequences, not just finance — scoped permissions, monitoring for unexpected behavior, and a clear escalation path when something goes wrong.",
+        sources: [
+          { label: "FCA", url: "https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents" },
+          { label: "LexisNexis", url: "https://www.lexisnexis.co.uk/legal/news/fca-sets-out-good-practice-for-firms-that-use-personal-ai-agents" }
+        ]
+      },
+      {
+        title:
+          "EU securities regulator to examine how investment firms use AI chatbots with retail investors",
+        body: "The European Securities and Markets Authority announced on December 1 that it will coordinate a Common Supervisory Action with national regulators across the EU in 2027 to examine how investment firms use AI, including chatbots, when dealing with retail investors. The review will look at firms' governance around AI tools and whether their use complies with Europe's MiFID II investor-protection rules, including questions like whether a chatbot's responses to retail investors could cross into unlicensed financial advice. It follows separate warnings earlier this year from EU and UK financial supervisors, under the EU's Digital Operational Resilience Act, that firms need stronger oversight of frontier AI models used in their technology stacks.",
+        why: "It's an example of a sector-specific regulator going after a narrow, concrete AI use case — chatbots talking to retail investors — rather than regulating AI in the abstract, which is often how real enforcement in this space actually starts.",
+        sources: [
+          { label: "ESMA", url: "https://www.esma.europa.eu/node/236847" },
+          { label: "Finance Magnates", url: "https://www.financemagnates.com/fintech/eu-regulators-to-check-what-ai-told-retail-investors/" }
+        ]
+      },
+      {
+        title:
+          "Oxford names 'slopaganda' its 2026 Word of the Year",
+        body: "Oxford University Press named 'slopaganda' — a blend of 'slop' and 'propaganda' describing low-quality, AI-generated propaganda spread widely on social media — its Word of the Year for 2026, announced December 1. Oxford said the term's usage rose roughly 1,300% over the past year based on its language-data corpus and a public vote, beating out other shortlisted terms including 'doomerism' and 'microdrama.' Oxford traced the underlying word 'slop' to older usage describing something shoddily made, and linked this year's pick thematically to its 2016 selection, 'post-truth.' It follows 'brain rot' in 2024 and 'rage bait' in 2025 as Oxford's AI- and social-media-adjacent picks in recent years.",
+        why: "A dictionary's word of the year is a rough but real signal of what a culture is actually worried about, and three AI- or misinformation-adjacent picks in three years says something about where public anxiety about generative AI has settled.",
+        sources: [
+          { label: "The Next Web", url: "https://thenextweb.com/news/slopaganda-oxford-word-of-the-year-2026" },
+          { label: "Mental Floss", url: "https://mentalfloss.com/language/words/slopaganda-oxford-word-year-2026" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Anthropic's cryptography finding and the regulatory moves landing the same week.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on how lattice cryptography and post-quantum migration actually work, and what Anthropic's finding does and doesn't change.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing China's robotics export controls against the wider pattern of dual-use AI hardware restrictions through 2026.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — this week's episode",
+        source: "The New York Times · weekly",
+        why: "An accessible, mainstream-facing read on what 'slopaganda' says about how AI-generated content is reshaping public trust online.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      }
+    ],
+    term: {
+      word: "Post-quantum cryptography",
+      definition:
+        "Encryption designed to stay secure even against a sufficiently powerful quantum computer, which could break many of today's widely used encryption methods by solving certain math problems far faster than classical computers. NIST standardized several post-quantum algorithms, including ML-KEM and ML-DSA, and organizations are now gradually migrating to them — which is exactly the migration Anthropic's cryptographers say should continue even after this week's finding, since the theoretical weakness it found doesn't amount to a practical attack at real-world key sizes. Understanding this distinction — a mathematical result that's interesting versus one that's actually exploitable — is useful well beyond cryptography anywhere AI produces a surprising result.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Think of an AI agent or assistant you've connected to a real account — email, a calendar, a banking app, a smart-home device. Write down exactly what it's allowed to access and do on its own, versus what still requires your explicit approval. If you can't answer that clearly, you've just found the same gap the UK's FCA is asking financial firms to close for their own AI agents.",
+    learnLinks: [
+      { label: "Why AI safety findings need independent review before anyone reacts → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How AI agents actually act on your behalf, and what can go wrong → AI Engineering & Tools", href: "#/course/engineering" },
+      { label: "How export controls and dual-use rules shape the AI industry → The AI Industry", href: "#/course/industry" }
+    ]
+  },
+  {
     date: "2026-12-03",
     displayDate: "Thursday, December 3, 2026 · Edition #121",
     headline:
