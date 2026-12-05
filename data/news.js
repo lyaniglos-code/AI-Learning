@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-05",
+    displayDate: "Saturday, December 5, 2026 · Edition #123",
+    headline:
+      "Anthropic delays its next flagship model's training until at least January over safety concerns, Nvidia previews an open 'Nemotron 4' model family built for long-running AI agents, Google lets users keep Search history while opting future activity out of AI training, and Character.AI's bankruptcy sale hearing over 21 million users' chat logs is pushed to December 7-8",
+    summary:
+      "Today's edition is about the gap between moving fast and moving carefully. Anthropic's own CEO chose to slow down the training of its next model and asked regulators to be able to force that choice on everyone else, while Nvidia pushed ahead with a new family of open models built for AI agents that work for hours unsupervised. Meanwhile Google quietly redrew the line between 'we keep your data' and 'we train AI on your data,' and a Delaware bankruptcy court bought itself a few more days before deciding what happens to 21 million people's chat logs.",
+    stories: [
+      {
+        title:
+          "Anthropic delays training of its next flagship model until at least January, CEO says",
+        body: "Anthropic CEO Dario Amodei wrote in a November 30 essay, \"We Must Pace the Frontier, Part 2,\" that the company has pushed back the start of pretraining for its next flagship model from November into January 2027, a delay of at least six weeks. Amodei said the delay wasn't triggered by any specific safety or security incident, but by a decision to spend more time hardening protections around the model's weights and improving how reliably it behaves as intended before training begins — and said Anthropic would extend the pause further if that work isn't far enough along by January. The company is also piloting a voluntary 14-day waiting period after any model that meaningfully advances the frontier finishes training, during which its own teams are barred from using that model to help design its successor. Amodei used the essay to renew his call for regulators to be able to require AI companies to pause frontier training when they fall short of baseline safety requirements, rather than leaving the decision entirely up to the companies themselves.",
+        why: "It's a concrete look at AI safety as a calendar decision rather than a technical fix — a company voluntarily throttling its own capability race, and asking government to be able to impose that same throttle on competitors who might not throttle themselves.",
+        sources: [
+          { label: "VentureBeat", url: "https://venturebeat.com/security/anthropic-ceo-says-next-major-ai-model-will-be-delayed-for-6-weeks-to-improve-safety-what-does-it-mean-for-customers" },
+          { label: "Decrypt", url: "https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai" }
+        ]
+      },
+      {
+        title:
+          "Nvidia previews its next open-weight model family, built for AI agents that work for hours",
+        body: "Nvidia used a December 1 blog post to preview Nemotron 4, the next generation of its open-weight model family, led by a version called Nemotron 4 Super that's aimed at agents carrying out long, multi-step 'knowledge work' rather than one-off chat replies. Nvidia says Super should ship in early 2027, with faster 'Ultra' and 'Lightning' variants to follow, and claims internal benchmarks showing up to 5x higher throughput than its prior Nemotron generation on coding, math, and multilingual tasks — figures that remain unverified since no version of Nemotron 4 has shipped yet. A smaller model in the same family, the 8-billion-parameter Nemotron 3.5 Decision, is scheduled for mid-December 2026. Unlike a closed, pay-per-use API, open-weight models like these can be downloaded and run by anyone with the hardware to do so, which is part of how Nvidia sells more of that hardware.",
+        why: "'Open-weight' and 'closed API' are two different ways AI companies compete and make money, and Nvidia explicitly benchmarking for long, autonomous agent tasks instead of single replies shows where it thinks the next round of competition will actually be fought.",
+        sources: [
+          { label: "NVIDIA", url: "https://blogs.nvidia.com/blog/open-models/" },
+          { label: "Wccftech", url: "https://wccftech.com/nvidia-unveils-nemotron-4-super-open-models-enterprise-robotics-healthcare/" }
+        ]
+      },
+      {
+        title:
+          "Google separates 'keep your Search history' from 'let Google train AI on it'",
+        body: "Google announced on November 30 a new privacy control that lets people keep their Search, Maps, and Shopping activity history turned on while opting their future activity out of being used to train its generative AI models. Previously, the only way to stop that data from being used for AI training was to turn Search history off entirely — an all-or-nothing design that had drawn criticism from privacy advocates. The new setting is rolling out globally over the coming months, so it may not appear in every account right away, and it only affects data going forward: it doesn't remove or exclude anything Google has already used for training before the switch is flipped.",
+        why: "It's a useful real-world example of two settings that often get bundled under one toggle by default — 'is my data being saved' and 'is my data training a model' — and why it's worth checking whether a privacy control actually does what its label implies.",
+        sources: [
+          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/" },
+          { label: "Computerworld", url: "https://www.computerworld.com/article/4183788/google-ai-training-opt-out.html" }
+        ]
+      },
+      {
+        title:
+          "Character.AI's bankruptcy sale hearing, covering 21 million users' chat logs, is pushed to December 7-8",
+        body: "As covered in yesterday's edition, a Delaware bankruptcy court was expected to weigh the sale of Character.AI's assets — including chat logs tied to more than 21 million US users — over the objection of a coalition of 42 state attorneys general. Court-schedule reporting now indicates that hearing, previously expected the week of December 3, has moved to a two-day session on December 7 and 8. The current leading bid comes from Smirks and Pangs Acquisition LLC, backed by New York investment firm Octave Advisors, offering $10 million in cash plus assumed liabilities for assets that include the chat data; a separate roughly $20 million stalking-horse bid from Disney covers certain intellectual property and technology only and explicitly excludes chat data. A court-ordered consumer privacy ombudsman is still reviewing how any winning bidder would be allowed to handle the accounts and chats being sold.",
+        why: "It's a reminder that in bankruptcy, a company's own privacy policy promising never to sell your data can run up against a judge weighing creditors' competing claims on that same data as a sellable asset.",
+        sources: [
+          { label: "Bloomberg Government", url: "https://news.bgov.com/bankruptcy-law/character-ai-consumer-platform-bidder-cleared-after-backer-named" },
+          { label: "ppc.land", url: "https://ppc.land/character-ai-asks-judge-to-make-10m-bid-for-users-chats-the-one-to-beat/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Anthropic's decision to delay its next model's training and what it means for the rest of the industry.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing Nvidia's open-model push against Anthropic's voluntary slowdown — two very different bets on how to compete right now.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "AI Explained · YouTube",
+        why: "Careful, technical breakdowns of what 'pacing the frontier' and pretraining delays actually change, and what they don't.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on open-weight model families like Nemotron 4 and what running one yourself actually involves.",
+        url: "https://sub.thursdai.news/"
+      }
+    ],
+    term: {
+      word: "Pretraining",
+      definition:
+        "The first and most resource-intensive phase of building a large language model, where it learns general patterns of language, facts, and reasoning from a huge collection of text before any fine-tuning or safety work happens. It's also the phase Anthropic chose to delay by at least six weeks — a reminder that 'pretraining' and 'releasing a model to users' are two separate steps, often months apart, and a company can pause either one independently.",
+      link: "#/course/models"
+    },
+    tryThis:
+      "Open the privacy or data-controls settings of an AI tool or search engine you actually use, and find its model-training opt-out (if it has one). Write down exactly what flipping it stops the company from doing going forward, and what it does not undo about data already collected — that's the same distinction Google just built into a dedicated setting.",
+    learnLinks: [
+      { label: "How pretraining and fine-tuning actually build a language model → How AI Models Work", href: "#/course/models" },
+      { label: "Why companies release open-weight models instead of keeping everything behind an API → AI Engineering & Tools", href: "#/course/engineering" },
+      { label: "Why AI labs sometimes slow themselves down on purpose → AI Safety, Ethics & Policy", href: "#/course/safety" }
+    ]
+  },
+  {
     date: "2026-12-04",
     displayDate: "Friday, December 4, 2026 · Edition #122",
     headline:
