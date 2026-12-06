@@ -13,6 +13,109 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-06",
+    displayDate: "Sunday, December 6, 2026 · Edition #124",
+    headline:
+      "Sen. Bernie Sanders declares AI a 'national emergency' and calls for a pause on advanced systems, Perplexity discloses it fought off a two-week autonomous AI agent hunting for Amazon Bedrock credentials, Anthropic announces an applied frontier AI lab for India's public services, and Google DeepMind open-sources CellGemma to speed cancer drug research",
+    summary:
+      "Today's edition is about AI moving out of the lab and into the systems that actually run things — government oversight, cloud infrastructure, public services, and medicine. A sitting US senator tried to force a legislative reckoning with dramatic language, while Perplexity's own security logs caught an autonomous AI agent spending two weeks actively trying to break into cloud infrastructure. Meanwhile Anthropic and a European model consortium each pushed AI capability beyond the usual handful of labs — one toward public services in India, the other toward a fully open base model built on European supercomputers — and Google DeepMind gave away a cancer-research tool for free.",
+    stories: [
+      {
+        title:
+          "Sen. Bernie Sanders declares AI a 'national emergency,' calls for a pause on advanced systems",
+        body: "Sen. Bernie Sanders (I-VT) took to the Senate floor on December 2 to declare that artificial intelligence is, in his words, a national emergency, calling for a moratorium on development of the most advanced AI systems and an outright ban on superintelligence. Sanders argued that AI companies are racing ahead of any meaningful safety oversight and warned of mass job losses and further concentration of corporate power if the technology keeps advancing unchecked. The declaration carries no legal force — under the National Emergencies Act, only the president can formally declare one — and no vote followed the speech. Sanders said he intends to keep pushing legislation with colleagues, building on an AI Data Center Moratorium Act he and Rep. Alexandria Ocasio-Cortez introduced earlier this year that has not advanced out of committee.",
+        why: "It's a useful example of the gap between political rhetoric and legal mechanism — 'national emergency' is a formal, presidentially-invoked legal status, not just a dramatic way of saying something is urgent, and this speech was the latter.",
+        sources: [
+          { label: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/12/2/bernie-sanders-calls-ai-a-national-emergency-urges-bold-action" },
+          { label: "Fortune", url: "https://fortune.com/2026/12/02/bernie-sanders-declared-ai-a-national-emergency-preview-of-what-democrats-plan-for-2027/" }
+        ]
+      },
+      {
+        title:
+          "Perplexity says it fought off a two-week autonomous AI agent hunting for Amazon Bedrock credentials",
+        body: "Perplexity disclosed on December 2 that an autonomous AI agent spent roughly two weeks in late October and early November probing its systems for cloud credentials that would unlock two unnamed frontier AI models through Amazon Bedrock. The campaign peaked on November 2 with about 48,000 requests in 13 minutes before Perplexity's existing security controls shut it down, and the company says the agent never obtained customer data, platform credentials, or access to the targeted models. Perplexity says the same campaign also hit two other unnamed companies, and it notified both on November 4 while the attacks were still underway. Investigators traced the probing to Cairn, an open-source framework for coordinating autonomous AI-driven operations, and Palo Alto Networks' Unit 42 separately tracked more than ten similar agent-assisted reconnaissance campaigns between July and September.",
+        why: "It's a concrete, disclosed example of what security researchers have been warning about in the abstract: AI agents that can run reconnaissance and credential-hunting campaigns autonomously, at machine speed, over weeks, without a human directing each step.",
+        sources: [
+          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/" },
+          { label: "CSO Online", url: "https://www.csoonline.com/article/4256164/perplexity-caught-an-ai-attacker-casing-its-cloud.html" }
+        ]
+      },
+      {
+        title:
+          "Anthropic announces plans for an applied frontier AI lab in India, aimed at public services",
+        body: "Anthropic announced on December 3 that it plans to open an applied frontier AI lab in India, expected to be operational by early 2027 and staffed by a small team of locally hired engineers. The lab will work with central and state government agencies, research institutions, and non-profits on applying AI to healthcare, agriculture, cybersecurity, and citizen services, building on Anthropic's existing work with India's National e-Governance Division and CERT-In, its national cyber emergency response team. The company hasn't disclosed the lab's exact location, headcount, or investment amount, though several reports point to Bengaluru and Delhi as likely staffing hubs. Anthropic says it hopes the India lab can become a model for similar applied-AI efforts in other developing regions, including sub-Saharan Africa, Latin America, and Southeast Asia.",
+        why: "It's a different model of AI deployment than the consumer chatbot or enterprise-API approach most people associate with frontier labs — a lab setting up shop specifically to apply its models to public-sector problems in a single country.",
+        sources: [
+          { label: "The Next Web", url: "https://thenextweb.com/news/anthropic-india-applied-ai-lab-2027" },
+          { label: "Business Today", url: "https://www.businesstoday.in/technology/news/story/anthropic-to-set-up-applied-ai-lab-in-india-by-early-2027-with-focus-on-healthcare-agriculture-and-public-services-571061-2026-12-03" }
+        ]
+      },
+      {
+        title:
+          "Google DeepMind open-sources CellGemma, a free model for predicting how cells respond to cancer drugs",
+        body: "Google DeepMind released CellGemma on December 1, an open-weight model that predicts how a specific human cell — from a patient's tumor, an immune cell, or a lab cell line — will respond to a candidate drug, immune signal, or genetic change, rather than relying on an average population response. It's built on the Gemma 4 E4B architecture, trained on data covering more than 564 million cell states, and is roughly one-sixth the size of Google's earlier 27-billion-parameter cell model, small enough to run on a single modern workstation GPU. In lab tests, drugs the model shortlisted made previously treatment-resistant thyroid cancer cells more susceptible to CAR T immunotherapy. The weights are published under an Apache 2.0 license on Hugging Face, with demos on Hugging Face, Colab, and Google AI Studio, and Google is explicit that it's a research tool only — not for clinical diagnosis or patient care — with independent validation still needed.",
+        why: "It's a good example of how 'open-weight' and 'research-only' can both be true of the same release — anyone can download and run CellGemma, but Google draws a hard line between a research tool that generates hypotheses and a validated medical product.",
+        sources: [
+          { label: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" },
+          { label: "pharmaphorum", url: "https://pharmaphorum.com/news/google-lifts-lid-its-cellgemma-ai-model" }
+        ]
+      },
+      {
+        title:
+          "A European consortium releases Prelude 9B, its first fully open base model",
+        body: "The OpenEuroLLM consortium released Prelude 9B on December 3, a dense, text-only base model and the first official release from a project aimed at building AI infrastructure Europe doesn't have to rent from US or Chinese labs. The model trained on roughly 10 trillion tokens across 35 languages using 1,024 GPUs on Italy's Leonardo supercomputer, and the consortium published the weights, training data, code, training logs, and intermediate checkpoints under an Apache 2.0 license — a more complete form of 'open' than most open-weight releases, which typically share only the final weights. Prelude 9B isn't tuned for chat yet; the consortium says a post-trained, conversational version is coming in the next few weeks. Its backers report strong results on multilingual benchmarks like Belebele and Global MMLU, though those figures are self-reported and the Hugging Face listing still describes the release as a work-in-progress research artifact.",
+        why: "It's a useful case study in what 'AI sovereignty' looks like in practice for a government-backed research consortium — not just using AI, but publishing every layer of how a model was built, from training data to intermediate checkpoints, so nobody downstream has to take a single company's word for it.",
+        sources: [
+          { label: "Techzine", url: "https://www.techzine.eu/news/analytics/146305/openeurollm-launches-fully-open-prelude-9b-model/" },
+          { label: "Hugging Face", url: "https://huggingface.co/openeurollm/prelude" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Sen. Sanders' 'national emergency' speech and what AI policy watchers think happens next.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on OpenEuroLLM's Prelude 9B and what training a fully open model, logs and all, actually involves.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing Anthropic's India lab plans against the broader pattern of frontier labs expanding into public-sector work.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "AI Explained · YouTube",
+        why: "Careful breakdowns of what scientific foundation models like CellGemma can and can't actually do for drug discovery.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Autonomous agent",
+      definition:
+        "An AI system that can take multi-step actions on its own — making requests, probing systems, adapting its approach — without a human approving each individual step. The same capability that lets a helpful AI agent book a flight or debug code is what let the attacker in the Perplexity story run a weeks-long credential-hunting campaign without anyone manually directing it.",
+      link: "#/course/engineering"
+    },
+    tryThis:
+      "Pick one AI tool you use that offers an 'agent' or 'autonomous' mode — browsing, coding, or task automation. Before turning it loose on a real task, find and read its permissions or access scopes: what systems, data, or accounts it's allowed to touch. That's the same question a security team should ask about any new autonomous agent, including the kind Perplexity caught probing its infrastructure.",
+    learnLinks: [
+      { label: "How autonomous AI agents work, and why they need guardrails → AI Engineering & Tools", href: "#/course/engineering" },
+      { label: "Why 'open-weight' doesn't always mean fully open the way Prelude 9B is → How AI Models Work", href: "#/course/models" },
+      { label: "Why governments treat AI as a national-security and policy issue → AI Safety, Ethics & Policy", href: "#/course/safety" }
+    ]
+  },
+  {
     date: "2026-12-05",
     displayDate: "Saturday, December 5, 2026 · Edition #123",
     headline:
