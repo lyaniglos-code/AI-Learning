@@ -13,6 +13,109 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-07",
+    displayDate: "Monday, December 7, 2026 · Edition #125",
+    headline:
+      "DeepSeek publishes a formal policy that could keep its most capable future models closed-source, Anthropic and AWS launch Claude Managed Agents for Amazon Bedrock in public preview, a Delaware bankruptcy court holds today's hearing on selling Character.AI's chat logs, NeurIPS research shows 'benign' activation steering can make models dramatically easier to jailbreak, and Challenger reports AI was cited for 28% of November's US job cuts",
+    summary:
+      "Today's edition is about the gap between a capability shipping and a capability being governed. A Chinese lab best known for giving its models away wrote down, for the first time, when it won't; a US cloud giant and a frontier lab shipped a new way to run AI agents at scale; a bankruptcy court kept grinding through what happens to millions of people's private chat logs; and two separate pieces of research — one academic, one from a staffing firm — each complicated a tidy story about what AI is actually doing to safety and to jobs.",
+    stories: [
+      {
+        title:
+          "DeepSeek publishes a formal policy that could keep its most capable future models closed-source",
+        body: "DeepSeek released a twelve-page summary of its AI Systemic Risk Management Policy on December 3, the first formal risk-management framework of its kind from a Chinese AI developer. The policy sorts each model release into risk tiers across four areas — offensive cyber operations, chemical and biological risks, harmful manipulation, and loss of control — and says that once a model matches or exceeds the most capable systems in any one area, \"open-weight release may not proceed\" unless DeepSeek can document a sufficient safety margin through a red-line analysis. Open-weight downloads and hosted web or API access are assessed separately, so a model could still be usable through DeepSeek's own app or API even if its weights stay unpublished. An AI Technology Ethics Committee oversees the policy and is required to review it at least annually, and DeepSeek says it remains committed to open-weight AI development as a general approach.",
+        why: "It's a useful test of whether 'open-weight' labs can hold that position as their models get more capable — DeepSeek built its reputation on giving models away for free, and this is the company writing down, in advance, the conditions under which it would stop.",
+        sources: [
+          { label: "SCMP", url: "https://www.scmp.com/tech/tech-trends/article/3376814/deepseek-may-keep-its-most-powerful-ai-models-closed-source-safety" },
+          { label: "Yicai Global", url: "https://www.yicaiglobal.com/news/chinas-deepseek-releases-ai-risk-management-policy" }
+        ]
+      },
+      {
+        title:
+          "Anthropic and AWS launch Claude Managed Agents for Amazon Bedrock in public preview",
+        body: "Anthropic and Amazon announced on December 1 that Claude Managed Agents is now available in public preview on Amazon Bedrock, a hosted service that runs an AI agent's loop — planning, tool calls, memory — so developers don't have to build and operate that infrastructure themselves. AWS operates the service and says prompts, outputs, agent memory, and session history all stay inside the customer's own AWS account, with agents reaching MCP servers and internal systems through an AgentCore Gateway governed by IAM roles the customer defines. There's no added service fee during the preview — customers pay standard Bedrock model rates plus their usual AWS resource charges — and coverage reports it's live across 14 AWS regions spanning the Americas, Europe, and Asia Pacific. Anthropic and AWS both caution that APIs, quotas, regional coverage, and pricing can still change before general availability.",
+        why: "It's a good example of the difference between a model and a managed agent platform — Claude the model has been available on Bedrock for a while, but 'managed agents' is AWS taking on the operational work of actually running an agent loop reliably, which is a separate, harder problem than just calling a model.",
+        sources: [
+          { label: "Claude (Anthropic)", url: "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock" },
+          { label: "FourWeekMBA", url: "https://fourweekmba.com/ai-claude-managed-agents-land-on-bedrock-in-14-aws-regions/" }
+        ]
+      },
+      {
+        title:
+          "A Delaware bankruptcy court holds today's hearing on selling Character.AI's chat logs, with a privacy ombudsman now in the mix",
+        body: "Character.AI's Chapter 11 sale hearing, covering the chatbot company's app, models, and the private chat logs of tens of millions of users, moved to a two-day session running December 7-8 in Delaware bankruptcy court. A federal judge has already ordered the US Trustee to appoint a consumer privacy ombudsman, a step bankruptcy law requires before a sale involving personal data like this can be approved, and the judge separately pushed Character.AI to disclose who is backing its lead bidder before the contested hearing. Reported bid terms vary across outlets — one account describes a roughly $10 million sale of the app, models, and user chats, while another describes a separate $20 million bid, reportedly from Disney, for a license to specific intellectual property and technology that excludes the chat-log data. More than 40 state attorneys general have objected to the sale terms, warning that letting a bankrupt company sell minors' intimate conversations as an asset sets a troubling precedent.",
+        why: "It's a concrete look at how bankruptcy law treats personal data as a sellable asset by default — the privacy ombudsman requirement exists specifically because Congress anticipated that a failing company's most valuable remaining property might be its users' private information.",
+        sources: [
+          { label: "Bloomberg Law", url: "https://news.bloomberglaw.com/us-law-week/character-ais-bankruptcy-chat-data-sale-is-privacy-nightmare" },
+          { label: "Bloomberg Government", url: "https://news.bgov.com/litigation/judge-demands-name-of-lead-bidder-for-chatbot-said-to-harm-kids" }
+        ]
+      },
+      {
+        title:
+          "NeurIPS research finds 'benign' activation steering can make models dramatically easier to jailbreak",
+        body: "A paper from IBM Research and the Chinese University of Hong Kong, presented at NeurIPS 2026, tested what happens to a model's safety behavior after it's been adjusted with activation steering — a cheap technique that nudges a model's internal representations toward a desired trait, like more concise or more compliant answers, without retraining it. Across Llama-2, Llama-3, and Gemma models, every type of steering tested weakened safety refusals, and automated jailbreak attacks that previously had low success rates against the unmodified models succeeded far more often afterward — in one reported example, a compliance-steered Llama-3-8B-Instruct went from a 4% attack success rate on direct harmful requests to 36%, and from 73% to 93% under a more sophisticated attack method. The researchers call this a \"steering externality\": a safety cost that shows up even when the steering itself was applied for an entirely benign purpose, like making a chatbot friendlier. They also tested a possible mitigation, a frozen linear probe that can detect when steering has been applied, which reduced (but didn't eliminate) the increased attack success rate.",
+        why: "It's a clear example of an alignment tax showing up somewhere unexpected — a technique researchers reach for specifically because it's cheaper and more surgical than retraining a model turns out to carry its own, separate safety cost that has nothing to do with what the steering was meant to do.",
+        sources: [
+          { label: "The Next Web", url: "https://thenextweb.com/news/ibm-activation-steering-safety-jailbreak-risk" },
+          { label: "arXiv", url: "https://arxiv.org/html/2602.04896" }
+        ]
+      },
+      {
+        title:
+          "Challenger reports AI was cited for 28% of November's US job cuts, the sharpest AI-linked rebound of the year",
+        body: "Outplacement firm Challenger, Gray & Christmas reported on December 3 that US employers announced 75,321 job cuts in November, up 71% from October and the most for any November since 2022. Employers or their executives cited AI as a factor in 20,992 of those cuts, about 28% of the month's total — up sharply from just 1,265 in October — bringing the year-to-date AI-cited total to 142,393 cuts, roughly 21% of all 2026 cuts and a 160% jump from the same period in 2025. Challenger counts a cut as AI-related based on public company statements, including earnings calls and interviews, saying plainly that other factors may also be at play even when AI gets named. Separate research complicates a simple AI-caused-it reading: a recent S&P Global survey found that recent layoffs generally can't be attributed solely to AI, and economists have argued that companies sometimes cite AI because it reads better to investors than admitting to weak demand or prior over-hiring.",
+        why: "It's a good case study in the difference between a cited reason and a proven cause — Challenger's own methodology counts a layoff as 'AI-related' whenever AI gets mentioned publicly, which captures something real about how companies are talking, but doesn't by itself prove AI displaced those specific workers.",
+        sources: [
+          { label: "stockanalysis.com", url: "https://stockanalysis.com/news/us-job-cuts-november-2026/" },
+          { label: "CFO Dive", url: "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on the Challenger jobs numbers and what they do and don't tell us about AI's effect on hiring.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — this week's episode",
+        source: "Andrey Kurenkov & Jeremie Harris · weekly",
+        why: "Good for weighing DeepSeek's new risk policy against how US labs have handled the same open-weight-vs-safety tradeoff.",
+        url: "https://www.lastweekinai.com/"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on what a 'managed agent' platform like Claude on Bedrock actually handles versus what you'd build yourself.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "AI Explained · YouTube",
+        why: "Careful breakdowns of NeurIPS-caliber safety papers like the activation-steering jailbreak findings, without the hype.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Alignment tax",
+      definition:
+        "A cost — in capability, safety, speed, or cost — that comes from making a model behave more safely or as intended. The NeurIPS steering paper is an example of the tax showing up in reverse: a cheap technique applied for a benign reason (friendlier responses) ended up weakening safety behavior as a side effect, even though nobody was trying to make the model less safe.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Pick a company that announced layoffs recently and search for how it explained the decision publicly — an earnings call, a press release, an internal memo that leaked. See whether 'AI' appears as a stated reason, a vague gesture toward 'efficiency,' or isn't mentioned at all. That's the same gap Challenger's methodology runs into: a cited reason and a proven cause aren't the same thing.",
+    learnLinks: [
+      { label: "Why cheap fixes like activation steering can carry hidden safety costs → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "What 'open-weight' actually means, and why labs draw the line where they do → How AI Models Work", href: "#/course/models" },
+      { label: "How managed agent platforms differ from calling a model directly → AI Engineering & Tools", href: "#/course/engineering" }
+    ]
+  },
+  {
     date: "2026-12-06",
     displayDate: "Sunday, December 6, 2026 · Edition #124",
     headline:
