@@ -13,6 +13,109 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-08",
+    displayDate: "Tuesday, December 8, 2026 · Edition #126",
+    headline:
+      "OpenAI and Anthropic's joint cryptography disclosure draws fresh reporting on an elliptic-curve weakness as Bitcoin slides, the White House AI Task Force sets a December 31 deadline for six labs to hire external safety auditors, Cognition raises $3 billion at a $78 billion valuation, Amazon open-sources a 1.1-trillion-parameter coding model called Ergo, and Alibaba releases a multimodal Qwen4 model built to run on a single GPU",
+    summary:
+      "Today's edition is about the gap between finding a problem and being allowed to say exactly what it is. Two rival AI labs jointly disclosed a cryptography weakness while declining to name it, and follow-up reporting pointed at the math behind Bitcoin and Ethereum signatures without anyone confirming the details. Meanwhile a White House-brokered safety accord got its first hard deadline, and three separate funding and model-release stories showed how fast the money and the open-weight models are still moving underneath all of it.",
+    stories: [
+      {
+        title:
+          "OpenAI and Anthropic's joint cryptography statement draws reporting pointing at an elliptic-curve weakness, as Bitcoin slides",
+        body: "On December 5, Anthropic and OpenAI published a rare joint statement saying researchers at each company separately found weaknesses in some widely used internet cryptography while testing unreleased frontier models, with OpenAI independently reproducing Anthropic's findings. The companies describe the weaknesses as mathematical rather than software bugs, say they don't affect NIST's post-quantum cryptography standards, and call them \"not an immediate threat to the public\" — but neither lab has named the specific algorithm or curve affected, citing concern about publishing anything that could help build new attacks. Reporting relayed from the New York Times on December 7-8 describes the flaw as involving elliptic-curve cryptography, the math underpinning Bitcoin and Ethereum transaction signatures, though no public evidence confirms any live blockchain network has actually been compromised. Both labs say they're accelerating their own migration to post-quantum cryptography, targeting the first half of 2027 for critical systems, and the finding was referenced in a December 2 joint advisory from the NSA, CISA, and the Office of the National Cyber Director. Bitcoin fell sharply following the reporting.",
+        why: "It's a rare case of two competing labs coordinating a disclosure instead of racing to publish first — and a concrete example of a capability cutting both ways, since the same model skill that can find a cryptographic weakness is also what makes the labs cautious about describing it in public.",
+        sources: [
+          { label: "TechCrunch", url: "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" },
+          { label: "The Block", url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185" }
+        ]
+      },
+      {
+        title:
+          "White House AI Task Force sets a December 31 deadline for six labs to hire external safety auditors",
+        body: "Six signatories to a White House AI accord — SpaceX, Google, Meta, Nvidia, OpenAI, and Anthropic — agreed at a December 3 meeting to each have an internal AI safety team in place and an external safety auditor hired by December 31, 2026, according to reporting on the meeting. A further deadline reportedly requires each company to stand up an independent, board-level compliance committee by January 31, 2027. The accord is voluntary, with no stated penalty for missing either date, and as of this week neither the White House nor any signatory had published the underlying agreement itself.",
+        why: "It's a useful marker for watching whether a voluntary safety commitment produces anything checkable — an external auditor is a concrete fact you can later ask about (who is it, what did they find), unlike a general promise to take safety seriously.",
+        sources: [
+          { label: "The Next Web", url: "https://thenextweb.com/news/ai-safety-auditors-deadline-trump-task-force-accord" },
+          { label: "FourWeekMBA", url: "https://fourweekmba.com/ai-trump-ai-task-force-sets-dec-31-auditor-deadline-for-6-labs/" }
+        ]
+      },
+      {
+        title:
+          "Cognition raises more than $3 billion at a $78 billion valuation",
+        body: "AI coding startup Cognition, maker of the Devin coding agent, announced on December 3 that it closed a funding round of more than $3 billion at a $78 billion valuation — roughly triple the $26 billion valuation it held in May and well above the $48 billion mark from its September round. Founders Fund, General Catalyst, Lightspeed, Khosla Ventures, and Avenir led the round. Cognition says its annualized revenue run rate rose from roughly $900 million in September to more than $1.4 billion now, which puts the new valuation at roughly 56 times that run rate, a multiple the company hasn't backed with audited financials.",
+        why: "It's a clean data point in the debate over AI revenue multiples — a company can be growing fast in absolute dollar terms while still being priced at a multiple that only makes sense if that growth keeps compounding for years.",
+        sources: [
+          { label: "Techloy", url: "https://www.techloy.com/brief/ai-coding-startup-cognition-raises-3b-at-78b-valuation-qqjxuv/" },
+          { label: "citybiz", url: "https://www.citybiz.co/?p=941996" }
+        ]
+      },
+      {
+        title:
+          "Amazon open-sources Ergo, a 1.1-trillion-parameter coding model, at AWS re:Invent",
+        body: "Amazon released Ergo on December 1 at AWS re:Invent, an open-weight mixture-of-experts model built for software engineering and AI agent workflows, with 1.1 trillion total parameters and roughly 55 billion active per token. The model supports a 1-million-token context window, is free to download on Hugging Face under a commercial-use license, and is also available through Amazon Bedrock at $1/$3 per million input/output tokens. Amazon says Ergo ranks first among US open-weight models on all seven coding benchmarks it published, though independent comparisons are more mixed — Moonshot's Kimi K3.1 Pro reportedly beats it on several of the same tests. Running Ergo yourself is demanding: Amazon's own guidance lists a minimum self-hosting setup of four GB300-class GPUs.",
+        why: "It's a good look at what 'open-weight' means in practice at this scale — the weights are free to download, but a 1.1-trillion-parameter model is out of reach for almost anyone without serious GPU infrastructure, so 'open' and 'accessible' aren't the same thing.",
+        sources: [
+          { label: "Unite.AI", url: "https://www.unite.ai/amazon-releases-open-weight-ergo-model-for-agentic-coding" },
+          { label: "Decrypt", url: "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding" }
+        ]
+      },
+      {
+        title:
+          "Alibaba releases Qwen4-35B-A3B, a multimodal open-weight model built to run on a single GPU",
+        body: "Alibaba's Qwen team released Qwen4-35B-A3B on December 4 under the Apache 2.0 license, an open-weight multimodal model that accepts text, image, and video input and natively supports a 1,048,576-token context window on a single GPU. The model uses a hybrid architecture mixing linear and sparse attention across 40 layers with a 256-expert mixture-of-experts stack, with roughly 35 billion total parameters and about 3-4 billion active per token depending on the source. Weights are available on Hugging Face in BF16, FP8, and GGUF formats, and Alibaba says an official API will follow soon. Benchmark comparisons against Alibaba's own larger Qwen3.8 models come from the company's release materials and haven't been independently reproduced.",
+        why: "It's a concrete example of a trend in open-weight releases — packing a million-token context window into a model small enough to run on a single consumer-class GPU, rather than chasing raw parameter count.",
+        sources: [
+          { label: "TechNode", url: "https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/" },
+          { label: "Let's Data Science", url: "https://letsdatascience.com/news/alibaba-qwen-releases-open-weight-qwen4-35b-a3b-under-apache-dfa38350" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on the OpenAI/Anthropic cryptography statement and what the Bitcoin market reaction does and doesn't tell us about how serious it is.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · The New York Times · weekly",
+        why: "Good for the cryptography story specifically, since it was the NYT's own reporting that pushed the elliptic-curve detail into public view.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on open-weight releases like Amazon's Ergo and Alibaba's Qwen4-35B-A3B, and what the total-vs-active parameter split actually means for running them.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "AI Explained · YouTube",
+        why: "Careful, hype-free breakdowns of claims like the cryptography weakness, including how much of the reporting is confirmed versus inferred.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Mixture-of-experts (MoE)",
+      definition:
+        "A model architecture that splits a network into many specialized sub-networks (\"experts\"), but activates only a small subset of them for each input token — so a model can have a huge total parameter count while the compute cost per token stays far lower. Amazon's Ergo (1.1 trillion total parameters, ~55 billion active) and Alibaba's Qwen4-35B-A3B (~35 billion total, ~3-4 billion active) both use this, which is why model announcements now report 'total parameters' and 'active parameters' as two separate numbers.",
+      link: "#/course/models"
+    },
+    tryThis:
+      "Open the Hugging Face model card for Amazon's Ergo or Alibaba's Qwen4-35B-A3B and find the 'total parameters' and 'active parameters' figures. Divide one by the other — that ratio is roughly the fraction of the model that actually runs on each token, which is the real story behind how a trillion-parameter open-weight model can still be practical to serve.",
+    learnLinks: [
+      { label: "How mixture-of-experts models trade total size for per-token compute → How AI Models Work", href: "#/course/models" },
+      { label: "Why 'open-weight' isn't the same as 'easy to run yourself' → AI Engineering & Tools", href: "#/course/engineering" },
+      { label: "What a voluntary safety accord can and can't guarantee → AI Safety, Ethics & Policy", href: "#/course/safety" }
+    ]
+  },
+  {
     date: "2026-12-07",
     displayDate: "Monday, December 7, 2026 · Edition #125",
     headline:
