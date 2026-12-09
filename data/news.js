@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-09",
+    displayDate: "Wednesday, December 9, 2026 · Edition #127",
+    headline:
+      "Bloomsbury collects its first payment from Anthropic's $1.5 billion book settlement, Samsung nears a $15 billion all-cash deal for data-center cooling maker Modexus, a leaked revenue-growth report sends OpenAI-linked stocks tumbling, and ARC Prize crowns its 2026 ARC-AGI-2 winner while the harder ARC-AGI-3 prize goes unclaimed again",
+    summary:
+      "Today's edition is about money moving — or not — at several points in the AI pipeline at once. A long-running copyright settlement finally started paying out to authors and publishers, a South Korean conglomerate moved to buy its way into AI's unglamorous cooling infrastructure, and a leaked growth number wiped billions off chip and cloud stocks in a single day. Meanwhile, a closely watched reasoning benchmark showed both how far AI systems have come this year and how far they still have to go.",
+    stories: [
+      {
+        title:
+          "Bloomsbury receives its first payment, £7.2 million, from Anthropic's $1.5 billion book-piracy settlement",
+        body: "Bloomsbury Publishing said on December 7 that it has received its first payment — £7.2 million, about $9.3 million — from the $1.5 billion class-action settlement Anthropic reached with authors and publishers over pirated books used in AI training. The U.S. District Court for the Northern District of California lists roughly 14,087 Bloomsbury titles as covered by the settlement, at a rate of about $3,000 per work, which under standard trade terms splits evenly between author and publisher. Bloomsbury has previously estimated its eventual total recovery at closer to £14 million, so this first payment covers only part of what it expects, with further payments depending on the settlement's ongoing claims administration. The payment doesn't establish that any specific Bloomsbury book was used to train a commercially released Anthropic model — the settlement resolved claims over pirated training data broadly, not on a book-by-book or model-by-model basis.",
+        why: "It's one of the first times money from a major AI copyright settlement has actually landed in a publisher's account rather than just being announced — a useful reminder that even a 'resolved' $1.5 billion settlement can take many months to turn into an actual check.",
+        sources: [
+          { label: "Unite.AI", url: "https://www.unite.ai/bloomsbury-receives-first-payment-in-anthropic-copyright-settlement/" },
+          { label: "The Next Web", url: "https://thenextweb.com/news/bloomsbury-first-anthropic-settlement-payment" }
+        ]
+      },
+      {
+        title:
+          "Samsung nears a roughly $15 billion all-cash deal for Modexus, a data-center cooling maker",
+        body: "Bloomberg reported on December 4 that Samsung Electronics is in advanced talks to acquire Modexus, a data-center cooling company, for roughly $15 billion in cash — a figure Samsung has not confirmed, with Bloomberg's own sources cautioning the talks could still fall apart. Modexus's data-center cooling revenue grew 95% year-over-year to about $439.7 million in its most recent quarter, reflecting surging demand for liquid and precision cooling as AI data centers pack in more power-hungry chips. If completed, the deal would be the largest overseas acquisition in Samsung's history, well above the roughly $8 billion it paid for Harman in 2017. Modexus shares jumped on the report but kept trading below the implied offer price, a sign investors aren't fully pricing in a completed deal.",
+        why: "It's a reminder that the AI boom's biggest winners aren't only chip and model companies — surging demand for AI compute is also pulling buyers toward the unglamorous infrastructure, like industrial cooling systems, that keeps that compute from overheating.",
+        sources: [
+          { label: "Bloomberg Law", url: "https://news.bgov.com/esg/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions" },
+          { label: "Tech Times", url: "https://www.techtimes.com/articles/332284/20261207/samsung-said-near-15-billion-modine-deal-31-times-ebitda-nvidia-says-ai-racks-skip-chillers.htm" }
+        ]
+      },
+      {
+        title:
+          "A report that OpenAI's revenue growth has stalled sends AI and chip stocks tumbling",
+        body: "A report that OpenAI's revenue growth has stalled sent AI and chip stocks lower on December 4. According to the reporting, OpenAI ended November at roughly $50 billion in annualized revenue — about 20% below its internal target for the quarter — with growth essentially flat since the end of the third quarter, a slowdown the reporting partly ties to a sluggish reception for OpenAI's newer GPT-6.2 model. Nvidia, AMD, and Broadcom each fell between roughly 3.7% and 5.6% on the news, Oracle dropped about 7.7%, and SoftBank — which holds roughly an 11% stake in OpenAI — slid around 10%. OpenAI has pushed back on similar reports before, calling an earlier one from April 'prime clickbait,' and has not confirmed or denied this round of figures.",
+        why: "It shows how tightly a handful of AI-infrastructure stocks are now tied to one private company's unaudited internal numbers — a single leaked growth figure can move tens of billions of dollars in Nvidia, Oracle, and SoftBank's market value in a single day.",
+        sources: [
+          { label: "Winbuzzer", url: "https://winbuzzer.com/2026/12/04/ai-stocks-fall-as-openai-reportedly-trails-revenue-target-xcxwbn/" },
+          { label: "Tom's Hardware", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/market-slumps-as-openai-reportedly-misses-internal-targets-for-active-users-and-revenue-nvidia-oracle-amd-and-coreweave-shares-all-tremble-on-the-news" }
+        ]
+      },
+      {
+        title:
+          "ARC Prize names its 2026 ARC-AGI-2 Grand Prize winner, while the harder ARC-AGI-3 prize goes unclaimed again",
+        body: "ARC Prize announced its 2026 competition results on December 4: a competitor entering as 'Fields Model' won the ARC-AGI-2 Grand Prize with a private-leaderboard score of roughly 91%, clearing the contest's 85% bar for the first time since the prize was introduced. The ARC-AGI benchmarks test abstract visual reasoning on puzzle-like grids that are designed to be easy for people but hard for AI systems to generalize to from only a handful of examples. Four teams cleared the 85% threshold on ARC-AGI-2 this year, which is part of why ARC Prize had already rolled out a harder successor, ARC-AGI-3, whose own $700,000 Grand Prize went unclaimed for another year. Reported scores for individual teams vary slightly between organizer and competitor accounts, so exact margins should be treated as provisional until ARC Prize publishes its full technical write-up.",
+        why: "Watching how fast a benchmark gets 'solved' — and how quickly its creators roll out a harder one right behind it — is one of the better ways to track real reasoning progress in AI, separate from any single lab's own marketing claims.",
+        sources: [
+          { label: "ARC Prize", url: "https://arcprize.org/competitions/2026" },
+          { label: "explainX.ai", url: "https://explainx.ai/blog/arc-prize-2026-results-yi-chia-chen-fields-model-91-percent-arc-agi-2-grand-prize-december-2026" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on the OpenAI revenue-slowdown report and what it actually means for the chip and cloud stocks that fell on the news.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "A weekly roundup format that's well suited to connecting this week's ARC Prize results with the broader state of AI reasoning benchmarks.",
+        url: "https://lastweekin.ai/"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on how the ARC-AGI-2 winning approach actually works, and what separates it from models that still fail the benchmark.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "AI Explained · YouTube",
+        why: "Careful, hype-free breakdowns of benchmark claims like ARC-AGI-2, including how much of a 'win' reflects genuine reasoning versus benchmark-specific tricks.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "ARC-AGI benchmark",
+      definition:
+        "A family of puzzle-based benchmarks (ARC-AGI-1, -2, and -3) built by the ARC Prize Foundation to test abstract visual reasoning: each puzzle shows a few input-output grid examples and asks a model to infer the hidden rule and apply it to a new grid, without having seen that rule in training. The puzzles are designed to be easy for most humans but hard for AI systems that rely on pattern-matching from training data rather than genuine on-the-fly reasoning, which is why a model can score well on many other benchmarks while still failing ARC-AGI.",
+      link: "#/course/engineering"
+    },
+    tryThis:
+      "Visit the ARC Prize website and try a few ARC-AGI-1 puzzles yourself before looking at the answer. Notice how you solve them — by spotting a pattern and testing it on the new grid — and compare that to how an AI model would have to do the same thing using only the examples in its prompt, with no chance to learn the specific puzzle type in advance.",
+    learnLinks: [
+      { label: "Why benchmarks get 'solved' and then replaced by harder ones → AI Engineering & Tools", href: "#/course/engineering" },
+      { label: "How to read a leaked or unaudited revenue figure skeptically → Reading AI News Critically", href: "#/course/industry" },
+      { label: "What a corporate acquisition like Samsung's signals about AI infrastructure demand → The AI Industry", href: "#/course/industry" }
+    ]
+  },
+  {
     date: "2026-12-08",
     displayDate: "Tuesday, December 8, 2026 · Edition #126",
     headline:
