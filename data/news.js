@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-10",
+    displayDate: "Thursday, December 10, 2026 · Edition #128",
+    headline:
+      "Google starts selling Gemini-powered smart glasses today, OpenAI's unverified claim to have disproved part of the Poincaré conjecture keeps mathematicians checking its proofs, YouTube stops paying subscription royalties for fully AI-generated songs, and a leaked iOS 27.3 beta shows Apple slashing free Siri AI usage limits by up to 94%",
+    summary:
+      "Today's edition spans a product launch, a disputed research claim, and two very different ways platforms are drawing lines around AI content and AI access. Google's smart glasses show voice-first AI assistants moving off the phone and onto your face as a real consumer product, while OpenAI's math claim is a reminder that a company's own unreviewed paper isn't the same as the research community confirming a result. Meanwhile YouTube and Apple are each deciding, in their own ways, how much AI to let through for free.",
+    stories: [
+      {
+        title:
+          "Google starts selling Gemini-powered \"Intelligent Eyewear\" today, with Warby Parker and Gentle Monster frames",
+        body: "Google's audio-only Intelligent Eyewear line — Android XR glasses built with Samsung and Qualcomm, designed in partnership with Warby Parker and Gentle Monster — goes on sale in stores and online today, December 10, after pre-orders opened November 12. Warby Parker frames start at $395 across three styles and 14 variations; Gentle Monster frames start at $449 across six frames and 16 variations. The glasses have no display and rely on the Gemini assistant for voice features like live translation and navigation, and work with both Android and iPhone handsets, though Google says Gemini account access on the glasses is currently limited to the U.S. and South Korea — leaving UK buyers with no price or release date yet.",
+        why: "It's Google's most direct answer yet to Meta's Ray-Ban smart glasses, and a sign that voice-first AI assistants are moving off the phone screen and onto consumer hardware people wear all day, not just staying a demo.",
+        sources: [
+          { label: "Google", url: "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/" },
+          { label: "Road to VR", url: "https://roadtovr.com/android-xr-warby-parker-gentle-monster-release-date-price/" }
+        ]
+      },
+      {
+        title:
+          "OpenAI says an internal model disproved part of the Poincaré conjecture — mathematicians haven't confirmed it yet",
+        body: "OpenAI said on December 4 that an unreleased internal model had constructed infinitely many \"exotic\" four-dimensional spheres, a result that, if correct, would disprove the smooth four-dimensional Poincaré conjecture — the one case of the problem left open since Grigori Perelman solved the three-dimensional version two decades ago. The company posted six manuscripts, led by a 177-page preprint titled \"Exotic four-spheres detected by Khovanov homology,\" built on a knot-theory invariant from Johns Hopkins mathematician Mikhail Khovanov. OpenAI says part of the argument was checked using the formal-verification language Lean, but outside mathematicians — including Ciprian Manolescu of Stanford and Paul Wedrich of the University of Hamburg — say they've only just begun independently checking the proofs, and none of the work is peer-reviewed yet.",
+        why: "It's a clean example of how to read a big AI research claim responsibly: a company posting its own unreviewed paper isn't the same as the broader research community confirming a result, however impressive the formally-verified piece of it sounds.",
+        sources: [
+          { label: "officechai", url: "https://officechai.com/ai/openai-says-it-has-disproved-the-smooth-4d-poincare-conjecture-the-last-open-piece-of-maths-most-famous-shape-problem/" },
+          { label: "Let's Data Science", url: "https://letsdatascience.com/news/openai-posts-preprint-claiming-disproof-of-smooth-4d-poincar-eb5de7ce" }
+        ]
+      },
+      {
+        title:
+          "YouTube stops paying subscription royalties for fully AI-generated songs",
+        body: "YouTube announced on December 4 that it is removing fully AI-generated tracks from the royalty pools that pay out YouTube Premium and YouTube Music subscription revenue, while songs with only partial AI involvement are unaffected. The tracks aren't being removed from the platform, and uploaders can still earn advertising revenue on them if they follow YouTube's existing monetization rules. Alongside the payout change, YouTube is rolling out a detection tool aimed at catching AI-generated songs that clone a real, participating artist's singing voice. YouTube hasn't said how it will determine which tracks count as \"fully\" AI-generated, or when the change will reach every creator.",
+        why: "It's one of the first times a major platform has drawn a direct, money-based line between AI-assisted and fully AI-generated content — a distinction that will only get harder to enforce as the two become harder to tell apart.",
+        sources: [
+          { label: "Tech Times", url: "https://www.techtimes.com/articles/332301/20261207/youtube-music-cuts-payouts-fully-ai-generated-tracks-keeps-them-platform.htm" },
+          { label: "RouteNote", url: "https://routenote.com/radar/youtube-music-to-stop-paying-subscription-royalties-for-fully-ai-generated-music/" }
+        ]
+      },
+      {
+        title:
+          "Leaked iOS 27.3 beta shows Apple cutting free Siri AI usage limits by up to 94%",
+        body: "Testing of the iOS 27.3 beta by developer pdfu, reported December 7, found that Apple's daily cap on advanced Siri AI requests dropped sharply for free and 50GB-iCloud users — from roughly 320 requests per device down to about 20. A household running three devices on a 2TB iCloud plan reportedly fell from about 960 combined daily requests to 140. Apple hasn't published these figures itself — its support documentation only describes the allowance as \"generous\" — and reports note the numbers could still change before iOS 27.3 ships publicly, expected later this month. The tighter limits reportedly don't yet apply in the EU, UK, China, Brazil, and South Korea.",
+        why: "Usage caps like this are the same tradeoff every AI product makes on its free tier — give away just enough to be useful, while reserving the heaviest, most expensive model calls for paying customers.",
+        sources: [
+          { label: "Cult of Mac", url: "https://www.cultofmac.com/news/siri-ai-daily-limits-ios-27-3-leak" },
+          { label: "Macworld", url: "https://www.macworld.com/article/3302811/siri-ais-exact-usage-limits-in-ios-27-3-revealed-get-ready-to-start-paying.html" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Google's smart-glasses launch and whether OpenAI's math claim holds up once outside mathematicians finish checking it.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Builder-level detail on how Lean formal verification works and what it does — and doesn't — confirm in OpenAI's exotic-four-spheres papers.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "AI Explained · YouTube",
+        why: "Careful, hype-free breakdowns of big unverified research claims like OpenAI's Poincaré conjecture announcement.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A mainstream-friendly look at Google's push into AI smart glasses and what it signals about the next phase of consumer AI hardware.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      }
+    ],
+    term: {
+      word: "preprint",
+      definition:
+        "A research paper shared publicly — often on a site like arXiv or alphaXiv — before it has undergone formal peer review by independent experts in the field. Preprints let researchers and companies share results quickly, but a claim in one hasn't yet been checked, replicated, or vetted by anyone outside the group that wrote it. That's exactly the stage OpenAI's Poincaré conjecture claim is at right now: posted, but not yet confirmed.",
+      link: "#/course/industry"
+    },
+    tryThis:
+      "Pick one of today's four stories and try to find its original source — OpenAI's actual preprint, Google's blog post, or YouTube's policy announcement — rather than relying only on secondhand coverage. Notice what details get added, dropped, or rounded off between the primary source and the news write-ups about it.",
+    learnLinks: [
+      { label: "Why a preprint isn't the same as a confirmed result → Reading AI News Critically", href: "#/course/industry" },
+      { label: "How free-tier usage limits and pricing tiers work across AI products → AI Models", href: "#/course/models" },
+      { label: "What Gemini-powered hardware like smart glasses means for AI assistants → AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-09",
     displayDate: "Wednesday, December 9, 2026 · Edition #127",
     headline:
