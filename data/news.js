@@ -13,6 +13,108 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-11",
+    displayDate: "Friday, December 11, 2026 · Edition #129",
+    headline:
+      "Google ships Nano Banana 3 with object-level photo editing, the US charges an executive with smuggling Nvidia chips to China, the EU's AI content-marking rule kicks in for older generative tools, and OpenAI retires ChatGPT's original voice modes today",
+    summary:
+      "Today's edition is about guardrails catching up with products that already shipped: a new image model arrives with built-in watermarking baked in, a chip-smuggling case and congressional scrutiny test how enforceable export controls really are, and an EU labeling deadline turns what used to be a voluntary AI practice into a legal one. Meanwhile OpenAI closes out an older chapter of its own voice product.",
+    stories: [
+      {
+        title:
+          "Google ships Nano Banana 3, an image model that edits one object at a time and splits images into layers",
+        body: "Google released Nano Banana 3 on December 8, rolling out globally inside the Gemini app for users 18 and older, with an API version (model ID gemini-nano-banana-3) available to developers on the paid tier. The model can isolate a single object in a photo and edit just that object while leaving the rest of the scene untouched, split a flat image into separate layers for its background, objects, and text, and generate images with transparent backgrounds and more consistent character appearances across edits. Every image the model creates or edits carries Google's SynthID watermark plus C2PA Content Credentials, both machine-readable markers of AI involvement.",
+        why: "It's a concrete example of a model built for step-by-step creative control rather than one-shot generation — and a reminder that the biggest labs are now building provenance watermarking into a product by default, not bolting it on afterward.",
+        sources: [
+          { label: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" },
+          { label: "TestingCatalog", url: "https://www.testingcatalog.com/google-launches-nano-banana-3-with-layers-and-object-editing/" }
+        ]
+      },
+      {
+        title:
+          "US charges an executive with smuggling Nvidia AI chips to China, as Congress presses Jensen Huang",
+        body: "The Justice Department announced December 8 that it has charged Chinese electronics executive Shuwei Shao with conspiring to divert Nvidia GPUs to China on behalf of a company called Megaspeed, circumventing US export controls on advanced AI chips; the defendants named in the case have not been apprehended. The charges landed the same week Nvidia CEO Jensen Huang faced questioning before the Senate Banking Committee about whether the company's own advocacy for looser export rules has made chip diversion to China easier to pull off. Huang has argued that selling some advanced chips to China legally keeps Chinese buyers dependent on US technology rather than pushing them toward domestic alternatives.",
+        why: "It's a window into how hard compute governance is to enforce in practice — a single approved sale can be legal, while the same chips rerouted through a shell company a step later becomes a federal case.",
+        sources: [
+          { label: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/12/8/us-government-accuses-executive-of-diverting-nvidia-ai-chips-to-china" },
+          { label: "Washington Times", url: "https://www.washingtontimes.com/news/2026/dec/4/nvidia-ceo-jensen-huang-led-push-sell-advanced-ai-chips-china/" }
+        ]
+      },
+      {
+        title:
+          "The EU's AI content-marking deadline arrives for tools that launched before August 2026",
+        body: "December 2 was the deadline for a grace period under Article 50(2) of the EU AI Act, which requires providers of generative AI systems to mark synthetic audio, image, video, and text output in a machine-readable format so it can be detected as AI-generated. Providers of systems already on the market before August 2, 2026 had until December 2 to add that marking; any generative AI system launched on or after August 2, 2026 got no grace period and had to comply immediately. Separate deployer obligations — like disclosing when content shown to the public is a deepfake — were never part of this grace period and already applied.",
+        why: "It turns watermarking schemes like the ones Google and others use from a voluntary industry norm into an enforceable legal requirement for a large slice of the generative AI market, at least inside the EU.",
+        sources: [
+          { label: "European Commission", url: "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act" },
+          { label: "William Fry", url: "https://www.williamfry.com/knowledge/ai-act-prohibitions-and-marking-deadline/" }
+        ]
+      },
+      {
+        title:
+          "OpenAI retires ChatGPT's Advanced and Standard Voice modes today, shifting everyone to GPT-Live",
+        body: "OpenAI notified users on November 10 that it would retire the Advanced Voice and Standard Voice modes in ChatGPT on December 11 — today — in favor of GPT-Live, its newer voice mode that can listen and speak at the same time rather than taking turns. Anyone still using either older mode is automatically switched to GPT-Live, and existing conversation history carries over; Custom GPTs also lose access to Advanced Voice as of today. Read Aloud, which reads written responses out loud, is unaffected and stays available. This is OpenAI's second attempt at retiring Standard Voice — it tried in September 2025 and reversed course after user backlash.",
+        why: "It marks a product line moving from older, cascaded voice systems (speech-to-text, then text model, then text-to-speech) toward real-time speech-to-speech models that can be interrupted and respond mid-sentence.",
+        sources: [
+          { label: "OpenAI Help Center", url: "https://help.openai.com/articles/20001638" },
+          { label: "Android Authority", url: "https://www.androidauthority.com/openai-retiring-chatgpt-advanced-standard-voice-3733978/" }
+        ]
+      },
+      {
+        title:
+          "Microsoft 365 Copilot connectors can now create, edit, and delete content — not just read it",
+        body: "Microsoft's official Copilot release notes, covering changes from November 17 through December 1, 2026, confirm that third-party connectors inside Copilot Chat can now take write actions — creating, editing, and deleting content in a connected app or system — where previously they could only read and summarize it. Each write action still requires the user to explicitly confirm it before Copilot executes it, and IT administrators can disable write-enabled connectors entirely from the Microsoft 365 admin center.",
+        why: "It's a small but telling step in agentic AI design: as assistants gain the ability to actually change things instead of just answering questions, the main safety control becomes a confirmation checkpoint rather than a capability limit.",
+        sources: [
+          { label: "Microsoft Learn", url: "https://learn.microsoft.com/en-us/copilot/release-notes" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Nano Banana 3's launch and the Nvidia chip-smuggling case, as both break in real time.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A mainstream-friendly look at what the EU's AI-marking deadline actually requires, and whether watermarking AI content really works.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context on export-control enforcement and what the Nvidia chip-diversion charges signal about the US-China chip race.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "AI Explained · YouTube",
+        why: "Careful breakdowns of what's actually new in image models like Nano Banana 3, beyond the marketing language.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "watermarking (SynthID / C2PA)",
+      definition:
+        "A machine-readable signal embedded in AI-generated or AI-edited images, audio, video, or text that marks it as artificially generated, even when it looks unaltered to a person. Google's SynthID and the industry-wide C2PA Content Credentials standard are two common implementations. Under the EU AI Act, this kind of marking is no longer just a voluntary feature some labs add — as of this month, providers of most generative AI systems placed on the market before August 2026 are legally required to include it.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "If you have access to an AI image tool, generate or edit an image and look for a visible 'AI-generated' label or a C2PA 'Content Credentials' badge on the file. If you don't see one, check the tool's help pages for how it discloses AI involvement — some do it in metadata you won't see just by looking at the picture.",
+    learnLinks: [
+      { label: "Why export controls try to govern AI by governing chips → The AI Industry", href: "#/course/industry" },
+      { label: "What AI content-marking laws actually require of a provider → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How agentic copilots are gaining the ability to act, not just answer → AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-10",
     displayDate: "Thursday, December 10, 2026 · Edition #128",
     headline:
