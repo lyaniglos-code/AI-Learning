@@ -13,6 +13,108 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-12",
+    displayDate: "Saturday, December 12, 2026 · Edition #130",
+    headline:
+      "Time names Anthropic's Dario Amodei its 2026 Person of the Year, Google DeepMind ships an open cancer-research model called CellGemma, the House stalls its defense bill over AI chip export curbs, and Claude Duet drops its waitlist worldwide",
+    summary:
+      "Today's edition is about AI stepping fully into the mainstream spotlight: a magazine cover, a scientific model aimed squarely at cancer drug discovery, a stalled attempt in Congress to tighten chip exports to China, and a proactive AI agent going from invite-only preview to open access in over 150 countries.",
+    stories: [
+      {
+        title:
+          "Time names Anthropic CEO Dario Amodei its 2026 Person of the Year",
+        body: "Time magazine announced on December 10 that Anthropic co-founder and CEO Dario Amodei is its 2026 Person of the Year, citing both the reach of Claude — which Time says is now used everywhere from classrooms to boardrooms to biolabs — and Amodei's outspoken warnings about the risks of the technology he's building. Amodei was previously part of a group of AI leaders Time honored collectively as 2025's 'Architects of AI.' The magazine's profile describes him as a reluctant businessman running one of the world's fastest-growing companies, and notes that opinions of him are sharply divided.",
+        why: "It's a sign of how central a handful of AI lab leaders have become to the broader cultural conversation about technology — not just as executives, but as the public face of arguments about AI's risks and benefits.",
+        sources: [
+          { label: "WSB-TV", url: "https://www.wsbtv.com/news/trending/time-person-year-who-is-anthropic-ceo-dario-amodei/ODYT3IOMOFDQRFL5RDNLDONSGE/" },
+          { label: "Dawn", url: "https://www.dawn.com/news/1960526" }
+        ]
+      },
+      {
+        title:
+          "Google DeepMind releases CellGemma, an open model that predicts how cells respond to drugs",
+        body: "Google DeepMind introduced CellGemma on December 1, an open model built on its Gemma 4 architecture that predicts how human cells will respond to candidate treatments before any lab work begins, aiming to speed up cancer drug screening. The model was trained on more than 564 million recorded cell states and can run on a single modern workstation GPU. In one demonstration, researchers used it to run over a million virtual simulations across nearly 20,000 genes and 15,000 drug compounds to find a compound that makes thyroid cancer cells more visible to CAR T-cell immunotherapy — a lab result that held up in follow-up testing, though DeepMind is clear this is a proof of concept in specific cell lines, not a validated treatment in patients.",
+        why: "It's a good example of a 'foundation model' built for a narrow scientific domain rather than general chat — trained on biological data instead of text, and judged by how well its predictions hold up in a real lab, not by benchmark scores.",
+        sources: [
+          { label: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" },
+          { label: "DeepMind", url: "https://deepmind.google/models/gemma/cellgemma/" }
+        ]
+      },
+      {
+        title:
+          "The House fails to advance its defense bill after Republicans split over AI chip export curbs on China",
+        body: "The House voted 197-224 on December 10 against a procedural rule needed to bring the annual National Defense Authorization Act to the floor, with 14 Republicans joining Democrats in opposition — eight minutes after a separate procedural vote on the same rule had passed. The version of the bill at issue folds in several AI-related measures, including the AI Overwatch Act, the Chip Security Act, and the MATCH Act, which together would add tracking requirements and tighten restrictions on advanced chip sales to China. The top Democrat on the House Armed Services Committee said there isn't yet a clear path forward for passing the bill this year.",
+        why: "It shows how AI chip policy has become genuinely contested within a single party, not just between parties — some Republicans want tougher export controls on China while others worry about ceding chip markets to competitors.",
+        sources: [
+          { label: "Americanbazaaronline", url: "https://americanbazaaronline.com/2026/12/09/us-house-to-vote-on-defense-bill-with-new-china-tech-curbs-following-nvidia-scandal-494272/" },
+          { label: "SCMP", url: "https://www.scmp.com/tech/tech-war/article/3377386/us-congress-weigh-2027-defence-bill-plugging-china-ai-chip-export-loopholes" }
+        ]
+      },
+      {
+        title:
+          "Claude Duet exits research preview and opens worldwide without a waitlist",
+        body: "Anthropic's proactive AI agent app, Claude Duet, came out of research preview on December 10, dropping the waitlist that had controlled access since its October 21 launch. It's now available to Pro and Max subscribers in more than 150 countries, though the EEA, UK, and Switzerland aren't included yet, and Team and Enterprise plans still aren't supported. Duet still runs on Claude Opus 5.5 by default, works in the background across a user's connected apps and accounts, and asks for approval before doing anything consequential like sending a message or making a payment.",
+        why: "It's a concrete milestone in the shift from AI you talk to toward AI that works on its own in the background and only interrupts you when it actually needs a decision — and a sign Anthropic thinks that pattern is ready for a much bigger audience.",
+        sources: [
+          { label: "SiliconANGLE", url: "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/" }
+        ]
+      },
+      {
+        title:
+          "Anthropic is set to join the Nasdaq-100 on December 21, weeks after its IPO",
+        body: "Nasdaq announced on December 3 that Anthropic will enter the Nasdaq-100 index before markets open on December 21, using the exchange's 'fast entry' rule for newly listed companies rather than waiting for the index's next scheduled reconstitution. Anthropic went public on November 19 at $83 a share, raising $81.3 billion, and its market value has since been reported around $1.62 trillion. More than 200 investment products that track the Nasdaq-100, holding over $800 billion in combined assets, will need to buy Anthropic shares to match the index — though analysts point to SpaceX's roughly 7% drop after its own index entry in July as a reason the effect isn't guaranteed, and note a December 15 lock-up expiration for Anthropic insiders could add volatility just before entry.",
+        why: "It's a reminder that an AI lab's safety research and its stock price are now tied together in ways that didn't exist a few years ago — index inclusion forces huge pools of passive index-fund money to hold Anthropic shares regardless of what any individual investor thinks of the company.",
+        sources: [
+          { label: "Bloomberg Tax", url: "https://news.bloombergtax.com/ip-law/anthropic-to-join-nasdaq-100-at-annual-index-review" },
+          { label: "FourWeekMBA", url: "https://fourweekmba.com/ai-anthropic-to-join-the-nasdaq-100-on-21-dec-nasdaq-says/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Time's Person of the Year pick and the stalled defense bill, as both stories develop.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "A practitioner's rundown of CellGemma and what a domain-specific science model built on Gemma actually means for researchers.",
+        url: "https://sub.thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context on the chip-export fight splitting Congress and what it signals for US-China AI policy heading into 2027.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "video",
+        title: "Two Minute Papers — latest upload",
+        source: "Károly Zsolnai-Fehér · YouTube",
+        why: "Clear, visual breakdowns of science-focused AI models like CellGemma and what their lab results actually show.",
+        url: "https://www.youtube.com/@TwoMinutePapers/videos"
+      }
+    ],
+    term: {
+      word: "domain-specific foundation model",
+      definition:
+        "A large model built with the same underlying architecture and training approach as a general-purpose AI, but trained on data from one specialized field — like Google DeepMind's CellGemma, trained on cell-biology data rather than general text, to make predictions useful to that field specifically. Unlike a general chatbot, its value is judged by how well its predictions hold up against real-world results in its domain, such as a laboratory experiment.",
+      link: "#/course/models"
+    },
+    tryThis:
+      "Pick one AI lab or company in the news today — Anthropic, Google DeepMind, or another — and look up its official blog post about the story, not just a news summary of it. Compare how the primary source frames the news versus how a news outlet covering it does.",
+    learnLinks: [
+      { label: "What makes a model 'domain-specific' rather than general-purpose → How AI Models Actually Work", href: "#/course/models" },
+      { label: "How export controls try to govern AI by governing chips → The AI Industry", href: "#/course/industry" },
+      { label: "What 'proactive agent' products like Claude Duet are designed to do → AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-11",
     displayDate: "Friday, December 11, 2026 · Edition #129",
     headline:
