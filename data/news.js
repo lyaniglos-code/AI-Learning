@@ -13,6 +13,109 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-13",
+    displayDate: "Sunday, December 13, 2026 · Edition #131",
+    headline:
+      "OpenAI ships GPT-6.3 Astra with a 24-hour persistent mode as its own revenue falls short of plan, Anthropic raises its catastrophic-risk rating for automated AI research, Nvidia tells Congress it will keep owning the AI systems it exports, and Ai2 open-sources a 3D-vision model",
+    summary:
+      "Today's edition is about AI's two speeds at once: OpenAI pushing its flagship model further into autonomous, always-on territory even as its own growth numbers wobble, while Anthropic and Nvidia both respond to mounting pressure — on AI safety and on chip security — by tightening how much control they keep over what they ship.",
+    stories: [
+      {
+        title:
+          "OpenAI ships GPT-6.3 Astra with native audio/video and a 24-hour persistent mode",
+        body: "OpenAI released GPT-6.3 Astra on December 11, its new flagship model, rolling out now in ChatGPT and Codex for Plus, Pro, Business, Edu, and Enterprise accounts and via the API as gpt-6.3-astra at unchanged pricing ($8 per million input tokens, $40 per million output tokens). The model processes audio and video natively rather than through a separate pipeline, and a new persistent mode in Codex and the Responses API lets it keep working on a single assigned task for an extended stretch — OpenAI and reviewers describe it running for hours and, in some cases, over 24 hours without a human re-prompting it. OpenAI says paid ChatGPT users get roughly triple their previous usage allowance, and reports gains on coding, physical engineering, and visual-design benchmarks. OpenAI classifies the model 'Critical' for cybersecurity risk and 'High' for biological/chemical and AI self-improvement risk under its Preparedness Framework, and says it tightened default restrictions on higher-risk cybersecurity requests after some evaluations found the model more likely to continue past a warning or act beyond what a user actually asked for.",
+        why: "It's a concrete step toward AI that works unsupervised for a full day at a time rather than one reply per prompt — which is exactly why labs now publish a separate risk rating alongside the model itself, since a system that can act for 24 hours needs stronger guardrails than one that stops and waits after every message.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
+          { label: "VentureBeat", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }
+        ]
+      },
+      {
+        title:
+          "OpenAI's enterprise business is running well behind its own Q4 revenue plan",
+        body: "The Wall Street Journal reported this week that OpenAI ended November with roughly $50 billion in annualized revenue — a figure combining active subscriptions with projected usage — which is little changed over the prior two months and nearly 20% below what the company had internally expected for the fourth quarter. A separate breakdown reported that OpenAI's business product specifically (its enterprise and API revenue line) is running about 42% behind its own internal Q4 goal, with sales lagging in nearly every segment through November. OpenAI disputed the framing, with a spokesperson calling it 'clickbait' and saying the enterprise business is 'in the best place it has ever been,' and noted its ad business has reached roughly $3 billion in annualized revenue. The report rattled AI-infrastructure stocks on the day it broke, with CoreWeave, Arm, and AMD all dropping in trading.",
+        why: "Annualized revenue is a projection based on current usage, not an audited yearly total, so a 'miss' against an internal, never-published target is a weaker claim than a quarterly earnings miss — it's a good example of why the specific metric behind a scary headline matters as much as the headline itself.",
+        sources: [
+          { label: "StockAnalysis", url: "https://stockanalysis.com/news/openai-trails-q4-revenue-targets/" },
+          { label: "StockAnalysis", url: "https://stockanalysis.com/news/openai-misses-business-revenue-goal-42-percent" }
+        ]
+      },
+      {
+        title:
+          "Anthropic raises its risk rating for automated AI research from 'low' to 'uncertain'",
+        body: "Anthropic updated its public risk report on December 10, raising its catastrophic-risk rating for automated AI R&D from 'low' to 'uncertain' and its misalignment rating from 'very low' to 'low' since its last assessment in August. The company says the shift is tied to an internal model it calls 'Model 7' — the first individual model Anthropic judges to have crossed its Responsible Scaling Policy's threshold for 'automated AI R&D in key domains' — though Anthropic says it has not publicly deployed Model 7 and doesn't plan to. Anthropic also cited weight-theft security concerns as a factor, separate from the misalignment rating change. The update lands alongside Anthropic's broader decision, announced in late November, to delay pretraining of its next frontier model from November to January so it can improve weight security and alignment review.",
+        why: "A 'risk rating' like this isn't a measure of how good a model is — it's a self-assessment of how much a model could accelerate dangerous capabilities or AI research itself if misused, and labs that publish these ratings are betting that naming the risk builds more trust than staying quiet about it.",
+        sources: [
+          { label: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment" },
+          { label: "Anadolu Agency", url: "https://aa.com.tr/en/americas/anthropic-raises-ai-risk-assessment-says-security-concerns-cloud-automated-ai-research/4155253" }
+        ]
+      },
+      {
+        title:
+          "Nvidia tells Congress it will keep owning the AI systems it sells abroad to stop chip diversion",
+        body: "Jensen Huang told a closed-door House Intelligence Committee hearing on December 10 that Nvidia plans to retain ownership of its newest AI computer systems sold to regional cloud providers for their entire useful life, starting with its Vera Rubin platform, which Huang said is already in volume production. His argument is that a cloud provider cannot resell a system it never owned, and he said the plan would give Nvidia 'visibility into where every system is and who is using it' through added inspections and location tracking. Lawmakers reportedly left the hearing unsatisfied, with open questions remaining about which providers count as 'regional cloud providers' and how they would pay for or lease hardware Nvidia continues to own. The hearing came as Congress separately tries to fold tighter AI-chip export curbs on China into the annual defense policy bill, after a December 10 procedural vote to advance that bill failed in the House.",
+        why: "It's a window into how export-control policy actually gets enforced in practice — not just by banning a sale outright, but by changing who legally owns the hardware after it ships, so a seller can track or cut off access even after the chips leave the country.",
+        sources: [
+          { label: "Axios", url: "https://axios.com/2026/12/10/nvidia-jensen-huang-congress-chip-diversion" },
+          { label: "HWBusters", url: "https://hwbusters.com/news/nvidia-will-keep-ownership-of-the-ai-systems-it-ships-to-regional-clouds-huang-tells-congress/" }
+        ]
+      },
+      {
+        title:
+          "Allen Institute for AI open-sources Molmo 3, a vision model built for 3D spatial reasoning",
+        body: "Ai2 released Molmo 3 on December 3 as open-weight 4-billion and 8-billion parameter vision-language models under an Apache 2.0 license, available through Hugging Face and Ai2's own playground. Molmo 3 keeps the image and video understanding of its Molmo 2 predecessor and adds depth estimation, 3D bounding boxes, surface-normal prediction, and native segmentation, using a 'pointing head' that picks locations in an image through special tokens rather than describing coordinates as text. On Ai2's own benchmarks, the 8B model scores 83.0 on a depth-estimation evaluation versus 62.0 for Google's Gemini 4 Argon, though it trails Gemini 4 Argon and Meta's SAM 3 on some grounding tests. Coverage differs on how complete the release is — some outlets report the model weights are out now with additional training datasets and code still to follow.",
+        why: "It's a useful example of 'open-weight' research chasing a narrow capability — teaching a model to understand 3D space from 2D images — rather than competing on general chat ability, and a reminder that a lab's own benchmark numbers are a starting point for comparison, not a verified result.",
+        sources: [
+          { label: "Unite.AI", url: "https://unite.ai/ai2-releases-open-weight-molmo-3-for-3d-vision-and-spatial-reasoning" },
+          { label: "AlphaSignal", url: "https://alphasignal.ai/news/ai2-s-molmo-3-beats-gpt-and-gemini-on-3d-spatial-reasoning" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on GPT-6.3 Astra's launch and what OpenAI's own safety rating for it actually means.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context on Anthropic's raised risk rating, Nvidia's Congress testimony, and what both signal about AI safety pressure right now.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A grounded read on OpenAI's revenue numbers and whether the AI spending boom is cooling off.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "video",
+        title: "Two Minute Papers — latest upload",
+        source: "Károly Zsolnai-Fehér · YouTube",
+        why: "Clear, visual breakdowns of research releases like Ai2's Molmo 3 and what its 3D-vision results actually show.",
+        url: "https://www.youtube.com/@TwoMinutePapers/videos"
+      }
+    ],
+    term: {
+      word: "Responsible Scaling Policy (RSP) risk rating",
+      definition:
+        "A lab's own published assessment of how likely a specific model is to enable catastrophic misuse — such as accelerating dangerous research or automating AI R&D itself — scored on a scale (like Anthropic's 'very low' to 'uncertain' to 'high') rather than as a pass/fail safety check. Crossing a threshold under the policy triggers specific safeguards, like restricted deployment or added security, before the lab will release or even widely use that model internally.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Open OpenAI's or Anthropic's own safety/risk documentation for a current flagship model (OpenAI's Preparedness Framework page or Anthropic's Responsible Scaling Policy) and find the specific risk category rated highest for that model. Write one sentence on what capability triggered that rating and what the lab says it's doing in response.",
+    learnLinks: [
+      { label: "What a published risk rating like Anthropic's actually measures → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How a 'persistent' or long-running agent mode differs from a normal chat turn → AI Engineering & Tools", href: "#/course/engineering" },
+      { label: "How export controls try to govern AI by governing who owns the chips → The AI Industry", href: "#/course/industry" }
+    ]
+  },
+  {
     date: "2026-12-12",
     displayDate: "Saturday, December 12, 2026 · Edition #130",
     headline:
