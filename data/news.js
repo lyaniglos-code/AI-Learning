@@ -13,6 +13,116 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-16",
+    displayDate: "Wednesday, December 16, 2026 · Edition #133",
+    headline:
+      "The UK's AI Security Institute publishes its first voluntary safety best practices for frontier labs, California introduces a bill to let the state cap how much compute AI developers spend on frontier research, Nvidia, Microsoft, OpenAI and Notion push an AI-agent interoperability standard without Anthropic, and an appeals court revives a copyright suit against OpenAI",
+    summary:
+      "Today's edition is less about new models and more about the rules and structures forming around them: a government safety body sets out its first non-binding technical standards, a state lawmaker tries a new regulatory lever aimed at computing power itself, a group of companies tries to set agent-interoperability norms while one major lab sits it out, and a court keeps a copyright fight over training data alive.",
+    stories: [
+      {
+        title:
+          "UK's AI Security Institute publishes its first technical best practices for frontier AI development",
+        body: "The UK AI Security Institute (AISI) published its first three technical best practices for frontier AI development on December 10, covering monitoring of AI systems' behavior, transparency about how much a model accelerates a lab's own AI research and development, and documentation of risk for high-stakes internal activities like training and deployment decisions. AISI developed the drafts after talks with leading AI companies and experts, including Anthropic, Google DeepMind, Meta, and OpenAI, and published them just ahead of a G20 gathering in Miami. The institute was explicit that the practices are voluntary, that following them would not on its own be enough to manage frontier AI risk, and that doing so would not certify any developer as safe. No lab has publicly committed to adopting them yet.",
+        why: "It's a clear example of 'soft' AI governance — a government body publishing best practices that carry no legal force and that it openly admits aren't sufficient on their own — as a middle step between labs' internal safety policies and the binding regulation that bodies like the UK Parliament have not yet passed.",
+        sources: [
+          { label: "AI Security Institute", url: "https://aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices" },
+          { label: "ITPro", url: "https://www.itpro.com/business/policy-legislation/ai-security-institute-publishes-best-practice-guidelines-in-bid-to-create-a-shared-vision-of-ai-safety" }
+        ]
+      },
+      {
+        title:
+          "California state senator introduces a bill to let the state cap how much compute frontier AI labs use for R&D",
+        body: "California state senator Josh Becker (D-Menlo Park) introduced SB 27, titled the 'Keeping Human Control of AI Act,' on December 7, the first day of the 2027-28 legislative session, with Attorney General Rob Bonta co-sponsoring. As introduced, the bill would let the state's Office of Emergency Services cap the share of computing power the largest AI developers can devote to frontier AI research and development starting April 1, 2027, though the bill's text leaves the actual percentage blank for now. It would also let the agency restrict internal use of new frontier models that automate AI research and require the largest developers to report monthly how they divide their compute between safety work and research or customer-facing use. The bill sets its 'frontier model' threshold at systems trained with more than 10^25 floating-point operations — a lower bar than the 10^26 threshold used by last year's SB 53 — and Becker has said it targets the handful of labs 'moving the fastest' without naming them.",
+        why: "It's an example of regulating AI through 'compute governance' — limiting the raw computing resources a company can spend building a model — rather than regulating the finished model's outputs or behavior, a lever regulators are increasingly drawn to because compute usage is easier to measure and verify than a model's internal capabilities.",
+        sources: [
+          { label: "PPC Land", url: "https://ppc.land/california-bill-would-cap-ai-labs-compute-for-building-ai-from-april-2027/" },
+          { label: "LetsDataScience", url: "https://letsdatascience.com/news/california-senator-becker-introduces-bill-to-pace-frontier-a-32ecdbba" }
+        ]
+      },
+      {
+        title:
+          "Nvidia, Microsoft, OpenAI and Notion push an 'Interoperable Context' initiative for AI agents — without Anthropic",
+        body: "Nvidia, Microsoft, OpenAI and Notion published a joint letter on December 7 announcing 'Interoperable Context,' a push to get AI agents from different companies to share the same skills, instructions and knowledge rather than locking that context to one vendor's product. The letter builds on existing open approaches — including the Model Context Protocol (MCP) and the AGENTS.md convention — rather than proposing a brand-new standard, names no finished specification or timeline, and invites other companies to join the effort. Coverage of the announcement noted that Anthropic, which originally developed MCP along with its Agent Skills feature, is not among the founding members, though it remains free to join the open working group.",
+        why: "It's a case study in how standards fights play out in AI infrastructure: even an initiative framed as 'open' and 'interoperable' is shaped by who signs the founding letter, and a company sitting out a standard it helped originate is itself a signal worth watching alongside the stated technical goals.",
+        sources: [
+          { label: "SiliconANGLE", url: "https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/" },
+          { label: "ITPro", url: "https://itpro.com/artificial-intelligence/agentic-ai/nvidia-openai-and-microsoft-team-up-on-agent-interoperability-consortium" }
+        ]
+      },
+      {
+        title:
+          "Appeals court revives Raw Story and AlterNet's copyright suit against OpenAI",
+        body: "The U.S. Court of Appeals for the Second Circuit ruled 2-1 on December 4 that news outlets Raw Story and AlterNet plausibly have standing to sue OpenAI over the removal of copyright management information — bylines, titles, and other identifying metadata — during the process OpenAI used to extract text from their articles for training data. The panel vacated a Southern District of New York judge's earlier dismissal of the case and sent it back with instructions to let the publishers file an amended complaint. The ruling addresses only whether the publishers can bring the claim at all under the Digital Millennium Copyright Act, not whether OpenAI actually violated it; that question now returns to the lower court. The case was first filed in February 2024.",
+        why: "It's a useful distinction in copyright litigation: this ruling is about 'standing' — whether a plaintiff is even allowed to bring a specific legal claim — rather than a decision on the underlying question of whether training an AI model on copyrighted text without permission is lawful, which courts are still working through case by case.",
+        sources: [
+          { label: "TheWrap", url: "https://www.thewrap.com/industry-news/public-policy-legal/us-appeals-court-revives-media-copyright-suit-openai/" },
+          { label: "Unite.AI", url: "https://unite.ai/second-circuit-clears-amended-dmca-claim-against-openai-to-proceed" }
+        ]
+      },
+      {
+        title:
+          "ZoomInfo buys AI email-coaching startup Lavender in its third AI-agent acquisition this year",
+        body: "ZoomInfo announced on December 10 that it has acquired Lavender, a company whose products include an AI email coach that scores and improves sales drafts and an autonomous agent that researches prospects and writes outreach on its own. More than 100,000 sellers have used Lavender inside Gmail, Outlook, Outreach, and Salesloft. Lavender won't continue as a standalone product; its team is joining ZoomInfo's Agentic AI Platform group, and its email intelligence will feed ZoomInfo's GTM One and GTM.ai products, with API and Model Context Protocol access for outside developers building their own agents. It's ZoomInfo's second AI-agent acquisition in about ten weeks, following its purchase of DoubleO.ai in September, and its CEO framed the deal around a simple test: 'Every agent can write an email. What matters is whether anyone reads it.'",
+        why: "It's an example of a common pattern in applied AI right now — a software company buying a narrow, well-performing AI point solution (a single skill like 'write a good cold email') and folding it into a broader agent platform, rather than trying to build that specific capability in-house.",
+        sources: [
+          { label: "TheNextWeb", url: "https://thenextweb.com/news/zoominfo-acquires-lavender-ai-sales-email" },
+          { label: "MarTech Edge", url: "https://martechedge.com/news/zoominfo-acquires-lavender-to-give-ai-sales-agents-better-email-intelligence" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on AISI's new best practices and California's compute-cap bill.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context on the Interoperable Context initiative and what Anthropic's absence from it signals.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A grounded read on the Raw Story copyright ruling and what it means for AI training-data lawsuits generally.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "on YouTube",
+        why: "Careful analysis of compute-governance proposals like California's SB 27 and what the numbers in them actually mean.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "A practitioner's take on AI-agent interoperability standards and the ZoomInfo/Lavender acquisition.",
+        url: "https://thursdai.news"
+      }
+    ],
+    term: {
+      word: "Compute governance",
+      definition:
+        "An approach to regulating AI that targets the computing resources (chips, processing time, total floating-point operations) used to train or run a model, rather than regulating the model's outputs or behavior directly. Proposals like California's SB 27 use compute thresholds to define which developers count as 'frontier' labs in the first place, and some go further by letting regulators cap how much of that compute a lab can devote to certain kinds of research.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Search for how many floating-point operations (FLOPs) went into training a well-known model you've used, then compare that number to California SB 27's proposed 10^25 FLOP threshold for a 'frontier model.' Write one sentence on whether the model you use would actually fall under a rule like this.",
+    learnLinks: [
+      { label: "How 'best practices' differ from binding AI regulation → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How compute, training, and model scale relate → How Models Work", href: "#/course/models" },
+      { label: "How AI companies compete, merge, and set standards → The AI Industry", href: "#/course/industry" }
+    ]
+  },
+  {
     date: "2026-12-15",
     displayDate: "Tuesday, December 15, 2026 · Edition #132",
     headline:
