@@ -13,6 +13,106 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-17",
+    displayDate: "Thursday, December 17, 2026 · Edition #134",
+    headline:
+      "Nvidia halts shipments of four export-compliant AI chips to China, the EU's ban on non-consensual AI deepfakes and CSAM takes effect, Broadcom's AI chip revenue nearly triples and its FY27 forecast climbs to $125 billion, and Senate Democrats back a new Joint Select Committee on AI",
+    summary:
+      "Today's edition tracks how far AI's reach now extends into trade policy, criminal law, corporate earnings, and Congress itself: Nvidia pulls back on chip sales to China even for parts built to stay under US export limits, the EU's newest AI Act ban takes hold, Broadcom's custom-chip business keeps outrunning its own guidance, and a group of senators tries to build Washington's own dedicated body for AI legislation.",
+    stories: [
+      {
+        title:
+          "Nvidia halts China shipments of four export-compliant AI chips, scraps a new GPU rack over compute limits",
+        body: "Reuters reported on December 15, citing two people familiar with the matter, that Nvidia has suspended shipments to China of four AI chip products that were built to stay within US export limits: the L20, RTX Pro 5000, RTX Pro 6000D, and the newly developed RTX Pro 5500. Nvidia also told customers it canceled small-scale December shipments of the RTX Pro 5500 after concluding that racking 256 of the chips together, as planned, would have given customers combined computing power exceeding what US export rules allow, even though each individual chip complies on its own. One outlet reported the halt puts more than $35 billion in previously placed RTX Pro 5500 orders on hold, though how long the suspension will last, and whether it affects all Chinese buyers, remains unclear. Nvidia did not respond to requests for comment.",
+        why: "It shows export controls increasingly targeting computing power at the system level rather than the chip level: four products can each pass an export test individually, yet still get held back once a customer wires enough of them together into one cluster, because combined compute is what regulators are really trying to cap.",
+        sources: [
+          { label: "TechPowerUp", url: "https://www.techpowerup.com/355841/nvidia-halts-rtx-pro-5500-and-rtx-pro-6000d-shipments-to-china" },
+          { label: "South China Morning Post", url: "https://www.scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources" }
+        ]
+      },
+      {
+        title:
+          "EU's ban on non-consensual AI deepfakes and CSAM-generating systems takes effect",
+        body: "A provision of the EU AI Act prohibiting AI systems that generate non-consensual sexually explicit or intimate images of identifiable people, including so-called 'nudification' apps, as well as systems that generate child sexual abuse material, began applying across the EU on December 2. The ban stops providers from placing such systems on the EU market unless they build in adequate technical safeguards, and it sits in the AI Act's narrow 'prohibited practices' tier, separate from the law's broader risk-based rules for general-purpose and high-risk systems. National authorities and the EU's AI Office will enforce it, with fines for violating companies able to reach 7% of worldwide annual turnover. On the same day the ban took effect, the European Commission sent requests for information to Google Play, Apple's App Store, Google Search, and Meta under the separate Digital Services Act, pressing them on how they handle access to this kind of AI tool.",
+        why: "It's one of the few outright bans in the AI Act, which mostly regulates by risk tier and disclosure requirement rather than prohibiting categories of AI outright — worth noticing, because 'the AI Act bans X' is a much stronger and rarer claim than 'the AI Act requires disclosure about X.'",
+        sources: [
+          { label: "Brussels Times", url: "https://www.brusselstimes.com/2433296/eu-bans-non-consensual-ai-generated-nudes-amid-gender-violence-pushback" },
+          { label: "EU Perspectives", url: "https://euperspectives.eu/2026/12/eu-ai-act-deepfake-content-labelling-rules-2-december-2026/" }
+        ]
+      },
+      {
+        title:
+          "Broadcom's AI chip revenue nearly triples; company raises its FY2027 AI forecast to $125 billion",
+        body: "Broadcom reported fiscal fourth-quarter 2026 results on December 9 showing total revenue of about $35.4 billion, up 97% year over year and ahead of analyst estimates near $34.9 billion. AI semiconductor revenue reached $22.3 billion, up 245% year over year and now about 63% of Broadcom's total revenue, with custom AI accelerator chips (XPUs) making up roughly 75% of that AI total and growing 270% year over year. For fiscal 2026 overall, revenue reached $106.5 billion, up 67%. Looking ahead, Broadcom guided to $38.7 billion in first-quarter fiscal 2027 revenue, including about $26 billion from AI semiconductors, and raised its full fiscal-2027 AI revenue target to $125 billion from an earlier $115 billion.",
+        why: "Broadcom's business is mostly custom AI accelerator chips (XPUs) that it designs for one specific customer — the way Google's TPUs work — rather than general-purpose GPUs sold to anyone, which is a different model than Nvidia's, and the gap between those two approaches to building AI chips is worth understanding if you're trying to follow the hardware side of the industry.",
+        sources: [
+          { label: "StockAnalysis", url: "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/" },
+          { label: "Pulse2", url: "https://pulse2.com/broadcom-reports-35-4-billion-in-q4-revenue-as-ai-semiconductor-sales-surge-245/" }
+        ]
+      },
+      {
+        title:
+          "Senate Democrats back creating a Joint Select Committee on AI, modeled on a Cold War-era atomic energy panel",
+        body: "The incoming Senate Democratic caucus voted on December 9 to support creating a Joint Select Committee on AI, a proposal from Senator Elissa Slotkin (D-MI) modeled on the 1946 Joint Committee on Atomic Energy, which held exclusive jurisdiction over US nuclear policy for decades. Slotkin says the new panel would have authority to draft and pass AI legislation directly, cutting across the committees — like Senate Commerce — that currently handle AI-related bills piecemeal. The committee doesn't exist yet: it still needs Senate Republican and House support, and Slotkin is aiming to secure both after the 120th Congress is seated in January 2027. Commerce Committee Chairman Ted Cruz (R-TX) objected that pulling AI policy out of his committee 'makes no sense,' and at least one House Democrat has separately warned that standing up a new select committee could slow AI legislation rather than speed it up.",
+        why: "It's a case of Congress reaching for an old institutional model — a joint committee with its own legislative authority, last built for nuclear weapons policy — to handle a new technology that, like atomic energy in the 1940s, several lawmakers argue is moving faster than the normal committee structure can manage.",
+        sources: [
+          { label: "Cleveland19 (AP)", url: "https://www.cleveland19.com/2026/12/11/senate-democrats-vote-create-joint-select-committee-ai/" },
+          { label: "Newsweek", url: "https://www.newsweek.com/democrats-create-ai-joint-select-committee-what-powers-will-it-have-12813620" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast daily take on Nvidia's China chip halt and Broadcom's blowout AI earnings.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context on the EU's new deepfake ban and the push for a Senate AI committee.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A grounded read on Washington's institutional fight over who gets to regulate AI.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "on YouTube",
+        why: "Careful analysis of how export controls are starting to target combined compute, not just individual chips.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "A practitioner's take on Broadcom's custom-chip business and what it says about AI hardware demand.",
+        url: "https://thursdai.news"
+      }
+    ],
+    term: {
+      word: "Custom AI accelerator (XPU / ASIC)",
+      definition:
+        "A chip designed to run AI workloads for one specific customer or task — like Google's TPUs or the custom 'XPU' chips Broadcom builds for hyperscalers — rather than a general-purpose GPU like Nvidia's, which is designed to be sold to many different customers and work across many different AI workloads. Custom chips can be cheaper and more efficient for the one company that commissioned them, but they lack a GPU's flexibility and the broad software ecosystem built around it.",
+      link: "#/course/industry"
+    },
+    tryThis:
+      "Look up Nvidia's official current export-compliance chip lineup for China, then compare it against the four products reportedly halted this week (L20, RTX Pro 5000, RTX Pro 6000D, RTX Pro 5500). Write one sentence on why a chip that individually complies with export rules might still get held back when a customer combines many of them into one cluster.",
+    learnLinks: [
+      { label: "How custom chips, GPUs, and compute fit into AI hardware → The AI Industry", href: "#/course/industry" },
+      { label: "How government bodies try to regulate frontier AI → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How training compute relates to model capability → How Models Work", href: "#/course/models" }
+    ]
+  },
+  {
     date: "2026-12-16",
     displayDate: "Wednesday, December 16, 2026 · Edition #133",
     headline:
