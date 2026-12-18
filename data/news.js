@@ -13,6 +13,116 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-18",
+    displayDate: "Friday, December 18, 2026 · Edition #135",
+    headline:
+      "OpenAI pledges against full recursive self-improvement, OpenAI/Anthropic/Meta jointly disrupt a Russian war-recruitment network, Google ships a new Gemini decision-scoring model, Nvidia gives Amazon up to a year to pay for GPUs, and Anthropic opens a catalog of AI-flagged biology leads",
+    summary:
+      "Today's edition is about AI's expanding reach into the systems around it: OpenAI draws a public line against letting AI design its own successors, three rival labs team up to shut down a human-trafficking-adjacent scam network, Google pushes a model built for split-second decisions rather than conversation, Nvidia's financing deals reveal how it's propping up its biggest buyers, and Anthropic turns its science agents loose on public genomic data.",
+    stories: [
+      {
+        title:
+          "OpenAI pledges against full recursive self-improvement, renames its RSI research team",
+        body: "OpenAI published a post on December 14 titled 'Preserving human understanding in the age of superintelligence,' written by Head of Alignment Kai Chen. The company said it will not pursue full recursive self-improvement — a closed loop in which AI systems design, train, and deploy their own successor models without humans reviewing or deciding which results to adopt. OpenAI said it is willing to accept slower technological progress if that's what it takes to keep human researchers able to follow and steer capability advances, and it renamed its internal 'RSI' team to 'Research Intelligence' to reflect that stance. The post acknowledges open problems: OpenAI hasn't yet defined metrics for measuring gaps in human understanding, or what threshold would trigger a pause.",
+        why: "Recursive self-improvement is one of the scenarios AI-safety researchers worry about most, because a model that can improve its own successors could advance faster than humans can monitor or correct it. A lab publicly ruling it out — and renaming the team working closest to it — is a concrete signal of where it's drawing its own safety line, even without binding enforcement behind it.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/preserving-human-understanding/" },
+          { label: "Let's Data Science", url: "https://letsdatascience.com/news/openai-commits-against-full-recursive-self-improvement-pledg-95be7ff5" }
+        ]
+      },
+      {
+        title:
+          "OpenAI, Anthropic, and Meta jointly disrupt a Russian network recruiting foreigners for the Ukraine war",
+        body: "On December 15, Anthropic, OpenAI, and Meta disclosed that they had jointly disrupted a Russia-linked operation that used AI tools to recruit foreign nationals, drawn from roughly 20 countries, into Russia's war effort with promises of lucrative jobs. OpenAI and Anthropic attributed the campaign to a Moscow-based software firm, Skala Technologies, which denied any role in recruitment or deceptive campaigns. Anthropic said it banned a dozen Claude accounts tied to the operation, and Meta removed the network from its platforms and banned associated WhatsApp accounts for violating its policies against inauthentic behavior and human exploitation. Anthropic said it shared findings across companies because 'no single company can see the scope of an entire operation.'",
+        why: "This is a rare case of three competing AI labs coordinating a joint safety disclosure instead of each handling it alone, and it's a concrete example of 'misuse' moving beyond chatbot jailbreaks into AI-assisted real-world deception and recruitment — the kind of cross-platform abuse that no single company's content-moderation team can fully see by itself.",
+        sources: [
+          { label: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/12/16/tech-firms-say-they-busted-recruitment-campaign-for-russias-war-in-ukraine" },
+          { label: "The Next Web", url: "https://thenextweb.com/news/anthropic-openai-and-meta-expose-russian-war-recruitment-scheme" }
+        ]
+      },
+      {
+        title:
+          "Google DeepMind ships Gemini Decision 2, a model built to score choices instead of generate text",
+        body: "Google DeepMind released Gemini Decision 2 on December 15, a model designed to return probability scores across a predefined set of choices rather than generate free-form text. It accepts text, images, audio, video, and PDF inputs, with Google reporting end-to-end latency of 120 to 170 milliseconds — fast enough for real-time filtering and routing decisions. Pricing is $0.10 per million input tokens, with output tokens free, and the model is available now through Google AI Studio, with Gemini for Business access in public preview. Google says it ties for first place on the Artificial Analysis Decision Index, a benchmark the company itself helped popularize.",
+        why: "Most AI headlines are about chat models getting smarter at open-ended conversation, but a huge share of real-world AI usage is narrower: classify this, route that, flag this for review. A model purpose-built for scoring predefined choices, priced far below a conversational model, points at a quieter but very large market — the AI doing instant yes/no and A/B/C decisions behind the scenes of other software.",
+        sources: [
+          { label: "TokenPost", url: "https://www.tokenpost.com/news/technology/76300" },
+          { label: "Let's Data Science", url: "https://letsdatascience.com/news/google-deepmind-releases-gemini-decision-2-decision-model-85d311d2" }
+        ]
+      },
+      {
+        title:
+          "Nvidia reportedly gives Amazon up to a year, Meta 90 days, to pay for AI chips",
+        body: "The Financial Times reported, as relayed by multiple outlets on December 15, that Nvidia has extended payment terms well beyond its usual window to its largest AI customers: Amazon reportedly gets up to 364 days to pay for GPU deliveries, while Meta gets 90 days, compared with Nvidia's standard terms of payment shortly after delivery. The deals don't delay Nvidia's ability to book the sales as 2026 revenue, but they have pushed up its accounts-receivable days-sales-outstanding from 51 to 64 between January and October. Nvidia's own July filing disclosed that it offers 'longer payment terms ranging from 90 days up to one year' to large, investment-grade customers building data centers.",
+        why: "Extended payment terms are a financing tool, not just a courtesy — they let a buyer book massive GPU orders without having the cash on hand yet, while the seller (Nvidia) effectively becomes a lender to its own customers. Watching how long AI's biggest buyers can defer payment is one of the clearer signals of how stretched the capital behind the AI buildout actually is.",
+        sources: [
+          { label: "TrendForce", url: "https://www.trendforce.com/news/2026/12/15/news-nvidia-reportedly-gives-amazon-up-to-a-year-meta-90-days-to-pay-for-gpus-as-ai-funding-pressures-mount/" },
+          { label: "Let's Data Science", url: "https://letsdatascience.com/news/nvidia-reportedly-lets-amazon-delay-gpu-payments-up-to-a-yea-48ae2a6f" }
+        ]
+      },
+      {
+        title:
+          "Anthropic opens a catalog of AI-flagged biological research leads, offers grants for follow-up work",
+        body: "Anthropic said on December 17 that it has released an index of potential biological research leads its Claude agents identified while mining public genomics data, following up on September's announcement that a swarm of roughly 950 agents had flagged a candidate CRISPR-like enzyme system during a 21-hour search of sequence data. Anthropic is offering grants, reported up to $100 million, to researchers who want to pursue follow-up work on leads from the catalog. The company has been explicit that it's not clear how many of the flagged leads will turn out to be genuine breakthroughs — the original enzyme-system candidate still hasn't had its gene-editing function demonstrated in Anthropic's own lab, and none of this work has been through peer review.",
+        why: "This is a useful real-world test of how 'AI accelerates science' actually plays out in practice: agents are good at generating a large volume of candidate leads cheaply by scanning data at a scale no human team could match, but turning a flagged pattern into a validated discovery still requires slow, expensive human lab work — AI expands the funnel's top, not necessarily its bottom.",
+        sources: [
+          { label: "Axios", url: "https://axios.com/2026/12/17/anthropic-claude-biological-advances-medicine-science" },
+          { label: "Yahoo News", url: "https://www.yahoo.com/news/science/articles/anthropic-unveils-hundreds-potential-biological-031749890.html" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "The best daily catch-up; expect coverage of OpenAI's recursive-self-improvement pledge and the joint Russia-recruitment disclosure.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — this week's episode",
+        source: "The New York Times · weekly",
+        why: "Accessible, credible framing of the safety-and-trust stories — OpenAI's self-improvement line and the cross-lab Russia takedown both fit its beat.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Skynet Today · weekly",
+        why: "A sober, policy-literate rundown of safety and governance stories — a good fit for the OpenAI alignment post and the Russia disruption.",
+        url: "https://lastweekin.ai/"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — this week's roundup",
+        source: "Alex Volkov & guests · weekly",
+        why: "Model-by-model coverage of this week's releases, including where a narrow, non-conversational model like Gemini Decision 2 fits against the big chat models.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "YouTube · benchmark-literate release analysis",
+        why: "Careful technical breakdowns of claims like OpenAI's recursive-self-improvement pledge, including what's actually measurable versus what's a stated intention.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Recursive self-improvement (RSI)",
+      definition:
+        "A scenario where an AI system designs, trains, or improves successive generations of AI models with little or no human review of the results. It matters because a system that can upgrade its own successors could advance faster than humans can monitor, understand, or correct — which is why some labs, like OpenAI as of this week, publicly commit to keeping a human in that loop rather than letting it run unsupervised.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Ask two different chatbots (for example ChatGPT and Claude) the same question: 'What is recursive self-improvement, and what specific checkpoint would tell your developers it's starting to happen?' Compare how each one frames the risk and whether either names a concrete trigger for a pause.",
+    learnLinks: [
+      { label: "Who governs AI → Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How agents work (and get misused) → The AI Toolbox", href: "#/course/tools" },
+      { label: "The companies behind today's stories → The AI Industry", href: "#/course/industry" }
+    ]
+  },
+  {
     date: "2026-12-17",
     displayDate: "Thursday, December 17, 2026 · Edition #134",
     headline:
