@@ -13,6 +13,116 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-19",
+    displayDate: "Saturday, December 19, 2026 · Edition #136",
+    headline:
+      "Four states sue nine AI companies over safety risks, Google pays $1 billion to settle FTC child-privacy claims over Gemini in Search, Google/OpenAI/Anthropic reportedly pause work with data-labeling startup Mercor after a cyberattack, Anthropic proposes embedding independent safety evaluators inside frontier labs, and Google ships its first full-duplex voice model",
+    summary:
+      "Today's edition is about oversight catching up to AI from several directions at once: state attorneys general turn to the courts instead of waiting on Congress, the FTC extracts a record child-privacy settlement from Google over Gemini, a shared data-labeling vendor's breach ripples across three rival labs, Anthropic proposes letting outside inspectors work inside AI companies, and Google pushes voice AI a step closer to how humans actually talk over each other.",
+    stories: [
+      {
+        title:
+          "Four states sue nine AI companies, including OpenAI, Anthropic, Google, and Meta, over safety risks",
+        body: "Rhode Island, Kentucky, New Hampshire, and New Mexico filed suit on December 16 in federal court in Rhode Island against nine AI developers: OpenAI, Meta, Anthropic, Google, SpaceX, and Chinese firms DeepSeek, Alibaba, Moonshot, and Z.ai. The attorneys general allege public nuisance, negligence, and violations of federal child-privacy law, and say the suit isn't anti-AI: it seeks no financial penalties and doesn't try to restrain any system below a 'high-risk' threshold. Instead it asks a judge for a preliminary injunction requiring independent third-party safety checks before further development or deployment of high-risk AI, plus public reporting of safety incidents and near-misses. The states compare AI's rise to the dawn of the nuclear age and argue 'AI companies should not be their own safety inspectors.' Anthropic said safety is central to its work and that it tests models for dangerous capabilities before release; OpenAI said it supports federal regulation; most other defendants didn't respond to requests for comment.",
+        why: "It's a window into how AI safety rules might actually get made in the US: absent a federal AI statute, state attorneys general are using old legal tools — public nuisance and negligence claims — to try to force the same kind of outside safety verification that shows up repeatedly in AI policy proposals, just through a courtroom instead of a legislature.",
+        sources: [
+          { label: "NY1 (AP)", url: "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/16/ai-companies-sued-by-4-states-seeking-more-safety-measures-before-high-risk-technology-is-released" },
+          { label: "Boston Globe", url: "https://www.bostonglobe.com/2026/12/16/metro/ai-companies-safety-lawsuit-openai-antropic-meta-google" }
+        ]
+      },
+      {
+        title:
+          "Google pays $1 billion to settle FTC claims over Gemini and children in Search, lets schools opt out",
+        body: "Google agreed on December 16 to pay $1 billion to settle FTC allegations that it rolled out its Gemini chatbot to users under 13 without parental consent and improperly collected children's data, in what the FTC calls the largest penalty it has ever obtained under the Children's Online Privacy Protection Rule (COPPA). Google didn't admit to the allegations. Under the deal, K-12 schools and parents will be able to switch Google Search to a 'web search' mode that drops AI Overviews, AI Mode, and Lens — reversing a policy Google set in November, when it told schools that turning off AI features meant losing Search access entirely. Google says the opt-out option will roll out to administrators in the coming months, with changes expected in early 2027. The settlement only covers Search; it doesn't address broader use of Gemini or other Google AI tools in schools.",
+        why: "It shows a children's-privacy law written years before generative AI existed — COPPA — becoming one of the few enforcement tools with real teeth against how AI features get bundled into products kids already use, by treating an AI chatbot rollout the same way regulators would treat any other data-collection practice aimed at minors.",
+        sources: [
+          { label: "OPB (AP)", url: "https://opb.org/article/2026/12/16/google-says-it-will-let-schools-using-its-search-tool-opt-out-of-ai-following-a-dollar1b-settlement" },
+          { label: "TheWrap", url: "https://www.thewrap.com/industry-news/public-policy-legal/google-to-pay-1-billion-ftc-settlement-schools-students-opt-out-ai-search/" }
+        ]
+      },
+      {
+        title:
+          "Google, OpenAI, and Anthropic reportedly pause work with AI data-labeling startup Mercor after a cyberattack",
+        body: "Forbes reported this month that Mercor, a roughly $20 billion AI data-labeling startup that supplies training-data work to multiple frontier labs, suffered a cyberattack in late November that knocked its internal tools offline starting November 29 and locked contractors out into early December. Anthropic confirmed it suspended work with Mercor, saying it found no evidence its own models or customer data were accessed, but declined to detail its broader relationship with the startup. Forbes separately reported that Google paused its work with Mercor too, and that a source said the pause was tied to the cyberattack rather than an unrelated dispute over Mercor's China business; a December 15 Forbes report citing five sources said the attack may also have affected OpenAI. Mercor hasn't publicly disclosed the breach's scope or confirmed whether labeled training data was taken, and this is its second major security incident of 2026, after a March attack tied to the open-source LiteLLM project.",
+        why: "It's a reminder that 'AI supply chain risk' isn't just about chips or compute — the human data-labeling and RLHF vendors that frontier labs lean on to train and fine-tune models are shared infrastructure, so a breach at one vendor can simultaneously become a problem for several competing labs at once.",
+        sources: [
+          { label: "Cybernews", url: "https://cybernews.com/news/anthropic-mercor-ai-data-startup-cyberattack/" },
+          { label: "TechStartups", url: "https://techstartups.com/2026/12/16/20-billion-ai-startup-mercor-hit-by-major-cyberattack-potentially-impacting-openai-and-google/" }
+        ]
+      },
+      {
+        title:
+          "Anthropic proposes seven principles for embedding independent safety evaluators inside frontier AI labs",
+        body: "Anthropic published a policy post on December 15 proposing seven principles for laws that would place outside evaluators — which it calls Independent Verification Organizations (IVOs) — inside frontier AI companies with an ongoing, employee-like presence rather than periodic outside audits. The principles call for IVOs to focus on defined catastrophic risks (loss of control, automated AI R&D including recursive self-improvement, bioweapons, offensive cyber, and model-weight security); to independently judge how well a developer's own safety practices actually reduce risk, not just whether the developer follows its own policy; to let findings inform government decisions without automatically binding them; to get access roughly equal to internal safety staff, including models, compute, and records; to publish public, evidence-based reports that developers can redact only on narrow, defined grounds; and to be funded and selected independently of the developers they evaluate, to avoid incentives for lenient reviews. Anthropic proposes the rules apply to models trained above 10^25 FLOPs and to developers above revenue or spending thresholds it doesn't specify a dollar figure for, and it's urging lawmakers to pass such laws in 2027 — building on a pilot where it has already given a METR evaluation team internal access comparable to its own risk-assessment staff.",
+        why: "It's worth noticing when a company proposes binding rules for a category of oversight it would itself eventually be subject to — the real test of a self-regulation proposal like this is usually in the details Anthropic left vague here, like who funds the evaluators and who adjudicates access disputes, not the headline commitment.",
+        sources: [
+          { label: "Anthropic", url: "https://www.anthropic.com/news/policy-principles-embedded-evaluators" },
+          { label: "PPC Land", url: "https://ppc.land/anthropic-wants-laws-in-2027-that-put-outside-inspectors-inside-ai-labs/" }
+        ]
+      },
+      {
+        title:
+          "Google launches its first full-duplex AI model, Gemini Live Duplex 1, alongside voice model Gemini Live 1",
+        body: "Google launched two real-time conversational models on December 16: Gemini Live Duplex 1, which it describes as its first 'full-duplex' model — able to watch a camera or screen feed, listen, and speak all at the same time, rather than waiting for a pause before responding — and Gemini Live 1, a production-grade real-time dialogue model for voice agents that supports more than 70 languages and over 2,000 voices. Both build on the Gemini 4 Live model family Google announced December 2. Alongside the launch, Google introduced LiveAV-Bench, a new benchmark for real-time audio-and-video conversation, and says Duplex 1 ranks first and Live 1 ranks third on the Artificial Analysis Speech-to-Speech Index, by its own measurement. Both models are available now through Google AI Studio and the Live Interactions API, and inside the Gemini app's mobile Live mode.",
+        why: "Most voice AI today still works in half-duplex turns — you talk, then it talks — which is a big part of why it can feel stilted; a model built to watch, listen, and speak simultaneously is a step toward voice assistants that can react mid-sentence or get interrupted the way a real conversation actually works, which matters a lot for anything meant to feel truly real-time, from customer support to robotics.",
+        sources: [
+          { label: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" },
+          { label: "9to5Google", url: "https://9to5google.com/2026/12/16/gemini-live-duplex-1/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on the four-state AI safety lawsuit and Google's $1 billion FTC settlement.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A grounded read on state AGs suing AI labs and the FTC's record COPPA settlement with Google.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Policy-literate context on Anthropic's embedded-evaluator proposal and the Mercor cyberattack's ripple effects.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level coverage of Gemini Live Duplex 1 and what full-duplex voice means for building real-time agents.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "on YouTube",
+        why: "Careful, benchmark-literate breakdowns of self-reported claims like Google's Speech-to-Speech Index rankings for its new voice models.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Independent Verification Organization (IVO)",
+      definition:
+        "A proposed category of outside evaluator, embedded inside an AI company with ongoing, employee-like access to its models, compute, and internal records, tasked with independently judging how well the company's safety practices actually reduce catastrophic risk — rather than just checking whether the company followed its own policy. Anthropic's December 2026 proposal argues IVOs should be funded and selected independently of the developers they evaluate, so their findings can inform government oversight without the evaluator depending on the company it's reviewing for its paycheck.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Read Anthropic's seven embedded-evaluator principles (linked above), pick the one you think is weakest as written, and write two sentences on what could go wrong in practice — for example, what happens to an evaluator's independence if the company being evaluated ends up paying for it directly.",
+    learnLinks: [
+      { label: "How governments try to oversee frontier AI → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "The companies and vendors behind today's stories → The AI Industry", href: "#/course/industry" },
+      { label: "Voice and real-time AI models → The AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-18",
     displayDate: "Friday, December 18, 2026 · Edition #135",
     headline:
