@@ -13,6 +13,116 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-21",
+    displayDate: "Monday, December 21, 2026 · Edition #138",
+    headline:
+      "Anthropic joins the Nasdaq-100 as its stock debuts in the index, Google and OpenAI both ship voice/video models built to listen, watch, and speak at once within days of each other, Meta releases an updated open-weight Muse Glimmer model, and the UK orders Meta to keep rival AI agents running on WhatsApp",
+    summary:
+      "Today's edition is about AI maturing into infrastructure that markets, rivals, and regulators all have to reckon with: Anthropic becomes a full-fledged index-fund holding the same week Google and OpenAI race each other to ship voice assistants that can watch, listen, and talk all at once, each claiming its own self-reported benchmark wins. Meanwhile Meta pushes in two directions at once — opening up a free, locally-runnable model while a UK regulator forces it to keep WhatsApp open to competitors' AI agents.",
+    stories: [
+      {
+        title:
+          "Anthropic joins the Nasdaq-100 today, an index change one analyst estimates forces $12.7 billion in passive buying",
+        body: "Anthropic (Nasdaq: ANT) became a Nasdaq-100 Index component before markets opened on December 21, added through the index's fast-entry rule that lets a newly listed company qualify after as few as 15 trading days of trading — the same rule SpaceX used earlier. JPMorgan analyst Min Moon estimated that funds tracking the index will collectively need to buy roughly $12.7 billion worth of Anthropic shares simply because the index now includes it, regardless of what any individual fund manager thinks of the stock. General Motors, Kimberly-Clark, Medline, and Hilton Worldwide are also joining the index this cycle, while CoreWeave, Alnylam Pharmaceuticals, DexCom, Microchip Technology, and Old Dominion Freight Line are leaving it. Analysts flagged a countervailing pressure: more than 1.3 billion Anthropic shares are scheduled to come off their post-IPO lock-up within the next month, adding a wave of new potential sellers just as index funds are forced to buy.",
+        why: "It's a clean example of how passive investing works mechanically rather than by judgment: once a stock joins a widely tracked index, trillions of dollars in index funds are contractually required to hold it in proportion to its weight, which can move a stock's price for reasons that have nothing to do with anyone's view of the underlying business.",
+        sources: [
+          { label: "CNBC", url: "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html" },
+          { label: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-12-04/anthropic-to-join-nasdaq-100-at-annual-index-review" }
+        ]
+      },
+      {
+        title:
+          "Google launches Gemini Helium, a faster, cheaper coding-focused model replacing Gemini Hydrogen",
+        body: "Google announced Gemini Helium on December 18, positioning it as a new mid-tier model built for coding agents and other high-volume work, replacing Hydrogen as Google's fast, efficient option. In Google's own internal live-coding tests, Helium trims estimated costs by 20% to 30% at medium thinking effort and finishes coding turns up to twice as fast at its highest (xhigh) effort setting, while matching Hydrogen's top intelligence score using more than 40% fewer output tokens. It's generally available now through the Gemini API under the model ID gemini-helium, Google AI Studio, and Google's Antigravity coding platform — with a free API tier alongside paid pricing of $1.50 per million input tokens and $7.50 per million output tokens — and it's also reaching the Gemini app and AI Mode in Search for Google AI Pro and Ultra subscribers. Google says a larger model can plan a complex coding project in Antigravity while several Helium instances work on smaller pieces, like bug fixes or code review, at the same time.",
+        why: "It's a real-world example of 'model routing' inside a single product line: rather than using one model for everything, a bigger model handles planning while a cheaper, faster model is spun up repeatedly for the smaller sub-tasks underneath it — the same coordinator-and-workers pattern showing up across most agentic coding tools right now.",
+        sources: [
+          { label: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" },
+          { label: "VentureBeat", url: "https://venturebeat.com/ai/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second" }
+        ]
+      },
+      {
+        title:
+          "OpenAI launches GPT-Live-1.2, a voice model that can watch, listen, and speak at the same time",
+        body: "OpenAI announced GPT-Live-1.2 on December 18, describing it as a voice model with native full-duplex video support — letting ChatGPT listen, speak, and see at once rather than waiting for a pause before responding. It's now the default voice model for paid ChatGPT tiers, and developers can call it through the OpenAI API on Plus, Pro, Business, and Enterprise plans; Free and Go users get a lighter variant called GPT-Live-1.2 Quip. The API update also adds 10 new voices, for 40 total, and a new speech_eagerness parameter that lets developers control how quickly an agent jumps into a conversation. OpenAI reports its own internal testing shows the model matching or beating competitors on 4 of 5 video benchmarks and topping every rival on 4 of 5 voice benchmarks, while acknowledging the model can still miss fast movements, misread tiny text, or claim a step was finished when it wasn't.",
+        why: "Google shipped its own full-duplex voice model, Gemini Live Duplex 1, just two days before this one — a reminder that 'full-duplex' is becoming the frontier's new shared benchmark for voice AI, the same way context-window size or coding-agent scores were a year ago, and both companies' numbers here are self-reported, not independently verified.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/introducing-gpt-live-1-2/" },
+          { label: "TestingCatalog", url: "https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/" }
+        ]
+      },
+      {
+        title:
+          "Meta releases an updated Muse Glimmer, an open-weight 30-billion-parameter model built to run on one GPU",
+        body: "Meta published a new Muse Glimmer release this month — its research blog post is titled 'Introducing Muse Glimmer: open agentic model,' and some outlets label the update 1.5 — as a 30-billion-parameter model aimed at agentic and coding workflows that run locally on a single consumer GPU, rather than through a cloud API. The weights are available now on Hugging Face and dev.meta.ai under an Apache 2.0 license, in full precision plus INT4 and NVFP4 quantized variants and \"DFlash-2\" drafter models for faster local inference. Developers can run it through partners like Ollama, LM Studio, and Unsloth, deploy it on-device with Llama.cpp or ExecuTorch, or serve it at scale with vLLM or SGLang. Reported benchmark scores on the Artificial Analysis Intelligence Index v5.1 are disputed — one outlet cites 31, another cites 35 — and neither figure is independently confirmed.",
+        why: "It's a useful case for the difference between 'open-weight' and running something entirely in a company's cloud: a model small enough to run on one GPU means a developer can use it offline, without sending any data to Meta's servers and without paying per-token API fees, at the cost of the extra work of hosting and maintaining it yourself.",
+        sources: [
+          { label: "Meta", url: "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model" },
+          { label: "TestingCatalog", url: "https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/" }
+        ]
+      },
+      {
+        title:
+          "UK competition regulator orders Meta to keep rival AI agents running on WhatsApp during its investigation",
+        body: "The UK's Competition and Markets Authority issued interim measures against Meta in mid-December, requiring WhatsApp to keep letting rival AI agents operate on the same terms they had before the CMA opened its investigation on December 9, and barring Meta from imposing less favorable terms on those competing services. CMA chief executive Sarah Cardell said the regulator acted quickly given what she called 'Meta's imminent threat to remove rival AI agents from WhatsApp'; the order landed as Meta had begun removing personal AI assistants, such as Instinct, from WhatsApp in most countries. Meta argues that users can already reach competing AI agents through other channels, and disputes that the WhatsApp Business API counts as an essential distribution channel for chatbots. The interim order doesn't decide the underlying case — the CMA has set no date for a final ruling — and it follows a similar move by the European Commission in June 2026, which imposed its own interim measures to preserve rival AI assistants' access to WhatsApp in the EU.",
+        why: "It's an example of competition regulators acting before a case is actually decided: an interim order like this one exists specifically to stop a company from locking in an outcome — like shutting rivals out of a messaging platform with billions of users — while the slower process of actually proving whether that conduct broke the law plays out.",
+        sources: [
+          { label: "UK Competition and Markets Authority", url: "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp" },
+          { label: "Bloomberg Law", url: "https://news.bloomberglaw.com/antitrust/meta-ordered-to-allow-ai-rivals-access-to-whatsapp-by-uk" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on Anthropic joining the Nasdaq-100 and today's dueling voice-model launches from Google and OpenAI.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level coverage of Gemini Helium's coding-agent economics and GPT-Live-1.2's full-duplex video.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Policy-literate context on the UK CMA's WhatsApp order and what Meta's open-weight Muse Glimmer release means for local AI.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "on YouTube",
+        why: "Careful, skeptical breakdowns of self-reported benchmark claims like Gemini Helium's and GPT-Live-1.2's internal voice and video scores.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      },
+      {
+        kind: "video",
+        title: "Two Minute Papers — latest upload",
+        source: "Károly Zsolnai-Fehér · on YouTube",
+        why: "An accessible look at what it actually takes to run a 30-billion-parameter model like Muse Glimmer on a single consumer GPU.",
+        url: "https://www.youtube.com/@TwoMinutePapers/videos"
+      }
+    ],
+    term: {
+      word: "Full-duplex (voice AI)",
+      definition:
+        "A way of handling real-time conversation where a model can listen, watch, and speak at the same time, rather than waiting for one side to finish before the other responds — closer to how an actual phone or video call works. Most voice assistants today are still 'half-duplex': you talk, then it answers, which is a big part of why they can feel stilted or get confused by interruptions. OpenAI's GPT-Live-1.2 and Google's Gemini Live Duplex 1, launched within days of each other this month, are both early pushes toward full-duplex behavior, built to react mid-sentence the way a real conversation does.",
+      link: "#/course/tools"
+    },
+    tryThis:
+      "Open ChatGPT's voice mode or the Gemini app's Live mode and try talking over it mid-sentence, the way you might interrupt a friend. Notice whether it stops and listens, keeps talking over you, or gets confused — that's the full-duplex (or half-duplex) behavior from today's stories, playing out live.",
+    learnLinks: [
+      { label: "How AI voice and video models actually process real-time conversation → Understanding AI Models", href: "#/course/models" },
+      { label: "ChatGPT, Gemini, and Meta AI's latest updates → The AI Toolbox", href: "#/course/tools" },
+      { label: "How competition regulators are starting to police AI distribution → AI Safety, Ethics & Policy", href: "#/course/safety" }
+    ]
+  },
+  {
     date: "2026-12-20",
     displayDate: "Sunday, December 20, 2026 · Edition #137",
     headline:
