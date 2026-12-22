@@ -13,6 +13,106 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-22",
+    displayDate: "Tuesday, December 22, 2026 · Edition #139",
+    headline:
+      "Google ships Gemini Titanium, a cybersecurity model restricted to vetted partners, the Senate unanimously passes a three-bill AI chip export control package, Databricks raises $4 billion at a $236 billion valuation, and a $2.3 billion gas-power venture moves forward for a West Texas AI data center",
+    summary:
+      "Today's edition is about AI running into the limits of trust, law, and electricity: Google built a powerful cybersecurity model and immediately locked most of the world out of it, Congress is racing to decide who gets to control chip exports before this session ends, and two very different deals — a software company's funding round and a gas-plant joint venture — both trace back to the same underlying scramble for enough compute and power to keep up.",
+    stories: [
+      {
+        title:
+          "Google launches Gemini Titanium, its first dedicated frontier cybersecurity model, and restricts access to vetted partners",
+        body: "Google announced Gemini Titanium on December 16 in a blog post describing it as its first model built specifically for cyber defense rather than general use. Rather than releasing it broadly, Google is gating access through a new tier of its Fairwind program called Fairwind Beacon, limited to critical-infrastructure operators, allied governments, and authorized red-team providers; it briefly gave five outside security researchers 48-hour early access. Google reports Titanium scoring 63.5% on its ExploitBench PLUS benchmark and 65.9% on WebExploitBench v1.2, ahead of the figures it cites for OpenAI's GPT-6.2 Astra and Anthropic's Claude Mythos 5.2 on the same tests, and says the model rebuilt a standalone program byte-for-byte to speed up security analysis in a way its prior cyber model rarely could. There's no independent model card or outside testing yet, and the comparison benchmarks don't cover every model evenly — some rivals appear on only a few of Google's eight tests.",
+        why: "A model good enough to find software vulnerabilities is also good enough to help someone exploit them, so this is a clear case of labs choosing restricted, vetted-partner access over a public launch for a 'dual-use' capability — the same tightrope OpenAI and Anthropic are walking with their own gated cyber models, GPT-6 Cyber and Claude Mythos 5.2.",
+        sources: [
+          { label: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" },
+          { label: "CyberScoop", url: "https://cyberscoop.com/google-debuts-gemini-titanium-ai-cyber-defense-fairwind-beacon/" }
+        ]
+      },
+      {
+        title:
+          "US Senate unanimously passes a three-bill AI chip export control package, sends it to the House",
+        body: "The Senate passed S. 6088, the Export Controls Modernization Act, by unanimous consent in the early hours of Sunday, December 20. Introduced by Senator Tom Cotton (R-AR), it bundles three previously separate measures: the AI OVERWATCH Act, which would give Congress more oversight over decisions to export advanced AI chips to China and other restricted countries; the Chip Security Act; and the MATCH Act, aimed at pressuring foreign chip-equipment makers to limit sales to China or face US export controls themselves. The package had originally been attached to this year's defense authorization bill before that vehicle stalled, so senators moved it through unanimous consent instead — a fast-track process that works only if no single senator objects. The House was expected to take it up for a vote shortly after, but as of this writing it hasn't passed either chamber's final version or reached the president's desk.",
+        why: "It's a live example of export controls as a policy tool: lawmakers are trying to write into law who gets to decide which AI chips can be sold to which countries, shifting some of that power from the executive branch to Congress — a structural question about *who controls compute* that matters independently of which chips end up restricted.",
+        sources: [
+          { label: "The Next Web", url: "https://thenextweb.com/news/senate-passes-chip-export-controls-overwatch-match-chip-security-act" },
+          { label: "Bloomberg Government", url: "https://news.bgov.com/ip-law/chips-export-controls-pass-senate-head-to-house-for-votes-2" }
+        ]
+      },
+      {
+        title:
+          "Databricks raises $4 billion at a $236 billion valuation, just four months after its last multibillion-dollar round",
+        body: "Databricks announced on December 16 that it raised $4 billion in strategic funding at a $236 billion valuation, led by private equity firm TPG with Clearlake, J.P. Morgan Asset Management, and T. Rowe Price co-leading. The company said its revenue run rate has passed $8 billion, up more than 70% year-over-year in its third quarter — meaning the new valuation works out to roughly 29.5 times that annualized revenue figure. The new valuation is about 24% above the $190 billion mark Databricks reached in August with a separate $5 billion raise, making this its second multibillion-dollar round in four months. The company said the money will go toward its Genie AI agent and its newly open-sourced Unity Ontology business-context software, and CEO Ali Ghodsi has said publicly that an IPO is coming, possibly as soon as next year.",
+        why: "A 29.5x run-rate multiple is a useful number for thinking about how investors are pricing AI infrastructure companies right now: they're betting heavily on continued triple-digit growth rather than on what the business is earning today, which is a much riskier bet than it sounds if that growth rate ever slows.",
+        sources: [
+          { label: "The Next Web", url: "https://thenextweb.com/news/databricks-valuation-236bn-4bn-tpg-revenue-8bn" },
+          { label: "TechStartups", url: "https://techstartups.com/2026/12/17/databricks-raises-4-billion-at-236-billion-valuation-as-revenue-run-rate-tops-8-billion/" }
+        ]
+      },
+      {
+        title:
+          "Vistra, Diamondback Energy, and KKR's Helix Digital Infrastructure launch a $2.3 billion gas-power venture for a West Texas AI data center",
+        body: "The three companies announced on December 2 a joint venture to supply gas-fired power to a planned data center campus at Bryant Ranch, near Midland, Texas. The first phase is roughly $2.3 billion for 486 megawatts of modular gas generation plus storage, with Vistra building and running the plant under a 15-year power purchase agreement, Diamondback contributing about 2,000 acres and Permian Basin natural gas, and Helix — a data-center platform backed by KKR — investing alongside them. An unnamed frontier AI lab has already signed definitive power agreements for phase one, though the companies haven't disclosed its name or how much computing capacity it will use. The plant is designed to run 'islanded,' meaning disconnected from the regular ERCOT grid, with commercial operations targeted for the fourth quarter of 2027 and a possible later grid connection of up to 800 megawatts.",
+        why: "Building a dedicated, grid-disconnected power plant just for one data center is a sign of how much electricity, not chips, has become the real bottleneck on building new AI capacity — it's the same logic behind Anthropic's $3.4 billion deal for Caterpillar generators reported last month, just structured as new-build gas instead of bought-out equipment.",
+        sources: [
+          { label: "World Oil", url: "https://worldoil.com/news/2026/12/2/diamondback-vistra-helix-to-power-west-texas-ai-data-center-with-permian-gas/" },
+          { label: "Latitude Media", url: "https://www.latitudemedia.com/industry-news/vistra-diamondback-energy-and-helix-digital-infrastructure-announce-partnership-for-a-data-center-campus-in-west-texas/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on the Senate's chip export vote and Google's restricted-access Gemini Titanium launch.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level coverage of how Gemini Titanium's cyber benchmarks stack up against GPT-6.2 Astra and Claude Mythos 5.2.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Policy-literate context on the Senate's AI OVERWATCH/Chip Security/MATCH Act package and what it would actually change.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newell · weekly (NYT)",
+        why: "A business-and-culture read on Databricks' valuation jump and what gas-powered 'islanded' data centers like Bryant Ranch say about AI's power crunch.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "on YouTube",
+        why: "Careful, skeptical breakdowns of self-reported benchmark claims like Gemini Titanium's uneven comparisons against rival cyber models.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Frontier model",
+      definition:
+        "A model at or near the current edge of what AI systems can do — the most capable systems a lab has built, as opposed to smaller or older models optimized for cost and speed. Gemini Titanium, GPT-6.2 Astra, and Claude Mythos 5.2 are all frontier models in their respective companies' lineups for cybersecurity specifically, which is part of why labs treat them differently from their consumer chatbots: a frontier model's extra capability is exactly what makes it both more useful and more risky to release broadly.",
+      link: "#/course/models"
+    },
+    tryThis:
+      "Read Google's own blog post announcing Gemini Titanium (linked in today's first story) and look specifically for what it does and doesn't claim: which benchmarks does Google report, does it compare against a fixed version of each rival model, and does it mention any outside or independent testing? That's the same kind of close reading worth doing any time a company announces its own AI system beat a competitor's.",
+    learnLinks: [
+      { label: "Why compute and chip exports have become a geopolitical flashpoint → The AI Industry", href: "#/course/industry" },
+      { label: "What makes a model 'frontier,' and how capability and risk scale together → Understanding AI Models", href: "#/course/models" },
+      { label: "How governments are starting to regulate dual-use AI capabilities → AI Safety, Ethics & Policy", href: "#/course/safety" }
+    ]
+  },
+  {
     date: "2026-12-21",
     displayDate: "Monday, December 21, 2026 · Edition #138",
     headline:
