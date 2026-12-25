@@ -13,6 +13,116 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-25",
+    displayDate: "Friday, December 25, 2026 · Edition #142",
+    headline:
+      "OpenAI opens an invite-only 'Voyager' program around its GPT-Ada model — already credited in two physics preprints — Science names AI's impact on math its 2026 Breakthrough of the Year, Cloudflare reports a 3,000% jump in AI-driven attack response calls, and Trump still hasn't signed the AI chip export bill",
+    summary:
+      "A holiday-week edition about AI showing up in two very different places: pushing the edges of theoretical physics and pure math, and powering a surge of automated cyberattacks serious enough to spike Cloudflare's incident-response volume 30-fold. Plus the chip export bill still waiting on a presidential signature.",
+    stories: [
+      {
+        title:
+          "OpenAI launches Voyager, an invite-only program built around its unreleased GPT-Ada model — already credited in two physics preprints",
+        body: "OpenAI introduced Voyager on December 21, an invitation-only program giving selected companies and research organizations early access to AI models and capabilities before they're released more widely. Its first model, GPT-Ada, has completed safety testing including by outside evaluators, but OpenAI says it has no plans to release Voyager models broadly for now and hasn't published pricing; named early partners include AMD, Epic Games, Shopify, Higgsfield, and Diode Computers. Within days, OpenAI said physicists using GPT-Ada made progress on two long-standing theoretical problems: a paper on building a metastable, accelerating-universe state into a theory unifying gravity and quantum mechanics (submitted to arXiv December 18 by G. Bruno De Luca, Eva Silverstein, and Gonzalo Torroba), and a separate lattice-physics paper by Nathaniel Craig on simulating the Standard Model in real time. Coverage is split on how much credit GPT-Ada deserves — reports describe it generating candidate constructions, proofs, and numerical code while the physicists supplied strategy and checked the results, and one account notes the cosmology paper's own AI-disclosure section doesn't name GPT-Ada specifically.",
+        why: "It's a case study in how labs are starting to gate frontier capability behind relationships rather than a published price list — and a reminder to check exactly how much of a credited 'AI breakthrough' came from the model versus the humans directing it.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/voyager/" },
+          { label: "OpenAI", url: "https://openai.com/index/gpt-ada-physics/" }
+        ]
+      },
+      {
+        title:
+          "Science magazine names AI's transformation of mathematics its 2026 Breakthrough of the Year — alongside real doubts about how much of it holds up",
+        body: "Science's editors picked AI's impact on mathematics as the 2026 Breakthrough of the Year, pointing to a blizzard of landmark claims starting in September: Anthropic researcher Levent Alpöge announced a proof of the 167-year-old Riemann hypothesis in a four-page post, with the core insight reportedly buried inside roughly 17 million lines of the Lean verification language, and OpenAI said it solved the Navier-Stokes existence and smoothness problem, one of seven Millennium Prize Problems, before publishing 722 AI-generated mathematical manuscripts in a single evening — three of which it withdrew within a day. Science's own writeup is careful to flag that it remains unclear how many of these results will survive scrutiny, and many mathematicians are uneasy about the sheer volume: AI-generated proofs can run to thousands of pages and be nearly unreadable, making independent verification slow and difficult even when a result turns out to be correct.",
+        why: "It's a useful model for reading any 'AI solved X' math or science headline: treat the claim as provisional until independent mathematicians have actually checked the proof line by line, not just skimmed the announcement.",
+        sources: [
+          { label: "CGTN", url: "https://news.cgtn.com/news/2026-12-18/Science-names-AI-driven-math-revolution-2026-Breakthrough-of-the-Year-1SY49Rk9nFu/p.html" },
+          { label: "Science Media Centre", url: "https://sciencemediacentre.es/en/node/8446" }
+        ]
+      },
+      {
+        title:
+          "ChatGPT's voice mode can now see live video, as OpenAI retires its older Advanced Voice system",
+        body: "OpenAI's GPT-Live-1.2, released December 18, extends its full-duplex voice model to live video, so ChatGPT can listen, speak, and watch what a camera or shared screen sees all at the same time rather than waiting for a pause to respond. It's now the default voice model for Plus, Pro, Business, and Enterprise subscribers, with live camera video and screen sharing rolling out on iOS and Android; Free and Go users get a lighter, audio-only variant called GPT-Live-1.2 Quip. The release retires Advanced Voice, which previously handled live video duties, and OpenAI reports the new model scoring higher than or tied with every other model it evaluated on 4 of 5 video benchmarks — while acknowledging it can still miss fast movements, misread small text, or wrongly tell a user they finished a step they actually skipped.",
+        why: "It's a concrete look at what 'multimodal in real time' means in practice — and a reminder that a model narrating what it sees confidently isn't the same as seeing it accurately.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/introducing-gpt-live-1-2/" },
+          { label: "Analytics India Magazine", url: "https://analyticsindiamag.com/ai-news/openai-launches-gpt-live-12-a-model-that-can-see-listen-and-respond-simultaneously" }
+        ]
+      },
+      {
+        title:
+          "Cloudflare says calls to its cyberattack response team jumped 3,000% this month as attackers adopt autonomous AI tools",
+        body: "In a December 22 blog post, Cloudflare said its REACT incident-response unit has seen roughly a 3,000% increase in calls since December 1, which it ties to threat actors — including nation-states targeting government systems — increasingly using what it calls \"agentic offensive frameworks\" to automate attacks. Cloudflare says attackers are going after the weakest defenses first, mainly staging, development, test, and QA environments rather than hardened production systems, and that web-application attacks are shifting away from classic SQL injection toward exploiting business-logic flaws instead. In one anonymized case it describes, an attacker spent roughly 3.5 hours automatically trying SQL injection, debug paths, and internal server-name guesses before failing to breach a protected system; in another, a leaked read-only access token let an attacker pull more than 28 GB of data over about ten hours. Cloudflare's post doesn't disclose the underlying number of calls behind the percentage, or what share it attributes to AI specifically.",
+        why: "It's a real-world look at how AI agents cut both ways in security — the same model that can write and test code for a developer can also probe and exploit a weak website automatically, at a speed humans can't match.",
+        sources: [
+          { label: "Cloudflare", url: "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/" },
+          { label: "TechCrunch", url: "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/" }
+        ]
+      },
+      {
+        title:
+          "Trump still hasn't acted on the AI chip export bill, with a January 1 deadline now looming",
+        body: "More than a week after Congress sent the Export Controls Modernization Act of 2026 to his desk — the Senate passed it unanimously and the House followed 331-0 — President Trump has yet to say whether he'll sign it. In a Wall Street Journal interview published December 23, he repeated that the bill could trigger a trade war and push chip-company stock prices down \"very substantially,\" without committing either way. The bill would create two tiers of regulated AI chips, barring export of the more advanced \"restricted\" tier (including Nvidia's Blackwell line) to countries of concern while allowing licensed exports of older \"covered\" chips like the H200. CNBC reports Trump has until January 1, 2027 to act; if Congress adjourns before he signs, the bill could die through a pocket veto, and China's commerce ministry has already threatened countermeasures if it becomes law.",
+        why: "It's a reminder that a bill passing Congress with zero opposing votes still isn't the end of the story — a president sitting on a signature for over a week, right up against a hard deadline, is its own kind of policy decision.",
+        sources: [
+          { label: "ABC News", url: "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170" },
+          { label: "Unite.AI", url: "https://unite.ai/trump-declines-to-commit-to-signing-ai-chip-export-control-bill" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on OpenAI's Voyager program and the physics preprints already crediting GPT-Ada.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Likely context on Science's math Breakthrough-of-the-Year pick and the ongoing chip-export-bill standoff.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "video",
+        title: "Two Minute Papers — latest upload",
+        source: "Károly Zsolnai-Fehér · on YouTube",
+        why: "The kind of close, skeptical read worth applying to this year's wave of AI-assisted math and physics claims, including the Riemann hypothesis proof.",
+        url: "https://www.youtube.com/@TwoMinutePapers/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level take on GPT-Live-1.2's live video and what Voyager's invite-only access model signals for everyone else.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly (NYT)",
+        why: "A grounded look at Cloudflare's AI-driven attack numbers against the hype cycle around 'agentic' cybersecurity threats.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      }
+    ],
+    term: {
+      word: "Independent verification",
+      definition:
+        "Checking an AI system's claimed result — a proof, a benchmark score, a security finding — using people or methods outside the company that made the claim. Science's Breakthrough of the Year writeup on AI and math (today's second story) leans on this idea explicitly: a four-page proof sketch or a dump of hundreds of generated manuscripts isn't verified just because it was published; it's verified once outside experts have actually checked the reasoning.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Pick one claim from today's edition — the Riemann hypothesis proof, GPT-Ada's physics contribution, or Cloudflare's 3,000% figure — and write down exactly what would need to be true for you to call it 'confirmed' rather than 'reported.' Then check whether today's sources actually clear that bar.",
+    learnLinks: [
+      { label: "Why independent verification matters for AI-claimed breakthroughs → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How export controls and executive decisions shape AI's compute supply → The AI Industry", href: "#/course/industry" },
+      { label: "What multimodal, real-time models like GPT-Live-1.2 can (and can't) actually do → Understanding AI Models", href: "#/course/models" }
+    ]
+  },
+  {
     date: "2026-12-24",
     displayDate: "Thursday, December 24, 2026 · Edition #141",
     headline:
