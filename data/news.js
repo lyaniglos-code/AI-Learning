@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-26",
+    displayDate: "Saturday, December 26, 2026 · Edition #143",
+    headline:
+      "Trump finally commits to signing the AI chip export bill, a Dutch court bans Meta's smart-glasses sales over covert-filming risk, Anthropic says its own AI agents now outnumber its employees eight to one, and OpenAI's new Skydive mode lets ChatGPT watch and drive your screen live",
+    summary:
+      "A Saturday edition about control shifting in two directions at once: a president finally committing (on the phone, not yet on paper) to a chip-export law, and a European court drawing a hard line on an always-on wearable camera — while two labs show what 'agentic AI' looks like once it's actually running loose inside a company's own Slack and on your own desktop.",
+    stories: [
+      {
+        title:
+          "Trump tells NBC News he'll sign the AI chip export bill, after days of saying 'we'll see'",
+        body: "President Trump told NBC News by phone on December 24 that he will sign the Export Controls Modernization Act of 2026 (S. 6088) \"as soon as it gets sent to me,\" a shift from his noncommittal \"we'll see\" answer two days earlier. He still called it a bill that \"can cause lots of problems,\" repeating earlier concerns about a renewed trade war with China and pressure on chip-company stock prices, but said he won't veto it. The bill, which the Senate passed by unanimous consent and the House passed 331-0, creates a licensing regime barring export of the most advanced \"restricted\" tier of AI chips (including Nvidia's Blackwell line) to countries of concern, while allowing licensed export of older \"covered\" chips like the H200. As of this writing, reporting describes only Trump's stated intent to sign, not a completed signature, and China's commerce ministry has already threatened countermeasures, including possible new limits on rare-earth exports, if the bill becomes law.",
+        why: "It's a reminder that a verbal commitment and an actual signature are two different events worth tracking separately — the chip-export story has moved through 'we'll see,' to 'I'm going to sign it,' without yet reaching a signed law, and each stage changes what's actually true.",
+        sources: [
+          { label: "Washington Times", url: "https://www.washingtontimes.com/news/2026/dec/24/trump-sign-ai-chip-export-ban-despite-fears-renewed-trade-war-china/" },
+          { label: "CryptoBriefing", url: "https://cryptobriefing.com/trump-sign-ai-chip-export-bill-china/" }
+        ]
+      },
+      {
+        title:
+          "A Dutch court orders Meta to stop selling its smart glasses in the Netherlands, and bars training AI on recordings of Dutch residents",
+        body: "An Amsterdam court issued an interim ruling on December 24, effective immediately, ordering Meta to halt sales of its Ray-Ban and other smart glasses in the Netherlands. The case was brought by the consumer group Consumentenbond and rights organizations Offlimits and The Firewall, who argued the glasses' discreet design and an easily-defeated recording light make it simple to film people without their knowledge; the court agreed and rejected Meta's argument that responsibility for misuse should fall on users rather than the product's design. The ruling separately bars Meta from using recordings of people in the Netherlands to train its AI models without a valid legal basis for processing that data. Meta faces fines of €100,000 per day, capped at €10 million, if it doesn't comply starting January 18, though the court dismissed claims against Meta's eyewear partner EssilorLuxottica for lack of evidence. Meta says the glasses comply with privacy law and plans to appeal; because this is a preliminary ruling, the outcome could still change.",
+        why: "It's a concrete test of 'privacy by design' — a court deciding that a camera's discreet shape and an ineffective warning light are themselves the problem, not just how any individual chooses to use the device.",
+        sources: [
+          { label: "AP via NY1", url: "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/24/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-citing-privacy-concerns" },
+          { label: "South China Morning Post", url: "https://www.scmp.com/news/world/europe/article/3379285/dutch-court-orders-meta-halt-smart-glasses-sales-over-privacy-fears" }
+        ]
+      },
+      {
+        title:
+          "Anthropic says AI agents now outnumber its own employees eight to one, and run nearly all of its internal chat",
+        body: "In a December 15 report, Anthropic said its most-used internal agent platform had roughly 43,000 AI agents running at any given time as of October, compared with about 5,300 full-time employees — a figure describing that specific platform, not a company-wide count. In the company's public internal chat channels (excluding direct messages and private channels), 97% of messages were sent to or from a human in March; by October, Anthropic says, over 99% were sent to or from an agent instead. The share of agent instructions originating from other AI agents, rather than direct human chat, rose above 45% over the same stretch, while instructions from direct human chat fell below 3%. Anthropic cautions that raw message and code volume likely overstates real productivity gains, and that many of its own duration and output estimates rely on the agents' self-reported figures rather than independently checked numbers.",
+        why: "It's a specific, measured look at what 'agentic workflows' actually look like once a company runs them at scale internally — and Anthropic's own caveat, that agents reporting on their own productivity isn't the same as that productivity being verified, is worth remembering before taking any company's AI-driven efficiency numbers at face value.",
+        sources: [
+          { label: "Anthropic", url: "https://www.anthropic.com/research/measuring-agent-autonomy" },
+          { label: "TechCrunch", url: "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/" }
+        ]
+      },
+      {
+        title:
+          "OpenAI launches Skydive, a much faster computer-use mode that lets ChatGPT watch and control your screen in real time",
+        body: "OpenAI introduced Skydive on December 14 as a new computer-use mode for ChatGPT's desktop app, starting on macOS before a December 18 update added Windows support. Instead of working from periodic screenshots, as ChatGPT's existing computer-use feature does, Skydive watches a live video feed of the screen and clicks, types, and moves between apps on voice or text instructions, built on the GPT-6.1 Terra model. OpenAI says it's more than 10 times faster than the older screenshot-based mode — about 2 minutes per task on the OSWorld 2.1 benchmark versus roughly 11 minutes previously, at similar accuracy — though that comparison is OpenAI's own and hasn't been independently confirmed. Access is currently limited to ChatGPT Pro subscribers outside the EEA, Switzerland, and the UK, plus Business Premium users, with no separate fee beyond the existing plan price.",
+        why: "It's a good test case for separating a lab's speed claim from the actual experience: a model that can now see and act on your screen continuously, rather than glancing at it, raises the stakes on double-checking what it clicked before trusting the result.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/meet-skydive/" },
+          { label: "DataCamp", url: "https://www.datacamp.com/blog/openai-skydive" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on Trump's committed-to-sign statement on the chip bill and OpenAI's Skydive launch.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level take on Skydive's computer-use speedup and what Anthropic's internal agent numbers mean for real engineering teams.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly (NYT)",
+        why: "A grounded look at the Dutch court's smart-glasses ruling against the broader hype cycle around always-on wearable AI.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context tying together the chip-bill standoff, the Dutch ruling, and both labs' agent-autonomy disclosures.",
+        url: "https://www.lastweekinai.com/podcast"
+      }
+    ],
+    term: {
+      word: "Agentic workflow",
+      definition:
+        "A setup where an AI system doesn't just answer one question but plans and carries out a multi-step task mostly on its own — clicking through software, calling on other AI agents, or messaging itself — with a person checking in only at the start or end rather than at every step. Today's Anthropic and OpenAI stories are both about this: one measures how much of a company's own internal work already runs this way, the other ships a tool built specifically to let an agent act on a screen continuously instead of waiting for step-by-step instructions.",
+      link: "#/course/tools"
+    },
+    tryThis:
+      "Pick one claim from today's edition — Skydive's '10x faster' speedup, or Anthropic's '43,000 agents vs. 5,300 employees' figure — and trace it back to what was actually measured, on what system, and over what time window. Then note what the company's own report says that number does and doesn't prove.",
+    learnLinks: [
+      { label: "What computer-use agents can and can't reliably do yet → AI Toolbox", href: "#/course/tools" },
+      { label: "Why export controls and court rulings keep becoming AI flashpoints → The AI Industry", href: "#/course/industry" },
+      { label: "Why self-reported productivity numbers need outside verification → AI Safety, Ethics & Policy", href: "#/course/safety" }
+    ]
+  },
+  {
     date: "2026-12-25",
     displayDate: "Friday, December 25, 2026 · Edition #142",
     headline:
