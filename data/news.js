@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-27",
+    displayDate: "Sunday, December 27, 2026 · Edition #144",
+    headline:
+      "OpenAI quietly adds seven never-released internal models to its own capability index and claims a 22-point jump, Apple's iOS 27.3 teaches Siri AI to manage Safari tabs and read your Health data by voice, Perplexity lets multiple people and AI Teammates share one project workspace, and Elon Musk swaps Grok 4.8 for a new 1.8-trillion-parameter 'looped' design",
+    summary:
+      "A Sunday edition about taking each company's word for its own progress: OpenAI's latest capability number rests on seven models nobody outside the company can test, and Musk says a new Grok architecture 'far' outperforms its predecessor based only on xAI's own internal runs. Meanwhile Apple and Perplexity both shipped real consumer- and work-facing updates — expanded Siri AI and shared AI 'Teammates' — whose usefulness in practice nobody outside those companies has independently measured yet.",
+    stories: [
+      {
+        title:
+          "OpenAI adds seven never-released internal models to its own capability index, citing a 22-point jump in 2026",
+        body: "OpenAI updated its 'Research acceleration: The jagged frontier' report on December 23, folding results from seven previously unpublished internal models into OECI, the company's own aggregate capability measure, which blends public benchmark results with OpenAI's internal tests and mirrors the methodology of Epoch AI's public Capabilities Index. None of the seven models are named or described, and none are available to customers or outside researchers. By OpenAI's own measure, the top OECI score rose roughly 22 points over 2026, up from about 9 points in 2025 — a number the update doesn't reconcile with an earlier OpenAI estimate, still on the same page, of 16.4 points of annual growth since August 2025. For comparison, Epoch AI's own public index, built only from models outside researchers can actually test, reported frontier models gaining roughly 14 points a year. OpenAI's report describes the overall picture as 'jagged' — progress that's uneven across tasks — and says agents inside its research organization are close to completing about half of its own 2-to-4-hour research tasks without human help, with people still central to the rest.",
+        why: "It's a clean example of why a capability claim needs to say who can check it: OpenAI's 22-point figure rests on models and benchmark tasks nobody outside the company has access to, while the comparable public measure — the kind independent researchers can actually probe — shows meaningfully slower growth over the same period.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/research-acceleration-jagged-frontier/" },
+          { label: "CryptoBriefing", url: "https://cryptobriefing.com/openai-seven-unpublished-internal-models/" }
+        ]
+      },
+      {
+        title:
+          "Apple ships iOS 27.3, letting Siri AI manage Safari tabs, read your Health data, and summarize voicemails",
+        body: "Apple released iOS 27.3 on December 14, expanding what Siri AI can do across the system. In Safari, Siri can now move, sort, organize, or close browser tabs on request instead of you doing it by hand. In the Health app, it can answer questions drawn from your own recorded health data, and it can now summarize a voicemail's content without you opening the Phone app. PPC Land reports the update also lets Siri carry out multi-step requests across apps including Photos, Mail, and Calendar, and that it's running on the HomePod mini 2 for the first time. iPadOS 27.3 adds a dedicated Siri mode to the Camera app. The release adds four new languages — Chinese (Traditional), Norwegian, Turkish, and Vietnamese — though Siri AI remains unavailable on iOS, iPadOS, watchOS, and tvOS in the EU, and Apple's own documentation says some server-side features carry daily usage limits it hasn't published numbers for. Separately, Apple said on November 30 that it has signed 21 news organizations, including the Associated Press, the BBC, CNN, and USA Today, whose reporting will ground some Siri AI answers with links back to the original source.",
+        why: "Apple naming 21 specific news organizations as Siri's sourced-answer partners is its own version of the 'grounding with citations' approach Perplexity and Google already use — worth watching for whether Siri's answers actually link back clearly enough that you can check them against the original article yourself.",
+        sources: [
+          { label: "Apple Newsroom", url: "https://www.apple.com/uk/newsroom/2026/12/things-to-try-with-siri-ai/" },
+          { label: "PPC Land", url: "https://ppc.land/apples-siri-ai-now-reads-the-parts-of-a-web-page-users-havent-scrolled-to/" }
+        ]
+      },
+      {
+        title:
+          "Perplexity lets multiple people and multiple AI Teammates share one project workspace",
+        body: "Perplexity launched multiplayer support for Teammates, its persistent AI-agent feature, according to the company's own blog post, 'Teammates now work together, and with your whole team.' Instead of one person working with one Teammate alone, colleagues and several Teammates can now join the same Project workspace, working from the same files and moving the same deliverables forward together rather than duplicating work across separate chats. The feature is live today on the web for Perplexity Max subscribers, at that tier's $200-a-month price, and enterprise admins can turn it on organization-wide from their admin settings; mobile and native-app support are described as coming later. The main safeguard the company describes: only people invited into a Project can give its Teammates instructions, and sign-off requests route to the Project's owner rather than executing automatically.",
+        why: "It's a small but telling shift in what 'using an AI agent' means at work — from a tool one person privately prompts to a shared participant other people can also direct — which raises the same access-control question any shared company system does: who can tell it what to do, and who has to approve what it decides to act on.",
+        sources: [
+          { label: "Perplexity", url: "https://www.perplexity.ai/hub/blog/multiplayer-teammates" },
+          { label: "Unite.AI", url: "https://www.unite.ai/perplexity-adds-multiplayer-collaboration-to-ai-teammates/" }
+        ]
+      },
+      {
+        title:
+          "Elon Musk says xAI is swapping Grok 4.8 for a new 1.8-trillion-parameter 'looped' design, based only on internal testing",
+        body: "Musk said in a series of X posts on December 24-25 that xAI is replacing its planned Grok 4.8 — until recently described as a 1.7-trillion-parameter model, itself a renamed version of what had been called Grok 4.9 — with a 1.8-trillion-parameter model built on a 'looped,' or recurrent, transformer design, where the same set of layers runs repeatedly within a single forward pass instead of data flowing once through a fixed stack. Musk said the looped version 'far' outperforms the earlier 1.7T model in xAI's own testing, though he published no benchmark figures and the comparison hasn't been independently verified. He's targeting a beta release shortly after Christmas, without a firm date. Separately, Musk said on December 24 that xAI has started training a much larger 3.6-trillion-parameter looped model on a bigger pool of proprietary data, estimating roughly 20 days to finish.",
+        why: "A 'looped' architecture is a reminder that parameter count alone doesn't tell you how much computing a model actually does per answer — running the same layers multiple times can add real capability without adding new weights, which is part of why raw parameter totals are an increasingly unreliable way to compare models across labs.",
+        sources: [
+          { label: "Forklog", url: "https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/" },
+          { label: "Wccftech", url: "https://wccftech.com/elon-musk-teases-1-8t-parameter-looped-grok-model-as-bill-ackman-says-he-wouldnt-bet-against-elon-on-any-aspect-of-his-business/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on OpenAI's seven-hidden-model capability claim and Musk's looped Grok 4.8 switch.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level take on what a 'looped' transformer architecture actually changes for builders, and what Perplexity's multiplayer Teammates means for shared-agent access control.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly (NYT)",
+        why: "A skeptical, mainstream-friendly read on Apple's expanded Siri AI and on whether a self-reported capability index like OpenAI's deserves the same scrutiny as any other company benchmark.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context tying together OpenAI's capability-index update, Apple's iOS 27.3 Siri expansion, and labs' growing swap of non-looped for looped model architectures.",
+        url: "https://www.lastweekinai.com/podcast"
+      }
+    ],
+    term: {
+      word: "Looped (recurrent) transformer",
+      definition:
+        "A model architecture where the same block of transformer layers runs multiple times over the same input within a single forward pass, instead of data passing just once through a fixed stack of distinct layers. Each extra pass gives the model another chance to refine its internal representation of a problem before producing an answer, which can add real reasoning capability without adding new parameters — part of why Musk's claim that a 1.8-trillion-parameter looped Grok model 'far' outperforms a 1.7-trillion-parameter non-looped one isn't as strange as it sounds, even though it's untested outside xAI.",
+      link: "#/course/models"
+    },
+    tryThis:
+      "Pick OpenAI's '22-point OECI jump' claim or Musk's 'far outperforms' claim about Grok 4.8, and write down exactly what would need to be true for you to trust it: who ran the test, on what benchmark, and whether anyone outside the company could rerun it. Then check whether today's story actually tells you any of that.",
+    learnLinks: [
+      { label: "What a self-reported benchmark actually proves, and how to weigh one → Evals", href: "#/course/evals" },
+      { label: "How parameter count, architecture, and compute relate to model capability → How Models Actually Work", href: "#/course/models" },
+      { label: "Why access-control questions follow AI agents into the workplace → AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-26",
     displayDate: "Saturday, December 26, 2026 · Edition #143",
     headline:
