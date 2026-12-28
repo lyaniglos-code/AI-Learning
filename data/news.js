@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-28",
+    displayDate: "Monday, December 28, 2026 · Edition #145",
+    headline:
+      "Mistral and Nvidia jointly pretrain two new open-weight models, a 14-billion-parameter Nvidia model wins a NeurIPS 2026 best paper for beating a 671-billion-parameter teacher on coding, Nvidia's board cuts reinstated CEO Jensen Huang's salary to $1 a year and claws back $189 million in equity, and Mistral previews a physics model that simulates a full car crash in seconds",
+    summary:
+      "A Monday edition about two very different kinds of AI model: ones built to be small, cheap, and widely usable, and ones built to replace hours of specialized physical or corporate work. Mistral and Nvidia's new open-weight pair and Mistral's crash-simulation preview both chase efficiency, while Nvidia's own NeurIPS-winning research shows a small model beating a much bigger one on a narrow task — even as Nvidia's board keeps tightening the financial leash on Jensen Huang while his conduct is still under federal investigation.",
+    stories: [
+      {
+        title:
+          "Mistral and Nvidia jointly pretrain two new open-weight models, including one that fits on a single GPU",
+        body: "Mistral AI released Mistral 5 Nano and Mistral 5 Flash on December 17 as open-weight preview models, nicknamed the 'NemoChonks' — the first models Mistral pretrained jointly with Nvidia through what the two companies call the Nemotron Coalition. Nano is a mixture-of-experts model with roughly 95 billion total parameters but only about 7 billion active per token, letting it run on a single Hopper-class GPU; Flash is larger, at roughly 422 billion total parameters with about 24 billion active. Both carry 1-million-token context windows and are available now through the Mistral API, OpenRouter, and Mistral's paid Vibe plans, with weights also downloadable for self-hosting. Mistral reports Flash scoring 40.4 and Nano scoring roughly 36 on the Artificial Analysis Intelligence Index, and says both models refuse more malicious cybersecurity requests than other open-weight frontier models — figures that are the company's own and not yet independently confirmed.",
+        why: "It's a concrete example of 'active vs. total parameters' in a mixture-of-experts model: Nano's 95 billion total parameters sound like a lot, but only about 7 billion of them actually fire for any given answer, which is the entire reason it can run on one consumer-grade GPU instead of a data-center cluster.",
+        sources: [
+          { label: "Nvidia", url: "https://blogs.nvidia.com/blog/mistral-frontier-open-models/" },
+          { label: "The Next Web", url: "https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia" }
+        ]
+      },
+      {
+        title:
+          "A 14-billion-parameter Nvidia model wins a NeurIPS 2026 best paper for beating its own 671-billion-parameter teacher on coding",
+        body: "Nvidia's Nemotron-Cascade, a 14-billion-parameter model, won a Main Track Best Paper award at NeurIPS 2026, with the award reportedly announced around December 7-8 following an Oral presentation at the conference in Sydney. The paper's core technique, which the authors call Cascade RL, runs separate reinforcement-learning stages after supervised fine-tuning, each focused on a specific domain, rather than mixing every domain's training signal together the way most labs currently do. On competitive coding benchmarks, the 14-billion-parameter model beats DeepSeek-R1-0528 — a 671-billion-parameter model nearly 50 times its size, which effectively served as its 'teacher' during training — on 5 of 14 benchmarks, mostly contest-style coding tasks, while still trailing it by 14.5 points on the broader SWE-bench Verified test.",
+        why: "It's a useful corrective to 'bigger model always wins': Nemotron-Cascade's advantage is narrow — a handful of contest-coding benchmarks — not a wholesale win over its much larger teacher, which is exactly the kind of scope a headline like 'beats a 671B model' can flatten if you don't look at which specific tests it actually beat it on.",
+        sources: [
+          { label: "TechTimes", url: "https://www.techtimes.com/articles/332337/20261208/neurips-2026-best-paper-report-nvidia-14b-model-beats-its-671b-teacher-5-14-benchmarks.htm" },
+          { label: "Towards AI", url: "https://pub.towardsai.net/nvidias-14b-model-beat-its-coding-teacher-a-neurips-2026-best-paper-explained-65bccb7a4fd4" }
+        ]
+      },
+      {
+        title:
+          "Nvidia's board cuts reinstated CEO Jensen Huang's salary to $1 a year and claws back $189 million in unvested equity",
+        body: "A December 9 Nvidia regulatory filing disclosed that its compensation committee set Jensen Huang's base salary at $1 a year through fiscal 2028 and excluded him from any cash incentive plan or new equity award over that period. The filing follows a board investigation into Huang's relationship with a former executive at Singapore's Megaspeed International and into possible export-control violations; Huang resigned as CEO on November 11 and was reinstated on November 22, after the board said it was 'satisfied with respect to his candor and his ability to lead Nvidia,' citing assurances from senior White House staff that the government had no evidence he'd broken any law. As part of his resignation, Huang forfeited all of his then-unvested equity awards, valued at roughly $189 million based on Nvidia's closing stock price on November 11. The underlying investigations — by the SEC, the Justice Department, the Commerce Department, and a federal grand jury — remain open, and Nvidia's filing says it 'cannot predict the timing, duration, outcome or consequences of these proceedings.'",
+        why: "A board docking a sitting CEO's pay to $1 while simultaneously reinstating him is a specific, limited kind of corporate accountability — it signals the board isn't fully satisfied, without going as far as actually removing him, which is worth noticing as a distinct middle option between 'nothing happens' and 'the CEO is fired.'",
+        sources: [
+          { label: "TweakTown", url: "https://www.tweaktown.com/news/115216/nvidias-jensen-huang-agrees-to-dollars1-annual-salary-and-forfeits-dollars189-million-in-stock-awards/index.html" },
+          { label: "The Next Web", url: "https://thenextweb.com/news/nvidia-huang-salary-1-dollar-fiscal-2028" }
+        ]
+      },
+      {
+        title:
+          "Mistral previews Crashtral, a physics model that simulates a full vehicle crash in seconds instead of hours",
+        body: "Mistral AI announced Crashtral (officially 'Mistral Crash Dynamics') on December 3 as an early preview, its first physics foundation model and the newest addition to its 'Forged' family alongside Timestral and Clipstral. The model predicts how a vehicle's structure deforms in a frontal impact, trained on more than 40,000 full-vehicle crash simulations spanning eight vehicle designs, using what Mistral calls its Armadillo multi-scale transformer architecture across three model sizes from 29 million to 1.5 billion parameters. At 1.5 billion parameters, a single version trained across all eight vehicles beats specialist models trained on just one vehicle each by 2.7% on displacement and 4.8% on plastic strain, and matches them on stress, according to Mistral's own figures. The model covers frontal impacts only for now, with side- and rear-impact versions planned; Mistral says conventional physical crash testing still remains the actual basis for certification, and weights are due for open release in January 2027, with automaker Stellantis and IT services firm TCS already evaluating the preview.",
+        why: "It's a clean example of what a 'foundation model' means outside of language or images: instead of running a full physics simulation from scratch for every new vehicle design, Crashtral is trained once on thousands of past simulations and then generalizes to predict a new crash's outcome almost instantly — trading some precision for a massive speed-up in the early stages of a design process that still ends with real physical testing.",
+        sources: [
+          { label: "Mistral AI", url: "https://mistral.ai/news/mistral-crash-dynamics" },
+          { label: "MarkTechPost", url: "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on Mistral and Nvidia's joint open-weight release and Nvidia's $1-salary move for Jensen Huang.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level detail on the NemoChonks' mixture-of-experts design and what NeurIPS's Nemotron-Cascade paper actually changes about post-training.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "video",
+        title: "Two Minute Papers — latest upload",
+        source: "Károly Zsolnai-Fehér · on YouTube",
+        why: "An accessible breakdown of how a physics model like Crashtral learns to approximate full vehicle-crash simulations.",
+        url: "https://www.youtube.com/@TwoMinutePapers/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context on Nvidia's governance crisis and ongoing federal investigations, alongside this week's open-weight model releases.",
+        url: "https://www.lastweekinai.com/podcast"
+      }
+    ],
+    term: {
+      word: "Mixture-of-experts (MoE)",
+      definition:
+        "A model architecture that splits its parameters into many smaller 'expert' sub-networks and activates only a handful of them for any given input, instead of running every parameter for every token. That's how Mistral's new Nano model can have roughly 95 billion total parameters but only about 7 billion 'active' per token — enough to run on a single GPU — and it's the same lever Nvidia uses in its open-weight Nemotron line. Whenever a lab advertises a model's parameter count, it's worth checking whether that figure is the total size or the active size per token; the two can differ by an order of magnitude.",
+      link: "#/course/models"
+    },
+    tryThis:
+      "Find the Hugging Face or Mistral model card for Mistral 5 Nano and Mistral 5 Flash, and look for two numbers on each: total parameters and active parameters per token. Divide the second by the first for both models — that ratio is roughly how much of each model's total 'knowledge' actually gets used to answer any single question.",
+    learnLinks: [
+      { label: "How mixture-of-experts models trade total size for speed → How Models Actually Work", href: "#/course/models" },
+      { label: "Why a narrow benchmark win isn't the same as an overall win → Evals", href: "#/course/evals" },
+      { label: "How AI research is moving from language into physical simulation → AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-27",
     displayDate: "Sunday, December 27, 2026 · Edition #144",
     headline:
