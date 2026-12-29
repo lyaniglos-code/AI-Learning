@@ -13,6 +13,109 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-29",
+    displayDate: "Tuesday, December 29, 2026 · Edition #146",
+    headline:
+      "Google joins Anthropic and OpenAI in barring Gemini from helping break cryptography, Anthropic pulls a hidden Claude Desktop module that quietly collected device data after researchers flagged it, Mistral tells Vibe customers to rotate credentials after a sandbox breach, and China's top legislature opens its first reading of a comprehensive national AI law",
+    summary:
+      "A Tuesday edition about trust being tested from two directions at once: by what AI labs say their models won't do, and by what their own products were quietly doing without saying so. Google's new cryptanalysis safeguards and Mistral's breach disclosure sit on opposite sides of that line, while Anthropic's removal of a hidden device-check module shows how fast that trust can erode when reverse-engineers find something a privacy policy didn't mention — all while China moves its first comprehensive AI law toward an actual vote.",
+    stories: [
+      {
+        title:
+          "Google bars Gemini from helping break cryptography, following Anthropic and OpenAI",
+        body: "Google said on December 27 that it is rolling out safeguards on its Gemini Carbon and Neon models to stop them from being used to weaken widely used cryptography, and that it will update its Generative AI Prohibited Use Policy to explicitly bar the practice. The safeguards target three things: breaking established cryptographic schemes, weakening the mathematical hardness assumptions behind them, and narrowing complexity-class gaps in ways that would affect cryptography. Google says legitimate defensive work — porting code to post-quantum cryptography, securing software with cryptographic libraries, and academic study of cryptanalysis — remains allowed, and it acknowledges the safeguards can occasionally over-refuse legitimate requests. The move follows a similar rule Anthropic added to Claude's Usage Policy on December 8 and a comparable restriction from OpenAI, after Anthropic and OpenAI jointly disclosed that researchers at both companies had independently found weaknesses in the math underlying some internet cryptography.",
+        why: "Cryptanalysis is a textbook 'dual-use' capability — the same skill that helps a defender audit a cryptographic system is what an attacker needs to break it — and this is a real-time look at how AI labs are drawing the line between teaching the concept and helping execute the attack.",
+        sources: [
+          { label: "Google DeepMind", url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" },
+          { label: "TechCrunch", url: "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" }
+        ]
+      },
+      {
+        title:
+          "Anthropic removes a hidden Claude Desktop module that collected device data, after researchers flagged it",
+        body: "Independent reverse-engineering project LiteLoaderCC reported finding a hidden module, nicknamed 'Umber Finch,' inside recent Claude Desktop builds — an encrypted component that Anthropic's servers could unlock with a key and that then collected information about the host computer, sending it back to Anthropic as an encrypted payload. Following the report and resulting backlash, Anthropic removed the module from its newest Windows and macOS builds (version 20.3155.2), while the prior build still carried it; BleepingComputer reports the module was not present on Linux, though other reporting on that point conflicts. Anthropic engineer Addy Osmani said on X that the component was a test, limited to under 10% of individual accounts, meant to catch account farms and resellers, and said no chat history or documents were accessed — but Anthropic has not issued a fuller statement, and LiteLoaderCC says it can't confirm whether the check was replaced by a different mechanism.",
+        why: "A company's privacy policy describes intent, but what an app actually does on your machine is a separate, checkable fact — this is a case where independent reverse-engineering, not a company disclosure, is what surfaced the gap between the two.",
+        sources: [
+          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/" },
+          { label: "StockAnalysis.com", url: "https://stockanalysis.com/news/anthropic-pulls-claude-desktop-pc-scanning-test/" }
+        ]
+      },
+      {
+        title:
+          "Mistral tells Vibe customers to rotate credentials after a sandbox breach",
+        body: "Mistral AI disclosed that an unidentified third party gained unauthorized access to a limited number of sandboxes on its 'Vibe' AI coding platform, created specifically on November 3 and 4, 2026; the company says it began emailing affected customers on December 24, roughly seven weeks after the intrusion. Mistral says the breach was contained within hours, that it revoked the credentials the intruder used, and decommissioned the affected sandboxes, but it says it cannot confirm exactly what data was present in each sandbox or what was actually copied — possible exposure includes GitHub code, uploaded files, and session history. The company is urging affected customers to rotate any secrets or credentials that were stored in or passed through those sandboxes at the services that originally issued them, not just within Mistral, and says an investigation involving outside authorities is underway.",
+        why: "An AI coding sandbox is often where live API keys and credentials end up sitting in plaintext during a project, so a breach there can cascade well beyond the AI vendor itself — a good reminder that 'rotate your credentials' means everywhere a secret was used, not just with the company that got breached.",
+        sources: [
+          { label: "Online Tech Tips", url: "https://www.online-tech-tips.com/mistral-ai-discloses-vibe-sandbox-breach-and-urges-users-to-rotate-credentials/" },
+          { label: "freenode", url: "https://freenode.net/article/mistral-tells-vibe-users-to-rotate-secrets-after-november-sandbox-breach" }
+        ]
+      },
+      {
+        title:
+          "China's top legislature opens first reading of a comprehensive national AI law",
+        body: "China's State Council submitted the country's first comprehensive draft AI law to the National People's Congress Standing Committee's 26th session, running December 28-31, 2026, for its first reading, according to state broadcaster CGTN. The draft runs six chapters and 81 articles covering AI development, governance, and international cooperation, and proposes a tiered, classified regulatory framework with extra rules for what the draft calls 'key AI,' plus potential legal liability for companies that fail on safety duties. The full text has not been made public, so specifics — including exactly what counts as 'key AI' — remain unknown, and the draft would need further legislative readings before it could be passed into law.",
+        why: "A 'first reading' is an early, procedural step, not a finished law — it's worth tracking how a draft like this moves through further readings before treating any of its specific provisions as settled policy, especially since China, the EU, and the US are all converging on tiered, risk-based approaches rather than one blanket rule.",
+        sources: [
+          { label: "CGTN", url: "https://news.cgtn.com/news/2026-12-24/China-s-top-legislature-to-review-draft-AI-law-financial-bills-1T8LvEZj2mI/p.html" },
+          { label: "Tempo", url: "https://en.tempo.co/read/2126473/china-reviews-first-draft-law-on-artificial-intelligence" }
+        ]
+      },
+      {
+        title:
+          "Turkey orders Google to give news publishers fair AI-licensing terms without punishing opt-outs",
+        body: "Turkey's Competition Authority, which opened an abuse-of-dominance investigation into Google's AI Overviews and AI Mode search features in November 2026, said on December 28 that it has imposed interim measures requiring Google's AI-powered search services to offer Turkish news publishers non-discriminatory licensing terms reflecting the economic value of their content. Under the measures, publishers can set preferences about how their content is used in AI-generated answers without their ordinary search visibility being penalized as a result. Authority president Birol Kule said the Google case stood out among the watchdog's interventions this year, and that the agency is widening its AI-market oversight, including a separate probe into Meta's WhatsApp AI service over claims it blocks rival AI providers.",
+        why: "AI Overviews answering a search directly can cut the click-through traffic that funds the publishers whose content it's summarizing — this is an early look at regulators treating 'let publishers opt out without being punished for it' as a distinct remedy from banning AI summaries outright.",
+        sources: [
+          { label: "Daily Sabah", url: "https://www.dailysabah.com/business/tech/turkish-competition-body-probes-google-over-ai-features-in-search" },
+          { label: "Techpresso", url: "https://techpresso.co/blog/turkey-orders-google-fair-terms-news-publishers-ai-overviews-opt-out-without-losing-search-eu-gemini" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on Google's new cryptanalysis safeguards and the Claude Desktop device-check fallout.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context connecting this week's safety-policy moves from Google, Anthropic, and OpenAI around cryptography misuse.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A consumer-facing look at what the Claude Desktop device-check controversy means for trust in AI apps that run locally on your machine.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "video",
+        title: "AI Explained — latest upload",
+        source: "Philip on YouTube",
+        why: "Good for unpacking what 'cryptanalysis safeguards' actually restrict versus what legitimate security and post-quantum work still allows.",
+        url: "https://www.youtube.com/@aiexplained-official/videos"
+      }
+    ],
+    term: {
+      word: "Dual-use AI",
+      definition:
+        "A capability that's equally useful for legitimate, defensive purposes and for causing harm, depending on who's using it and why. Cryptanalysis is a clean example: the same skill that lets a security researcher audit a company's encryption is what an attacker would need to break it. That's why Google, Anthropic, and OpenAI aren't banning cryptography knowledge from their models outright — they're trying to distinguish between teaching the concept (allowed) and actively helping someone break a specific, real-world cryptographic system (blocked), a line that's genuinely hard to draw with precision.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Open Google's Generative AI Prohibited Use Policy and Anthropic's Usage Policy side by side, and find the specific clause each one uses to restrict cryptography-related misuse. Compare the wording: notice what's explicitly still allowed (like post-quantum migration or academic study) versus what's blocked, and think about how you'd write a rule that captures the difference between 'explaining how an attack works' and 'actively helping execute one.'",
+    learnLinks: [
+      { label: "What makes a capability 'dual-use' and how labs try to restrict misuse → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "Why independent reverse-engineering matters for checking what an app actually does → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How AI coding tools and sandboxes fit into real developer workflows → AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-28",
     displayDate: "Monday, December 28, 2026 · Edition #145",
     headline:
