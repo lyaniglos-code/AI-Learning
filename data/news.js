@@ -13,6 +13,109 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-30",
+    displayDate: "Wednesday, December 30, 2026 · Edition #147",
+    headline:
+      "Trump reverses course and lets the AI chip export bill become law without his signature, Anthropic says a 14-day 'speed limit' pilot cut AI self-improvement work on its newest model by 98%, Arm joins Anthropic's hardware standard so AI agents can run factory robot fleets, Google moves Gemini Notebook onto Gemini 4 claiming 93% fewer hallucinations, and Palo Alto Networks moves to buy an AI agent built to pentest its own customers",
+    summary:
+      "A Wednesday edition about control — over chips, over AI itself, and over the hardware and documents AI agents are trusted to touch. Trump's about-face on the chip export bill means it takes effect through inaction rather than a decision, while Anthropic's own 'speed limit' on AI self-improvement is a voluntary experiment in the opposite instinct: deliberately slowing down. Meanwhile Arm, Google, and Palo Alto Networks are each widening what AI agents can act on — physical equipment, a user's own documents, and a company's live security holes — at a pace nobody outside each company has independently checked.",
+    stories: [
+      {
+        title:
+          "Trump reverses course and declines to sign the AI chip export bill, letting it become law without his signature on January 1",
+        body: "President Trump said in a Truth Social post on December 27 that he will not sign the Export Controls Modernization Act of 2026, reversing the commitment to sign he had given NBC News just three days earlier. He called the bill 'not necessary' and said it 'does serious damage to our relationship with China,' tying his reversal to China ending a pledge to buy American agricultural goods, which he blamed on the legislation. Because Congress passed the bill — the Senate by unanimous consent, the House 331-0 — and sent it to his desk on December 21, he had 10 days (Sundays excepted) to sign or veto it; doing neither means it becomes law automatically on January 1 without his signature, which multiple outlets report would be only the third time that's happened during his two terms. The bill restricts export of top-tier 'restricted' AI chips, including Nvidia's Blackwell line, to countries of concern, adds location-verification requirements meant to stop diversion, and requires notifying Congress whenever certain chips are approved for sale to China.",
+        why: "It's a clean civics distinction worth knowing: this isn't a 'pocket veto,' which only applies once Congress has adjourned and the President can't return a bill to it — it's the opposite case, where Congress stays available to receive a veto and the President's inaction alone lets the bill become law on its own.",
+        sources: [
+          { label: "WJLA (AP)", url: "https://wjla.com/news/nation-world/trump-abandons-pledge-to-sign-chip-bill-leaving-china-export-curbs-to-take-effect" },
+          { label: "Outlook India", url: "https://www.outlookindia.com/international/trump-refuses-to-sign-us-chip-export-law-but-allows-it-to-take-effect" }
+        ]
+      },
+      {
+        title:
+          "Anthropic's 14-day 'speed limit' on AI self-improvement cut capabilities work on its newest model by roughly 98%",
+        body: "Anthropic published results on December 21 from a pilot that held its newest internal model, called Model 8, back from being used for AI-capabilities research for 14 days after it finished training on December 3, while still allowing it for safety work, security fixes, product building, and math or science research. An AI agent classified a random sample of internal transcripts and research jobs and estimated Model 8 spent about 0.3% of its compute usage on capabilities work during the restricted period (95% confidence interval: 0.1%-1.1%), versus roughly 12% for its predecessor, Model 7, over its own unrestricted first 14 days (11%-14%) — a reduction of about 98%. Anthropic says enforcement relied mainly on staff self-attestation, backed by AI agents and automated monitoring that answered over 95% of policy questions within a day and caught mostly minor, unintentional violations. The company calls the pilot a proof of concept, plans to extend waiting periods and tighten rules for future models, and says it will publish a redacted version of the internal policy for other labs and policymakers; CEO Dario Amodei has separately proposed a 60-to-90-day wait before any lab uses a new model to help build its successor.",
+        why: "A 98% drop sounds dramatic, but it only measures how Anthropic's own staff and AI agents classified a sample of internal transcripts against the company's own definition of 'capabilities work' — it's a real experiment in slowing recursive self-improvement, not an independently verified result, and Anthropic itself says the line between 'safety' and 'capabilities' work took a lot of judgment calls to draw.",
+        sources: [
+          { label: "Anthropic", url: "https://www.anthropic.com/news/piloting-a-speed-limit" },
+          { label: "Analytics India Magazine", url: "https://analyticsindiamag.com/ai-news/anthropic-puts-a-14-day-speed-bump-on-ai-self-improvement" }
+        ]
+      },
+      {
+        title:
+          "Arm joins Anthropic's Model Hardware Standard, extending AI-agent control from single lab devices to factory robot fleets",
+        body: "Anthropic said on December 16 that Arm has joined as a co-developer of its Model Hardware Standard (MHS) — a specification, in research preview since August, that lets AI agents safely operate physical devices such as lab instruments, robots, and sensors through one common interface with per-device safety limits. The update, built with Arm and HHMI Janelia Research Campus, extends MHS from controlling single devices to coordinating large fleets of them across a network, and adds support for constrained, low-power hardware — such as the chip inside a standalone temperature sensor — letting an agent read it without a separate relay computer. Arm says it contributed MHS's networking and fleet-coordination features and is working with hardware and cloud partners on adoption; named early adopters include chipmaker Infineon, NXP Semiconductors, robot maker Universal Robots, AWS (adding MHS support to its Strands Agents toolkit), and Oracle, which is exploring letting cloud-based agents coordinate robots in data centers and labs. MHS remains a research preview, not yet public, though Anthropic says it's preparing an open-source release.",
+        why: "It's a concrete look at what 'AI agent' means once it leaves the chatbot window: the hard problem isn't getting a model to decide what a robot arm should do next, it's building a safety layer — the per-device limits MHS enforces — so a model's mistake can't translate into real physical damage.",
+        sources: [
+          { label: "Anthropic", url: "https://www.anthropic.com/news/model-hardware-standard-arm" },
+          { label: "SiliconANGLE", url: "https://siliconangle.com/2026/12/16/anthropic-brings-arm-onboard-to-advance-the-model-hardware-standard-for-physical-ai-devices/" }
+        ]
+      },
+      {
+        title:
+          "Google moves Gemini Notebook (formerly NotebookLM) onto Gemini 4, claiming a 93% drop in hallucinations",
+        body: "Google began rolling out a Gemini 4 upgrade to Gemini Notebook — the source-grounded research tool it renamed from NotebookLM in July — starting around December 9, available to Google AI subscribers beginning with the $4.99-a-month Plus tier. Google reports that on its own NotebookBench test, the Gemini 4 version cuts hallucinations by 93% and answers complex queries over 33% faster than the prior Gemini 3 version, alongside a reported 21% increase in how often answers actually cite a source. The update also adds a toggle that lets users switch off web search entirely, so the tool answers strictly from uploaded sources — PDFs, docs, websites, audio — rather than supplementing with the open web; that control is available more broadly, including on the free plan. All of these performance figures are Google's own, measured on a benchmark Google built itself, and haven't been independently verified.",
+        why: "Gemini Notebook's whole pitch is answering only from documents you give it and citing exactly where each answer came from — so a hallucination-rate claim here matters more than it would for a general chatbot, since 'making something up' is the one failure mode a retrieval-grounded tool is specifically designed to avoid.",
+        sources: [
+          { label: "9to5Google", url: "https://9to5google.com/2026/12/09/gemini-4-notebook/" },
+          { label: "TestingCatalog", url: "https://www.testingcatalog.com/gemini-notebook-gets-gemini-4-with-93-fewer-hallucinations/" }
+        ]
+      },
+      {
+        title:
+          "Palo Alto Networks moves to buy Terra Security, an AI agent that probes its own customers' systems for exploitable holes",
+        body: "Palo Alto Networks announced plans to acquire Terra Security, an Israeli startup whose AI agents run agentic penetration tests — probing a customer's web apps, APIs, AI systems, cloud infrastructure, identity systems, and networks to find which vulnerabilities are actually exploitable, rather than just listing theoretical weaknesses. Reported deal values differ by outlet, landing in the roughly $500-to-550-million range; Palo Alto hasn't disclosed a figure, and the deal is expected to close in its fiscal Q3 2027, subject to customary conditions. Terra's agents let a human operator supervise and approve higher-risk steps from a desktop console, and Palo Alto plans to fold the technology into its Cortex platform, where it's already sold through the company's Unit 42 Continuous Frontier AI Defense offering, alongside standalone and managed-service options. The deal follows Palo Alto's roughly $25 billion purchase of CyberArk and a roughly $4.5 billion deal for Applied Compute, part of a broader buying spree the company frames as a response to attackers increasingly using autonomous AI tools themselves.",
+        why: "It's a good example of 'offensive AI meets defensive AI' as a business, not just a research idea: the same autonomous-agent techniques that make security teams nervous about AI-driven attacks are exactly what a company like Terra sells back to them as a way to find their own weak points before a real attacker does.",
+        sources: [
+          { label: "CSO Online", url: "https://csoonline.com/article/4265164/palo-alto-networks-to-buy-terra-security-to-add-ai-driven-attack-testing-to-cortex.html" },
+          { label: "Cyberscoop", url: "https://cyberscoop.com/palo-alto-networks-to-acquire-terra-security-agentic-offensive-ai/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on Trump's chip-bill reversal and Anthropic's 14-day speed-limit results.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Weekly context connecting the chip-export saga's ending to the broader US-China AI policy fight.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly",
+        why: "A consumer-facing look at what Gemini Notebook's hallucination-rate claims actually mean for people using it as a research tool.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level detail on MHS's new fleet support and what Palo Alto's purchase of an agentic pentesting startup signals for AI security products.",
+        url: "https://thursdai.news/"
+      }
+    ],
+    term: {
+      word: "Compute multiplier",
+      definition:
+        "A technique that lets an AI lab train a more capable model using the same amount of computing power, rather than needing more chips to get more capability. It's one of the specific categories of work Anthropic restricted its own researchers from doing during its 14-day 'speed limit' pilot, precisely because finding a new compute multiplier is one of the fastest ways a model's successor could leapfrog it. Whenever a lab claims a new model is dramatically more capable without a comparable jump in training compute, a compute multiplier — a smarter training technique, not just a bigger cluster — is usually part of the explanation.",
+      link: "#/course/models"
+    },
+    tryThis:
+      "Read the plain-language summary of what counted as 'capabilities work' in Anthropic's speed-limit pilot (linked in today's story), then try to classify three things a researcher might do with a new model — fixing a security bug, writing a faster training kernel, improving a reward-hacking detector — as safety work, capabilities work, or genuinely unclear. Notice how much judgment the 'unclear' bucket actually takes; that's the exact problem Anthropic says it ran into.",
+    learnLinks: [
+      { label: "How a bill can become law without a president's signature, and why that isn't a 'pocket veto' → The AI Industry", href: "#/course/industry" },
+      { label: "What recursive self-improvement means and why a lab would deliberately slow itself down → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How retrieval-grounded tools like Gemini Notebook try to avoid hallucinating → The AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2026-12-29",
     displayDate: "Tuesday, December 29, 2026 · Edition #146",
     headline:
