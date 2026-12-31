@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2026-12-31",
+    displayDate: "Thursday, December 31, 2026 · Edition #148",
+    headline:
+      "Google confirms a hacker stole source code from two Gemini 4 models, five AI CEOs agree to testify before Congress on February 9, a Turkish exchange blames an AI-assisted attacker for a $13.58M heist, and the AI chip export law Trump refused to sign takes effect at midnight anyway",
+    summary:
+      "A New Year's Eve edition about scrutiny catching up with a year of breakneck AI growth: Google admits an attacker made off with real model code rather than just model outputs, Congress has locked in a date to question the industry's five most powerful executives face to face, a crypto exchange's own account of its $13.6 million hack raises uncomfortable questions about how fast AI tools can now probe for real-world weaknesses, and a chip-export law neither signed nor vetoed becomes binding regardless. None of today's four stories is about a new model — they're about what happens once the code, power, and money built on AI get tested by people outside the labs that built it.",
+    stories: [
+      {
+        title:
+          "Google confirms a hacker stole source code from two Gemini 4 models in a Christmas-week breach",
+        body: "Google disclosed in a blog post on December 29 that an attacker gained unauthorized access to a standalone cloud testing environment on December 24 and 25, making off with copies of source code from Gemini 4 Hydrogen and Gemini 4 Carbon — both already widely available models rather than unreleased ones. The company says the intrusion exploited a compromised employee credential, though it hasn't detailed the underlying vulnerability, and it has found no evidence that other models, including unreleased next-generation ones, or customer data were accessed. Google says it's working with law enforcement to identify the attacker and that it has seen a broader pattern of attempts to steal or infer the code behind AI models at Google 'and other AI companies' — a line that lands just days after Mistral disclosed a separate breach of its own. Multiple outlets describe this as the first publicly confirmed theft of AI model source code, as opposed to model outputs, from a major Silicon Valley lab.",
+        why: "It's a different kind of AI-security risk than a model jailbreak or a hallucinated answer: this isn't about a model misbehaving, it's about the code behind the model being a target for old-fashioned corporate espionage, same as any other valuable intellectual property.",
+        sources: [
+          { label: "BleepingComputer", url: "https://bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach" },
+          { label: "SCMP", url: "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach" }
+        ]
+      },
+      {
+        title:
+          "Five AI CEOs — Altman, Amodei, Pichai, Zuckerberg, and Musk — agree to testify before Congress on February 9",
+        body: "The House Energy and Commerce Committee announced December 29 that OpenAI's Sam Altman, Anthropic's Dario Amodei, Google's Sundar Pichai, Meta's Mark Zuckerberg, and SpaceX's Elon Musk have agreed to testify at a hearing set for February 9, 2027, according to reporting from the New York Times and the Associated Press. Incoming committee chairman Frank Pallone, a Democrat, is expected to use the hearing to press the companies on AI safety, their market dominance, and the data-center and electricity demand their buildouts are driving — a notably more adversarial posture than the Trump administration and the current Republican-controlled Congress have taken toward the industry so far. The hearing follows policy pushes from some of the same executives: Amodei has called for laws letting the government or authorized testing bodies block unsafe models before release, while Altman has separately proposed a new federal agency to cap frontier AI capabilities. Reporting notes the hearing date is confirmed, but there's no guarantee Congress will actually pass any resulting legislation given Washington's current political makeup.",
+        why: "It's worth watching what rules get proposed, not just who shows up: tech CEOs publicly calling for new AI regulation sounds adversarial to their own industry, but rules about who gets to test or license a model can just as easily lock in whichever company is already furthest ahead.",
+        sources: [
+          { label: "Washington Times (AP)", url: "https://www.washingtontimes.com/news/2026/dec/29/top-ai-company-leaders-set-testify-congress-february-security-fears/" },
+          { label: "Washington Times", url: "https://www.washingtontimes.com/news/2026/dec/29/house-panel-sets-february-hearing-ai-ceos-amid-push-guardrails/" }
+        ]
+      },
+      {
+        title:
+          "A Turkish crypto exchange blames an AI-assisted attacker for a $13.58 million theft carried out in 12 minutes",
+        body: "Paribu, a Turkish cryptocurrency exchange, disclosed in a preliminary report that an attacker drained roughly $13.58 million from its hot wallet through 39 unauthorized withdrawals in about 12 minutes on December 22. The exchange traces the entry point to a SQL injection flaw in a third-party security product, whose request logs — meant only to record traffic its own filter had caught — ended up storing a GitHub session cookie belonging to an employee account, which the attacker then used to dig further in. Founder and CEO Yasin Oral says he believes AI tools let the attacker probe multiple systems for weaknesses with unusual speed and precision, but this is the exchange's own preliminary read rather than an independently confirmed forensic finding, and no specific AI tool has been identified. Paribu says customer balances weren't touched, that it has already replaced more than half of the stolen funds from its own reserves, and that it's committing to cover the rest.",
+        why: "It's worth reading 'AI-powered attack' claims the same way this newsletter reads 'AI-solved' math claims: a company's own early guess about how it got hacked isn't a confirmed technical finding, even when the company has every incentive to blame the tool and move on.",
+        sources: [
+          { label: "Crypto Briefing", url: "https://cryptobriefing.com/paribu-hack-report-ai-assisted-attack/" },
+          { label: "KuCoin", url: "https://www.kucoin.com/news/flash/paribu-reports-13-6m-theft-via-sql-injection-vulnerability-in-third-party-security-product" }
+        ]
+      },
+      {
+        title:
+          "The AI chip export law Trump refused to sign takes effect at midnight anyway, in only the third case of its kind this presidency",
+        body: "The Export Controls Modernization Act of 2026 becomes law at midnight without President Trump's signature, after he let his 10-day window to sign or veto it (Sundays excepted) run out following the bill's December 21 delivery to his desk. Reporters note this isn't a 'pocket veto' — that only applies once Congress has adjourned and can't receive a returned bill — it's the reverse case: Congress stayed available the whole time, so Trump's inaction alone is enough to let the bill become law, something outlets say has now happened only three times during his two terms. The law splits advanced AI chips into two export tiers, barring the most advanced 'restricted' tier — including Nvidia's Blackwell line — from sale to China and other countries of concern, adding location-verification rules meant to stop diversion, and requiring Congressional notification for certain China-bound chip sales. The Commerce Department's Bureau of Industry and Security must now write the implementing rules, and China's government has already warned of countermeasures.",
+        why: "It's a reminder that in US policy, as in parts of AI systems themselves, not acting is still a choice with consequences — Trump's silence is what hands this law its final, binding form, the same way a safety limit a model's creators never got around to setting still shapes what that model ends up doing.",
+        sources: [
+          { label: "CBS News", url: "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/" },
+          { label: "Tech Times", url: "https://www.techtimes.com/articles/333108/20261229/trump-will-let-nvidia-blackwell-china-chip-ban-become-law-cloud-tracking-rules-wait.htm" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on the Gemini source-code breach and what it means for how labs are now treating model code as a theft target.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly (NYT)",
+        why: "A grounded look at the February 9 congressional hearing and what five AI CEOs testifying together actually signals, against the hype of 'Washington finally acts.'",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Likely context on the chip-export law's actual mechanics and the Paribu hack's still-unconfirmed AI attribution.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level read on what a stolen model's source code — versus its outputs — is actually worth to an attacker.",
+        url: "https://thursdai.news/"
+      }
+    ],
+    term: {
+      word: "Model exfiltration",
+      definition:
+        "Stealing the actual artifacts behind an AI model — its source code or trained weights — rather than just querying it and learning from its outputs (that second approach is called distillation). Today's Google breach is exfiltration: the attacker reportedly took code, not answers. It matters because code and weights can reveal exactly how a model works and can be run or modified independently, which is a bigger loss than any one conversation's output.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Pick one claim from today's edition — that AI helped the Paribu attacker, or that today's chip-export law isn't a pocket veto — and write one sentence stating exactly what evidence would need to exist for you to call it 'confirmed' rather than merely 'reported.' Then check whether any of today's sources actually supply that evidence.",
+    learnLinks: [
+      { label: "Why stolen model code is a different risk than a stolen answer → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How export controls and Congressional hearings shape the AI industry → The AI Industry", href: "#/course/industry" },
+      { label: "What 'AI-assisted attack' claims do and don't prove → Building with AI", href: "#/course/engineering" }
+    ]
+  },
+  {
     date: "2026-12-30",
     displayDate: "Wednesday, December 30, 2026 · Edition #147",
     headline:
