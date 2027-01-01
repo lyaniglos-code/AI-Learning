@@ -13,6 +13,99 @@
 
 const EDITIONS = [
   {
+    date: "2027-01-01",
+    displayDate: "Friday, January 1, 2027 · Edition #149",
+    headline:
+      "New York's RAISE Act and California's AB 853 take effect as 2027 opens, requiring frontier-AI safety disclosures and platform content-provenance tools, Google's introductory Gemini Flash pricing doubles overnight, and CES 2027 previews a shift from chatbots to agentic and 'physical' AI ahead of next week's show",
+    summary:
+      "A New Year's Day edition about deadlines nobody gets to negotiate: the calendar itself is what makes two major state AI laws binding today, and what ends Google's yearlong introductory pricing on its Flash-tier models. Meanwhile, pre-show coverage of next week's CES frames 2027 as the year AI's center of gravity keeps moving from chat windows into robots and background agents — though that's still a preview, not yet a thing you can buy.",
+    stories: [
+      {
+        title:
+          "New York's RAISE Act takes effect, requiring large AI developers to disclose safety practices and report incidents",
+        body: "New York's Responsible AI Safety and Education (RAISE) Act becomes binding today, after Governor Hochul signed a chapter amendment finalizing it on March 27, 2026. The law applies to 'frontier developers' and 'large frontier developers' that make AI models available in New York, with coverage tied to compute and revenue thresholds, and it creates a new AI oversight office inside the state's Department of Financial Services to receive safety-practice disclosures and critical-incident reports. Penalties reported by law firms tracking the bill run up to $1 million for a first violation and $3 million for later ones — reduced from an earlier version. The law is explicitly modeled on California's Transparency in Frontier Artificial Intelligence Act (SB 53), which set the template when it took effect January 1, 2026, and a separate Illinois transparency and governance law for large frontier developers is also listed as taking effect today on at least one law firm's 2027 regulatory calendar.",
+        why: "This is the difference between an AI company's voluntary safety framework and an enforceable one: Anthropic's and OpenAI's own risk-tier systems are commitments they chose to make, while a law like RAISE creates a regulator with the power to actually require disclosure and issue fines if a company doesn't comply.",
+        sources: [
+          { label: "Wiley", url: "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027" },
+          { label: "DLA Piper", url: "https://www.dlapiper.com/en/insights/publications/2025/12/the-raise-act-new-york-joins-california-in-requiring-developer-transparency-for-large-ai-models" }
+        ]
+      },
+      {
+        title:
+          "California's AB 853 starts requiring large platforms to expose AI content-provenance data to users",
+        body: "A second, differently targeted California law also takes effect today. AB 853 amends the state's AI Transparency Act to require 'large online platforms' — public-facing social media, file-sharing, mass-messaging platforms, and standalone search engines, as defined in the statute — to give users an easy way to access the content-provenance data (metadata indicating whether and how a piece of content was AI-generated or edited) attached to material they encounter. The same law bars generative-AI hosting platforms from knowingly distributing a generative AI system that lacks California's required disclosures. Governor Newsom signed AB 853 on October 13, 2025, as part of a package that also delayed the underlying AI Transparency Act's original provisions to August 2, 2026; a separate duty requiring camera and recording-device makers to offer built-in provenance-tagging doesn't kick in until January 1, 2028.",
+        why: "Unlike New York's RAISE Act, which targets the companies building frontier models, AB 853 targets the platforms distributing AI content to the public — a reminder that 'AI regulation' isn't one law but several different levers applied to different points in the pipeline, from training to distribution to the device that captured the original image or video.",
+        sources: [
+          { label: "EPIC", url: "https://epic.org/california-tech-legislation-roundup-numerous-privacy-and-ai-laws-enacted-and-six-vetoed/" },
+          { label: "Sidley", url: "https://www.sidley.com/en/-/media/resource-pages/ai-monitor/laws-and-regulations/cal-ab853-california-ai-transparency-act.pdf" }
+        ]
+      },
+      {
+        title:
+          "Google's introductory Gemini Flash pricing expires today, doubling standard API rates",
+        body: "Google's own developer and Vertex AI pricing pages show that the discounted 'introductory' pricing it has offered on its Gemini Flash-tier models — 3.6 Flash, 3.7 Flash, and 3.8 Flash — expired at the end of 2026. Standard pricing applies starting today: $1.50 per million input tokens and $7.50 per million output tokens, double the $0.75/$3.75 introductory rate developers have been billed since each model's launch, while cached-input pricing doubles from $0.075 to $0.15 per million tokens. Google had disclosed this schedule on its pricing pages when each Flash model launched, rather than announcing it as news today, so the change itself isn't a surprise — it's a deadline arriving on time.",
+        why: "It's a useful, concrete example of how 'AI is getting cheaper' claims can mislead if you only look at launch-day pricing: a lab can cut headline rates to win developers early, then let those same rates double once a model is established — both things can be true of the same model in the same year.",
+        sources: [
+          { label: "Google AI for Developers — Pricing", url: "https://ai.google.dev/pricing" },
+          { label: "Google Cloud — Vertex AI Generative AI pricing", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing" }
+        ]
+      },
+      {
+        title:
+          "CES 2027 previews open with AI's focus shifting from chatbots toward agentic and 'physical' AI in robots and hardware",
+        body: "Pre-show coverage ahead of CES 2027, running January 6-9 in Las Vegas, frames this year's AI theme as a move beyond chat assistants and toward agentic AI and 'physical AI' embedded in robots and consumer hardware. Confirmed pre-show announcements so far include LG's 116-inch Quad Color Micro RGB AI TV, unveiled December 16, 2026, which LG says puts agentic AI features at the center of its 2027 TV lineup; Samsung's 'First Look' press event scheduled for January 4; and Intel's Global Flagship Event set for January 5, expected to detail its Nova Lake desktop CPUs ahead of a separate late-February launch. These are previews and scheduled events, not yet delivered products or keynote content, so specifics are still provisional until the show itself opens next week.",
+        why: "It's worth tracking 'physical AI' as a distinct idea from the chatbot-style AI most people have used so far: putting an AI system in charge of a robot or appliance raises a different set of problems — reliability, safety margins, what happens when it's wrong in the physical world — than putting one in charge of a text conversation.",
+        sources: [
+          { label: "Engadget", url: "https://www.engadget.com/ai/2348055/what-to-expect-at-ces-2027" },
+          { label: "HomeCrux", url: "https://www.homecrux.com/ces-2027-what-to-expect-preview/446532/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A fast same-day take on the new state AI laws landing on January 1 and what they actually require versus what labs already do voluntarily.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Likely context on how New York's RAISE Act and California's AB 853 fit into the broader 2026-2027 state AI regulation wave.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly (NYT)",
+        why: "A consumer-facing read on what CES 2027's shift toward agentic and physical AI actually means once the show opens next week.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level detail on what Gemini Flash's pricing reset means for anyone budgeting an app built on it for 2027.",
+        url: "https://thursdai.news/"
+      }
+    ],
+    term: {
+      word: "Content provenance",
+      definition:
+        "Metadata attached to a piece of digital content — an image, video, or audio file — that records how it was made or edited, including whether AI generated or altered it. California's AB 853, which takes effect today, is built around this idea: it requires large platforms to surface that metadata to users rather than generate or verify it themselves. Provenance data is only as trustworthy as the system that attached it, though — it can be stripped, spoofed, or simply missing from content that never passed through a provenance-aware tool, which is why it's one piece of a transparency strategy rather than a complete solution on its own.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Pick one of today's two new laws — New York's RAISE Act or California's AB 853 — and try to find its actual definition of who it covers (a 'large frontier developer' or a 'large online platform') using a primary source like the bill text or a state agency page, rather than a law firm's summary. Write down the specific number (compute, revenue, or user count) that decides who's in scope; notice how much that single threshold determines who the law actually reaches.",
+    learnLinks: [
+      { label: "How laws like AB 853 try to make AI-generated content traceable → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "Why labs price new models low, then raise rates once they're established → The AI Industry", href: "#/course/industry" },
+      { label: "What 'agentic' and 'physical' AI mean once a model leaves the chat window → Building with AI", href: "#/course/engineering" }
+    ]
+  },
+  {
     date: "2026-12-31",
     displayDate: "Thursday, December 31, 2026 · Edition #148",
     headline:
