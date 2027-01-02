@@ -13,6 +13,116 @@
 
 const EDITIONS = [
   {
+    date: "2027-01-02",
+    displayDate: "Saturday, January 2, 2027 · Edition #150",
+    headline:
+      "OpenAI's GPT-Ada and Anthropic's Claude each rack up AI-assisted science claims as Illinois's frontier-AI disclosure law takes effect, a new six-country YouGov poll finds deep public distrust of AI companies, and Anthropic's doubled holiday usage limits on Claude Opus 5.6 and Sonnet 5.6 expire tomorrow",
+    summary:
+      "A mid-winter edition about the gap between a claim and a confirmed result: two labs are touting AI-assisted contributions to real science, but both rest on preprints nobody outside the lab has yet checked. Meanwhile Illinois becomes the third state with a frontier-AI disclosure law, a new poll finds the public trusts AI companies about as little as ever, and one very practical deadline — Anthropic's holiday usage bonus — quietly expires tomorrow afternoon.",
+    stories: [
+      {
+        title:
+          "OpenAI's new GPT-Ada model helps physicists produce two preprints on decades-old problems",
+        body: "OpenAI announced on December 21, 2026 that GPT-Ada — the first model offered through its new invite-only Voyager early-access program — contributed to two theoretical-physics preprints. One, by Stanford's G. Bruno De Luca, Eva Silverstein, and Gonzalo Torroba, describes a simpler way to build an accelerating-universe (de Sitter) state into M-theory, a framework that attempts to unify gravity and quantum mechanics. A second, by UC Santa Barbara's Nathaniel Craig, uses GPT-Ada to construct a Hamiltonian approach for simulating the Standard Model's chiral lattice gauge theory over time. Both papers are preprints awaiting peer review, and coverage disagrees on exactly how much credit GPT-Ada deserves versus the human physicists directing it — one report notes the lattice paper's own AI-disclosure section names an earlier OpenAI model for some steps, not GPT-Ada specifically.",
+        why: "It's a clean example of augmentation rather than automation in frontier science: physicists set the strategy and checked every step, while the model generated candidate constructions and code faster than a human could — and because neither paper has passed peer review yet, an AI-assisted result is still just a claim until outside experts confirm it.",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/gpt-ada-physics/" },
+          { label: "Tech Times", url: "https://www.techtimes.com/articles/332849/20261222/openai-releases-gpt-ada-ai-proof-particle-physics-grid-too-vast-compute.htm" }
+        ]
+      },
+      {
+        title:
+          "Anthropic publishes hundreds of AI-generated biology hypotheses, offers $100 million to test them",
+        body: "On December 17, 2026, Anthropic released Claude Conjectures, an open catalog of roughly 250-270 biology hypotheses produced by running Claude agents over public genomic data for about two months — a process that generated tens of thousands of candidates before Anthropic's molecular-biology team narrowed them down. One section, 'Nature's gene editors,' lists about 60 conjectures on bacterial gene-editing mechanisms. Anthropic is offering outside labs up to $100 million total in grants — roughly $120,000 in cash plus $100,000 in Claude credits per accepted project — to independently test the ideas; applications are rolling, with review expected to start this month, and for-profit companies and unaffiliated individuals aren't eligible. Anthropic calls the entries 'conjectures,' not discoveries, and reports preliminary lab support for only four of them so far; outside reception has been mixed, with some scientists describing the catalog's framing as overstated.",
+        why: "It's a clean illustration of the gap between generating a hypothesis and confirming one: an AI system can propose thousands of plausible-sounding biological mechanisms cheaply, but verifying even one still requires the slow, expensive work of a wet-lab experiment — exactly the bottleneck Anthropic's grants are meant to address.",
+        sources: [
+          { label: "Anthropic", url: "https://anthropic.com/conjectures" },
+          { label: "IFLScience", url: "https://www.iflscience.com/anthropic-publishes-hundreds-of-ai-generated-biological-conjectures-to-a-lukewarm-reception-among-scientists-85508" }
+        ]
+      },
+      {
+        title:
+          "Illinois becomes the third state with a frontier-AI disclosure law as its Artificial Intelligence Safety Measures Act takes effect",
+        body: "Illinois's Artificial Intelligence Safety Measures Act (SB 315), signed by Governor JB Pritzker on July 6, 2026, reaches its first effective date today. Large frontier AI developers — defined as those with annual gross revenue over $500 million who develop or deploy frontier-scale models in Illinois — must now file a disclosure statement before developing, deploying, or operating such a model, and new whistleblower protections for employees who report safety concerns also take effect. The law closely follows California's SB 53 and New York's amended RAISE Act, but Illinois is the first state to require independent third-party audits of large frontier developers' safety practices — though that obligation, and the law's broader 'frontier AI framework,' doesn't start until January 1, 2028. Violations can bring civil penalties of up to $1 million for a first offense and $3 million for repeat offenses.",
+        why: "Illinois's staggered effective dates are worth recognizing as a pattern in AI law generally: a bill's signing date, its first effective date, and the date its toughest provisions actually bite can sit a year or more apart, so 'the law took effect' rarely means every rule in it is already being enforced.",
+        sources: [
+          { label: "Skadden", url: "https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state" },
+          { label: "DLA Piper", url: "https://www.dlapiper.com/en-ie/insights/publications/2026/07/the-artificial-intelligence-safety-measures-act-illinois" }
+        ]
+      },
+      {
+        title:
+          "A six-country YouGov poll finds deep public distrust of AI companies, even as AI use keeps growing",
+        body: "A YouGov survey conducted across Denmark, France, Germany, Italy, the UK, and the US in December 2026, reported by The Guardian on December 26, found that 62% to 80% of respondents in each country said they have little or no confidence that AI companies will develop the technology responsibly. Pessimism about AI's overall impact outweighed optimism by roughly two to one in every country surveyed (39-53% pessimistic versus 17-24% optimistic), and 54% to 61% of respondents said they'd support slowing down AI development even as it continues. The poll covered only these six Western countries, and available reporting doesn't disclose a sample size or margin of error, so the precise percentages are best treated as indicative rather than exact.",
+        why: "It's worth holding two facts side by side without assuming they contradict each other: usage of AI tools keeps climbing by most measures, while trust in the companies building them keeps falling in polls like this one — people can keep using a technology while distrusting the company that makes it, the same way plenty of people use social media while distrusting the platform.",
+        sources: [
+          { label: "YouGov", url: "https://yougov.com/en-gb/articles/56231-europeans-and-americans-want-to-see-greater-regulation-of-ai-and-support-slowing-down-the-pace-of-development" },
+          { label: "The Next Web", url: "https://thenextweb.com/news/distrust-ai-companies-yougov-poll-europe-us-regulation" }
+        ]
+      },
+      {
+        title:
+          "Anthropic's doubled usage limits on Claude Opus 5.6 and Sonnet 5.6 expire tomorrow",
+        body: "Anthropic launched Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026, at the same per-token API pricing as their 5.5 predecessors ($4/$20 per million input/output tokens for Opus, $2/$10 for Sonnet), with Sonnet 5.6 now the default model on Claude's free plan. To mark the launch, Anthropic gave eligible Pro, Max, Ultra, Team, and seat-based Enterprise subscribers up to double their normal usage limits — a promotion that ends January 3, 2027 at 4 p.m. Pacific Time, after which accounts revert to standard limits. Anthropic held back Opus 5.6's full general release to add safeguards in high-risk areas, for now routing requests it flags as biology- or cybersecurity-related to earlier models instead of answering with Opus 5.6 directly.",
+        why: "It's a reminder that a model's advertised limits and a given account's actual limits can differ for weeks at a time around a launch — worth checking your plan's settings before assuming a slowdown noticed in early January is a bug rather than a promotion quietly ending.",
+        sources: [
+          { label: "Anthropic Help Center", url: "https://support.claude.com/en/articles/13613973-extra-usage" },
+          { label: "Neowin", url: "https://www.neowin.net/news/anthropic-launches-claude-opus-56-and-sonnet-56-raises-holiday-usage-limits/" }
+        ]
+      }
+    ],
+    media: [
+      {
+        kind: "podcast",
+        title: "The AI Daily Brief — today's episode",
+        source: "Nathaniel Whittemore · ~20 min daily",
+        why: "A same-day take on what GPT-Ada and Claude Conjectures actually claim to have contributed to real research, versus what's still unverified.",
+        url: "https://www.youtube.com/@AIDailyBrief/videos"
+      },
+      {
+        kind: "video",
+        title: "Two Minute Papers — latest upload",
+        source: "Károly Zsolnai-Fehér · weekly",
+        why: "Likely visual breakdown of the two physics preprints and what GPT-Ada's role in them actually looked like.",
+        url: "https://www.youtube.com/@TwoMinutePapers/videos"
+      },
+      {
+        kind: "podcast",
+        title: "ThursdAI — latest episode",
+        source: "Alex Volkov & co-hosts · weekly",
+        why: "Practitioner-level take on OpenAI's invite-only Voyager program and what gated early access means for developers outside it.",
+        url: "https://thursdai.news/"
+      },
+      {
+        kind: "podcast",
+        title: "Last Week in AI — latest episode",
+        source: "Andrey Kurenkov & co-hosts · weekly",
+        why: "Broader context on how the YouGov distrust poll and Illinois's new disclosure law fit the larger regulation and public-opinion picture.",
+        url: "https://www.lastweekinai.com/podcast"
+      },
+      {
+        kind: "podcast",
+        title: "Hard Fork — latest episode",
+        source: "Kevin Roose & Casey Newton · weekly (NYT)",
+        why: "A consumer-facing read on what deep public distrust of AI companies means for how people actually use chatbots day to day.",
+        url: "https://www.nytimes.com/column/hard-fork"
+      }
+    ],
+    term: {
+      word: "Frontier model",
+      definition:
+        "A shorthand for the most capable AI models at any given time — the ones pushing past previously demonstrated capabilities, and therefore carrying risks (of misuse, of unpredictable behavior) that older, well-understood models don't. It's the term regulators reach for when writing laws like Illinois's new disclosure requirement: rather than regulating every AI model, these laws specifically target 'large frontier developers' building the systems furthest out on the capability curve. The definition is inherently relative and keeps moving — a model considered frontier in 2025 is ordinary by 2027 standards.",
+      link: "#/course/safety"
+    },
+    tryThis:
+      "Read the abstract (not the full preprint) of one of the two physics papers GPT-Ada contributed to, or skim a handful of entries in Anthropic's Claude Conjectures catalog. Pick one claim and write two sentences: what would a domain expert need to check before trusting it, and why hasn't that checking happened yet?",
+    learnLinks: [
+      { label: "Why a frontier-AI claim isn't the same as a verified result → AI Safety, Ethics & Policy", href: "#/course/safety" },
+      { label: "How company-reported benchmarks and claims should be read → Understanding AI Models", href: "#/course/models" },
+      { label: "What changed in Claude this month, and what the holiday usage bonus actually was → The AI Toolbox", href: "#/course/tools" }
+    ]
+  },
+  {
     date: "2027-01-01",
     displayDate: "Friday, January 1, 2027 · Edition #149",
     headline:
